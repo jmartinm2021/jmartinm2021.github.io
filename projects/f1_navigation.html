@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conducción autónoma F1 | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Conducción autónoma de un vehículo F1</h1>
+
+            <p class="page-description">
+                Desarrollo de dos estrategias de conducción autónoma
+                mediante visión artificial, control PID y navegación
+                reactiva basada en campos de fuerzas virtuales.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>OpenCV</span>
+                <span>HSV</span>
+                <span>PID</span>
+                <span>VFF</span>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/f1/f1_cover.jpg"
+             alt="Vehículo F1 autónomo en un circuito simulado">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Prácticas universitarias</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Robótica Móvil</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2024</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto reúne dos prácticas orientadas al desarrollo
+                de algoritmos de conducción autónoma para un vehículo
+                de competición tipo F1 en un entorno simulado.
+            </p>
+
+            <p>
+                La primera implementación utiliza una cámara y técnicas
+                de visión artificial para detectar una línea de referencia
+                sobre el circuito, empleando un controlador PID para
+                corregir la trayectoria del vehículo.
+            </p>
+
+            <p>
+                La segunda implementación permite al vehículo navegar
+                hacia diferentes objetivos distribuidos por el circuito,
+                evitando obstáculos mediante un algoritmo basado en
+                campos de fuerzas virtuales.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar algoritmos de conducción autónoma.</li>
+                <li>Procesar imágenes mediante OpenCV.</li>
+                <li>Detectar líneas de referencia mediante segmentación HSV.</li>
+                <li>Implementar y ajustar un controlador PID.</li>
+                <li>Procesar información procedente de un sensor láser.</li>
+                <li>Implementar un algoritmo de navegación mediante VFF.</li>
+                <li>Generar comandos de velocidad lineal y angular.</li>
+                <li>Evaluar el comportamiento del vehículo en diferentes circuitos.</li>
+            </ul>
+        </section>
+
+        <!-- Primera practica -->
+        <section class="project-section">
+            <h2>1. Seguimiento de línea mediante visión artificial y PID</h2>
+
+            <p>
+                La primera práctica consiste en desarrollar un sistema
+                de seguimiento de línea que permita al vehículo
+                completar una vuelta al circuito de manera autónoma,
+                manteniendo una trayectoria estable.
+            </p>
+
+            <h3>Procesamiento de imágenes y filtrado HSV</h3>
+
+            <p>
+                Utilicé OpenCV para transformar las imágenes
+                capturadas por la cámara al espacio de color HSV,
+                facilitando la detección de la línea roja del circuito.
+            </p>
+
+            <p>
+                Debido a la distribución del color rojo en el espacio
+                HSV, utilicé dos máscaras que posteriormente
+                combiné para obtener una imagen binaria con
+                las regiones correspondientes a la línea.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/f1/f1_centroid_1.png"
+                         alt="Segmentación de la línea mediante filtrado HSV"
+                         loading="lazy">
+                    <figcaption>Detección de la línea mediante filtrado HSV</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/f1/f1_centroid_2.png"
+                         alt="Cálculo del centroide de la línea"
+                         loading="lazy">
+                    <figcaption>Detección del centroide</figcaption>
+                </figure>
+            </div>
+
+            <h3>Cálculo del centroide y error de seguimiento</h3>
+
+            <p>
+                Seleccioné una región de interés de la imagen
+                y calculé su centroide mediante momentos
+                de imagen.
+            </p>
+
+            <p>
+                La posición horizontal del centroide permite obtener
+                el error de seguimiento respecto al centro de la
+                imagen, utilizado posteriormente como entrada
+                del controlador.
+            </p>
+
+            <h3>Diseño e implementación del controlador PID</h3>
+
+            <p>
+                Implementé un controlador proporcional,
+                integral y derivativo encargado de corregir
+                la dirección del vehículo en función del
+                error de seguimiento.
+            </p>
+
+            <p>
+                Ajusté experimentalmente las ganancias del controlador
+                para conseguir un equilibrio entre estabilidad,
+                velocidad y capacidad de respuesta en las curvas.
+            </p>
+
+            <h3>Validación en diferentes circuitos</h3>
+
+            <p>
+                Realicé pruebas sobre diferentes configuraciones
+                de simulación para evaluar el comportamiento del
+                algoritmo y ajustar los parámetros del controlador.
+            </p>
+
+            <h3>Demostración en vídeo</h3>
+
+            <video class="project-video" controls preload="metadata">
+                <source src="../assets/videos/f1/f1_HSV.mp4"
+                        type="video/mp4">
+                Tu navegador no permite reproducir este vídeo.
+            </video>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/f1-followline-hsv-filter-pid-controller-1k7b"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Segunda practica -->
+        <section class="project-section">
+            <h2>2. Navegación local mediante campos de fuerzas virtuales</h2>
+
+            <p>
+                La segunda práctica aborda la navegación autónoma
+                hacia una serie de objetivos distribuidos por el
+                circuito, evitando los obstáculos presentes
+                durante el recorrido.
+            </p>
+
+            <h3>Gestión de objetivos</h3>
+
+            <p>
+                Calculé la distancia entre la posición actual
+                del vehículo y el siguiente objetivo. Al alcanzar
+                una distancia inferior al umbral establecido,
+                el algoritmo selecciona automáticamente el
+                siguiente objetivo.
+            </p>
+
+            <h3>Fuerza atractiva</h3>
+
+            <p>
+                Generé un vector orientado hacia el objetivo
+                que guía el desplazamiento del vehículo. Su magnitud
+                depende de la distancia al objetivo y se encuentra
+                limitada para evitar valores excesivos.
+            </p>
+
+            <h3>Fuerza repulsiva</h3>
+
+            <p>
+                Procesé las mediciones del sensor láser
+                para generar una fuerza que aleje al vehículo
+                de los obstáculos detectados.
+            </p>
+
+            <p>
+                El algoritmo establece un orden de prioridad
+                para los obstáculos detectados, considerando
+                primero los situados muy cerca del vehículo,
+                después los frontales y finalmente los laterales.
+            </p>
+
+            <h3>Combinación de fuerzas</h3>
+
+            <p>
+                Obtuve un vector resultante mediante la suma
+                ponderada de las fuerzas atractiva y repulsiva.
+                Este vector determina la dirección de movimiento
+                del vehículo, permitiendo avanzar hacia el objetivo
+                mientras evita los obstáculos.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/f1/f1_VFF.png"
+                         alt="Representación de las fuerzas virtuales"
+                         loading="lazy">
+                    <figcaption>Fuerzas atractiva, repulsiva y resultante</figcaption>
+                </figure>
+            </div>
+
+            <h3>Generación de comandos de velocidad</h3>
+
+            <p>
+                Transformé el vector resultante en comandos
+                de velocidad lineal y angular mediante su
+                magnitud y orientación.
+            </p>
+
+            <h3>Ajuste experimental</h3>
+
+            <p>
+                Ajusté los coeficientes asociados a las fuerzas
+                atractiva y repulsiva para equilibrar el seguimiento
+                de objetivos y la evasión de obstáculos.
+            </p>
+
+            <h3>Demostración en vídeo</h3>
+
+            <video class="project-video" controls preload="metadata">
+                <source src="../assets/videos/f1/f1_VFF.mp4"
+                        type="video/mp4">
+                Tu navegador no permite reproducir este vídeo.
+            </video>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/f1-local-navigation-vff-1d41"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                El desarrollo de ambas prácticas me permitió abordar
+                la conducción autónoma mediante dos estrategias
+                diferentes, utilizando información visual y
+                mediciones de distancia para generar los
+                comandos de movimiento del vehículo.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos
+                de visión artificial, procesamiento de imágenes,
+                control automático, navegación reactiva,
+                procesamiento de sensores y ajuste experimental
+                de algoritmos de navegación autónoma.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

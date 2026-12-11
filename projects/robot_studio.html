@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot industrial ABB | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Programación de un robot industrial para apilado de piezas</h1>
+
+            <p class="page-description">
+                Diseño y programación de una estación robótica industrial
+                para la manipulación, apilado y recolocación de piezas
+                mediante un robot ABB con diferentes modos de funcionamiento.
+            </p>
+
+            <div class="tags">
+                <span>RobotStudio</span>
+                <span>RAPID</span>
+                <span>ABB IRB 120</span>
+                <span>Pick &amp; Place</span>
+                <span>Señales E/S</span>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/robot_studio/robot_studio_cover.jpg"
+             alt="ABB IRB 120">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Robótica Industrial</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2026</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el diseño y programación
+                de una estación de trabajo robotizada mediante
+                RobotStudio, utilizando un robot industrial ABB
+                equipado con una pinza para la manipulación de piezas.
+            </p>
+
+            <p>
+                La tarea consiste en recoger un número determinado
+                de cubos y apilarlos verticalmente sobre una base
+                elevada. Una vez completado el apilado, el robot
+                debe recoger nuevamente las piezas y colocarlas
+                sobre una plataforma de madera, conservando
+                su orden original.
+            </p>
+
+            <p>
+                El programa permite configurar el número de cubos
+                que intervienen en el proceso y activar diferentes
+                modos de funcionamiento mediante señales de entrada,
+                modificando la orientación y el destino final
+                de las piezas.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Diseñar y configurar una estación de trabajo en RobotStudio.</li>
+                <li>Configurar un robot industrial ABB y su herramienta de manipulación.</li>
+                <li>Definir sistemas de coordenadas y objetos de trabajo.</li>
+                <li>Programar trayectorias y movimientos mediante RAPID.</li>
+                <li>Automatizar una secuencia de recogida, apilado y desapilado de piezas.</li>
+                <li>Adaptar la ejecución a un número variable de cubos.</li>
+                <li>Conservar el orden original de las piezas durante su recolocación.</li>
+                <li>Implementar diferentes modos de funcionamiento mediante señales de entrada.</li>
+                <li>Modificar la orientación de las piezas mediante giros de 90 grados.</li>
+                <li>Adaptar el destino final de las piezas en función del modo seleccionado.</li>
+                <li>Validar el funcionamiento de la estación mediante simulación.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Diseño de la estación de trabajo</h3>
+
+            <p>
+                Configuré el entorno de simulación en RobotStudio,
+                incorporando el robot industrial ABB, la pinza,
+                la mesa de trabajo, la plataforma de madera,
+                la base elevada de apilado y las piezas que
+                intervienen en el proceso.
+            </p>
+
+            <h3>Sistemas de coordenadas y objetos de trabajo</h3>
+
+            <p>
+                Definí los sistemas de referencia asociados
+                a los diferentes elementos de la estación mediante
+                objetos de trabajo (WorkObjects), facilitando
+                la programación de posiciones y trayectorias
+                relativas a cada superficie.
+            </p>
+
+            <p>
+                Configuré la herramienta de manipulación
+                y de su punto central (TCP), utilizado como
+                referencia para posicionar y orientar la pinza
+                durante las operaciones de recogida y depósito.
+            </p>
+
+            <h3>Programación del robot mediante RAPID</h3>
+
+            <p>
+                Desarrollé el programa de control utilizando RAPID,
+                el lenguaje de programación de robots industriales ABB,
+                incorporando instrucciones de movimiento, variables,
+                bucles, estructuras condicionales y señales de entrada.
+            </p>
+
+            <p>
+                El programa permite seleccionar el número de cubos
+                que deben manipularse, adaptando automáticamente
+                la secuencia de movimientos sin necesidad de
+                reprogramar las trayectorias para cada caso.
+            </p>
+
+            <h3>Proceso de apilado</h3>
+
+            <p>
+                Implementé una secuencia de recogida y depósito
+                de piezas (Pick &amp; Place), mediante la cual el robot
+                recoge individualmente los cubos desde sus posiciones
+                iniciales y los coloca unos encima de otros sobre
+                una base elevada.
+            </p>
+
+            <p>
+                La posición vertical de depósito se modifica en
+                función del número de piezas previamente apiladas,
+                permitiendo generar una pila de altura variable
+                según el número de cubos seleccionado.
+            </p>
+
+            <h3>Desapilado y recolocación de piezas</h3>
+
+            <p>
+                Una vez completado el apilado, el robot ejecuta
+                una secuencia de desapilado, recogiendo los cubos
+                desde la parte superior de la pila y trasladándolos
+                a sus correspondientes posiciones sobre la
+                plataforma de madera.
+            </p>
+
+            <p>
+                La lógica de programación tiene en cuenta el
+                orden de recogida y depósito de cada pieza,
+                de manera que la disposición final de los cubos
+                conserve el orden que tenían originalmente.
+            </p>
+
+            <h3>Modos de funcionamiento y señales de entrada</h3>
+
+            <p>
+                Incorporé al programa diferentes modos de funcionamiento
+                seleccionables mediante señales de entrada, permitiendo
+                modificar el comportamiento del robot durante el
+                ciclo de trabajo.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>Modo estándar:</strong> los cubos se apilan
+                    sobre la base elevada y posteriormente se colocan
+                    sobre la plataforma de madera, conservando su
+                    orden original.
+                </li>
+
+                <li>
+                    <strong>Entrada Giro:</strong> los cubos se colocan
+                    sobre la plataforma de madera con una rotación
+                    de 90 grados respecto a su orientación original.
+                </li>
+
+                <li>
+                    <strong>Entrada Retorno:</strong> una vez completado
+                    el apilado y la colocación de los cubos en la plataforma de madera,
+                    los cubos se devuelven a sus posiciones iniciales.
+                </li>
+            </ul>
+
+            <p>
+                La incorporación de estas opciones permite desarrollar
+                un programa flexible y parametrizable, capaz de adaptar
+                las posiciones, orientaciones y secuencias de movimiento
+                del robot en función de las señales de entrada.
+            </p>
+
+            <h3>Simulación de la estación robótica</h3>
+
+            <p>
+                Simulé el ciclo completo de trabajo en RobotStudio
+                para comprobar las trayectorias, las posiciones de
+                recogida y depósito, las orientaciones de las piezas
+                y la coordinación de los movimientos del robot.
+            </p>
+
+            <p>
+                Evalué los diferentes modos de funcionamiento
+                y configuraciones del número de cubos, comprobando
+                la lógica del programa y la correcta disposición
+                de las piezas al finalizar cada ciclo.
+            </p>
+        </section>
+
+        <!-- Galeria de imagenes -->
+        <section class="project-section">
+            <h2>Galería</h2>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/robot_studio/robot_studio_inicio.png"
+                         alt="Estación de trabajo inicial en RobotStudio"
+                         loading="lazy">
+                    <figcaption>Estación inicial</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/robot_studio/robot_studio_final.png"
+                         alt="Estación de trabajo completa en RobotStudio"
+                         loading="lazy">
+                    <figcaption>Estación configurada</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Demostraciones en video -->
+        <section class="project-section">
+            <h2>Demostraciones en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/robot_studio/robot_studio_estandar.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Modo estándar</figcaption>
+                </figure>
+                
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/robot_studio/robot_studio_giro.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Entrada giro</figcaption>
+                </figure>
+
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/robot_studio/robot_studio_retorno.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Entrada retorno</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Este proyecto me permitió desarrollar una aplicación
+                de manipulación robótica parametrizable, en la que
+                el número de piezas, su orientación y su destino
+                final pueden configurarse mediante diferentes
+                parámetros y señales de entrada.
+            </p>
+
+            <p>
+                La programación del ciclo de apilado y desapilado
+                me permitió trabajar con secuencias de movimiento
+                variables, manteniendo el orden original de las
+                piezas y adaptando su recolocación al modo de
+                funcionamiento seleccionado.
+            </p>
+
+            <p>
+                Durante el desarrollo trabajé conceptos de
+                programación en RAPID, sistemas de coordenadas,
+                objetos de trabajo, gestión de señales de entrada
+                y salida, programación condicional, generación de
+                trayectorias y automatización de procesos industriales.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

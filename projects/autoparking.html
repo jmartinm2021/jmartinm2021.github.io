@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aparcamiento autónomo | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Sistema de aparcamiento autónomo de un vehículo</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema de aparcamiento autónomo
+                mediante sensores láser, procesamiento geométrico
+                y una máquina de estados finitos para gestionar
+                las maniobras del vehículo.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>NumPy</span>
+                <span>SVD</span>
+                <span>FSM</span>
+                <span>LiDAR</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/blog-robotica-de-servicios-104a#p3-autoparking"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/autoparking/autoparking_cover.png"
+             alt="Vehículo realizando una maniobra de aparcamiento autónomo">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Robótica de Servicios</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en la programación del
+                comportamiento de un vehículo autónomo para
+                localizar espacios disponibles y realizar
+                maniobras de aparcamiento sin intervención humana.
+            </p>
+
+            <p>
+                El sistema utiliza sensores láser para obtener
+                información sobre el entorno y organiza las
+                diferentes fases del aparcamiento mediante
+                una máquina de estados finitos.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar un algoritmo de aparcamiento autónomo.</li>
+                <li>Procesar mediciones procedentes de sensores láser.</li>
+                <li>Estimar la orientación de la calle mediante SVD.</li>
+                <li>Detectar espacios disponibles para estacionar.</li>
+                <li>Implementar una máquina de estados finitos.</li>
+                <li>Controlar la posición y orientación del vehículo durante las maniobras.</li>
+                <li>Validar el comportamiento en diferentes situaciones de aparcamiento.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Máquina de estados finitos</h3>
+
+            <p>
+                Dividí el comportamiento del vehículo en
+                cuatro estados principales, responsables de
+                gestionar las diferentes fases del proceso
+                de aparcamiento.
+            </p>
+
+            <h3>1. Alineación inicial (INIT_ALIGN)</h3>
+
+            <p>
+                Procesé las mediciones válidas del sensor
+                láser lateral derecho y apliqué la
+                descomposición en valores singulares (SVD)
+                para estimar la dirección de la pared.
+            </p>
+
+            <p>
+                A partir de esta estimación, el vehículo corrige
+                su orientación hasta quedar alineado con la calle.
+                El ángulo obtenido se utiliza como referencia
+                durante las siguientes fases.
+            </p>
+
+            <h3>2. Búsqueda de aparcamiento (CRUISE)</h3>
+
+            <p>
+                Programé el desplazamiento longitudinal del vehículo,
+                manteniendo la orientación de referencia y
+                utilizando el sensor láser lateral para detectar
+                espacios con dimensiones suficientes para aparcar.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/autoparking/autoparking_cruise.gif"
+                         alt="Detección de un espacio de aparcamiento"
+                         loading="lazy">
+                    <figcaption>Detección de un espacio disponible</figcaption>
+                </figure>
+            </div>
+
+            <h3>3. Preparación de la maniobra (PREPARE_TO_PARK)</h3>
+
+            <p>
+                Una vez localizado un espacio disponible, el
+                vehículo adapta su posición y orientación para
+                iniciar la maniobra de aparcamiento.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>Approach:</strong> aproximación al
+                    espacio mediante un desplazamiento hacia
+                    delante y un giro hacia la derecha.
+                </li>
+
+                <li>
+                    <strong>Align:</strong> corrección de la
+                    orientación utilizando el ángulo de
+                    referencia obtenido durante la alineación inicial.
+                </li>
+            </ul>
+            
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/autoparking/autoparking_approach.gif"
+                         alt="Detección de un espacio de aparcamiento"
+                         loading="lazy">
+                    <figcaption>Aproximación</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/autoparking/autoparking_align.gif"
+                         alt="Detección de un espacio de aparcamiento"
+                         loading="lazy">
+                    <figcaption>Corrección y alineamiento</figcaption>
+                </figure>
+            </div>
+
+            <h3>4. Aparcamiento en marcha atrás (REVERSE_PARK)</h3>
+
+            <p>
+                Organicé la ejecución de la maniobra mediante tres subestados,
+                utilizando las mediciones de los sensores láser
+                delantero y trasero y la orientación del vehículo.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>Start entering:</strong> entrada en
+                    el espacio de aparcamiento mediante una
+                    maniobra de marcha atrás con giro.
+                </li>
+
+                <li>
+                    <strong>Maneuver back:</strong> continuación
+                    del desplazamiento hacia atrás y corrección
+                    de la orientación dentro del espacio.
+                </li>
+
+                <li>
+                    <strong>Maneuver front:</strong> desplazamiento
+                    final hacia delante para ajustar la posición
+                    del vehículo y completar el aparcamiento.
+                </li>
+            </ul>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/autoparking/autoparking_reverse1.gif"
+                         alt="Detección de un espacio de aparcamiento"
+                         loading="lazy">
+                    <figcaption>Entrada al espacio</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/autoparking/autoparking_reverse2.gif"
+                         alt="Detección de un espacio de aparcamiento"
+                         loading="lazy">
+                    <figcaption>Corrección</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/autoparking/autoparking_reverse3.gif"
+                         alt="Detección de un espacio de aparcamiento"
+                         loading="lazy">
+                    <figcaption>Toque final</figcaption>
+                </figure>
+            </div>
+
+            <h3>Procesamiento de sensores y control del movimiento</h3>
+
+            <p>
+                Definí las transiciones entre estados
+                mediante condiciones relacionadas con las distancias
+                medidas por los sensores, la orientación del
+                vehículo y el desplazamiento realizado.
+            </p>
+
+            <h3>Dificultades y soluciones</h3>
+
+            <p>
+                La principal dificultad que encontré fue la
+                estimación de la orientación inicial mediante
+                SVD, una técnica matemática que permitió
+                determinar la dirección de la pared a partir
+                de las mediciones del sensor láser.
+            </p>
+        </section>
+
+        <!-- Demostraciones en video -->
+        <section class="project-section">
+            <h2>Demostraciones en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/autoparking/autoparking_mini_open.jpg">
+                        <source src="../assets/videos/autoparking/autoparking_open.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Prueba del algoritmo en un espacio de aparcamiento abierto.</figcaption>
+                </figure>
+
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/autoparking/autoparking_mini_tight.jpg">
+                        <source src="../assets/videos/autoparking/autoparking_tight.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Prueba del algoritmo en un espacio de aparcamiento cerrado.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé un sistema de aparcamiento autónomo
+                basado en el procesamiento
+                de sensores y la ejecución de maniobras
+                organizadas mediante estados y subestados.
+            </p>
+
+            <p>
+                Durante el desarrollo trabajé conceptos
+                de procesamiento de datos láser, álgebra lineal
+                aplicada a la robótica, estimación de orientación,
+                control de movimiento y programación de
+                comportamientos autónomos.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

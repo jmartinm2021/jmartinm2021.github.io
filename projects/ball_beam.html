@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ball &amp; Beam | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">TRABAJO DE FIN DE GRADO</span>
+
+            <h1 class="page-title">Ball &amp; Beam con gemelo digital</h1>
+
+            <p class="page-description">
+                Diseño e implementación de un sistema de control
+                de posición mediante una planta física y su
+                representación virtual.
+            </p>
+
+            <div class="tags">
+                <span>ROS 2</span>
+                <span>Gazebo</span>
+                <span>STM32</span>
+                <span>MATLAB</span>
+                <span>Modelado 3D</span>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/ball_beam/ballbeam_IRL.png"
+             alt="Sistema Ball and Beam">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Trabajo de Fin de Grado</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2026</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Estado</span>
+                <strong>En desarrollo</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el diseño e implementación
+                de un sistema Ball &amp; Beam, cuyo objetivo es
+                controlar la posición de una bola sobre una barra
+                mediante la modificación de su ángulo de inclinación.
+            </p>
+
+            <p>
+                El sistema integra una planta física y un modelo
+                virtual desarrollado en Gazebo, empleando ROS 2
+                como arquitectura de comunicación.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Modelar el comportamiento dinámico del sistema.</li>
+                <li>Diseñar un controlador de posición para la bola.</li>
+                <li>Desarrollar una representación virtual de la planta física.</li>
+                <li>Implementar el control de bajo nivel mediante STM32.</li>
+                <li>Integrar los componentes mediante ROS 2.</li>
+                <li>Comparar el comportamiento real y simulado.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Modelado y diseño del controlador</h3>
+
+            <p>
+                Modelado matemático del sistema y diseño de
+                estrategias de control mediante MATLAB y Simulink.
+            </p>
+
+            <h3>Simulación y gemelo digital</h3>
+
+            <p>
+                Desarrollo del entorno virtual en Gazebo,
+                modelando la geometría y las propiedades físicas
+                de los elementos que componen el sistema.
+            </p>
+
+            <h3>Implementación de bajo nivel</h3>
+
+            <p>
+                Programación de una placa STM32 para el control
+                del motor mediante PWM y la adquisición de
+                información a través del encoder.
+            </p>
+
+            <h3>Identificación experimental</h3>
+
+            <p>
+                Realización de ensayos experimentales para
+                caracterizar la respuesta del motor y obtener
+                un modelo de su comportamiento dinámico.
+            </p>
+        </section>
+
+        <!-- Galeria de imagenes -->
+        <section class="project-section">
+            <h2>Galería</h2>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/ball_beam/ballbeam_CAD.png"
+                         alt="Diseño CAD del sistema" loading="lazy">
+                    <figcaption>Diseño CAD</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/ball_beam/ballbeam_GAZEBO.jpeg"
+                         alt="Simulación del sistema en Gazebo" loading="lazy">
+                    <figcaption>Simulación en Gazebo</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/ball_beam/ballbeam_IRL.png"
+                         alt="Prototipo físico" loading="lazy">
+                    <figcaption>Planta física</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/ball_beam/ballbeam_esquema.svg"
+                         alt="Prototipo físico" loading="lazy">
+                    <figcaption>Esquema electrico</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Proyecto actualmente en desarrollo. Los resultados
+                definitivos se incorporarán una vez completadas
+                las pruebas experimentales y la validación del sistema.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

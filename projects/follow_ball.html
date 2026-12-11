@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento autónomo de una pelota | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catálogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentación del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Seguimiento autónomo de una pelota mediante campos de fuerzas virtuales</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema de navegación reactiva
+                para un robot móvil Kobuki capaz de buscar y
+                seguir una pelota mediante segmentación cromática,
+                combinando vectores de atracción y repulsión
+                para evitar obstáculos durante su desplazamiento.
+            </p>
+
+            <div class="tags">
+                <span>C++</span>
+                <span>ROS 2</span>
+                <span>OpenCV</span>
+                <span>VFF</span>
+                <span>FSM</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                   href="https://github.com/jmartinm2021/follow_ball.git"
+                   target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                         fill="currentColor">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55C20.72 21.38 24 17.08 24 12 24 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/follow_ball/follow_ball_cover.jpg"
+             alt="Robot móvil TurtleBot 2 con base Kobuki">
+
+        <!-- Información general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Arquitectura Software para Robots</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2024</strong>
+            </div>
+        </section>
+
+        <!-- Descripción -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el desarrollo de una
+                aplicación ROS 2 para que un robot móvil Kobuki
+                pueda buscar y seguir una pelota de un color
+                característico, teniendo en cuenta los obstáculos
+                presentes en su entorno.
+            </p>
+
+            <p>
+                Para implementar este comportamiento utilicé
+                el método de campos de fuerzas virtuales
+                (Virtual Force Field, VFF), combinando un vector
+                de atracción generado a partir de la detección
+                visual de la pelota y un vector de repulsión
+                obtenido mediante el sensor láser.
+            </p>
+
+            <p>
+                A partir de ambos vectores calculé las velocidades
+                lineal y angular del robot, permitiendo orientar
+                su desplazamiento hacia el objetivo y modificar
+                su trayectoria en función de los obstáculos
+                detectados.
+            </p>
+
+            <p>
+                También implementé una máquina de estados finitos
+                encargada de gestionar el comportamiento del
+                robot cuando detecta la pelota y cuando pierde
+                su referencia visual.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar una aplicación de robótica móvil mediante C++ y ROS 2.</li>
+                <li>Detectar una pelota mediante segmentación cromática en el espacio HSV.</li>
+                <li>Generar un vector de atracción hacia el objetivo detectado.</li>
+                <li>Generar un vector de repulsión a partir de las mediciones del sensor láser.</li>
+                <li>Combinar ambos vectores mediante el método VFF.</li>
+                <li>Calcular las velocidades lineal y angular del robot.</li>
+                <li>Implementar una máquina de estados finitos para gestionar el seguimiento y la búsqueda.</li>
+                <li>Recuperar la referencia visual de la pelota cuando desaparece del campo de visión.</li>
+                <li>Centralizar los parámetros de funcionamiento mediante un archivo YAML.</li>
+                <li>Integrar los diferentes nodos mediante un archivo de lanzamiento de ROS 2.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Arquitectura del sistema</h3>
+
+            <p>
+                Para desarrollar la aplicación utilicé como
+                punto de partida los paquetes de procesamiento
+                sensorial proporcionados para la asignatura.
+            </p>
+
+            <p>
+                Modifiqué los nodos encargados del filtrado
+                cromático y de la detección de obstáculos
+                para que publicasen la información necesaria
+                durante el cálculo de los vectores de atracción
+                y repulsión.
+            </p>
+
+            <p>
+                Posteriormente desarrollé un nuevo paquete,
+                denominado follow_ball_cpp, encargado de recibir
+                esta información, gestionar la máquina de estados
+                y generar las consignas de velocidad del robot.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Procesamiento visual</span>
+                    <strong>HSVFilterNode</strong>
+                    <p>
+                        Detección de la pelota y generación
+                        del vector de atracción.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Procesamiento láser</span>
+                    <strong>ObstacleDetectorNode</strong>
+                    <p>
+                        Detección de obstáculos y generación
+                        del vector de repulsión.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Control del robot</span>
+                    <strong>FollowBall</strong>
+                    <p>
+                        Gestión de comportamientos y cálculo
+                        de las velocidades del robot.
+                    </p>
+                </div>
+            </div>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/follow_ball/follow_ball_nodes.png"
+                         alt="Esquema de comunicación entre los nodos ROS 2 y el hardware del robot"
+                         loading="lazy">
+                    <figcaption>
+                        Arquitectura de partida proporcionada
+                        en el enunciado de la práctica, con
+                        los nodos de procesamiento sensorial
+                        y la aplicación de control
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Detección de la pelota mediante segmentación HSV</h3>
+
+            <p>
+                Para detectar la pelota utilicé el nodo
+                hsv_filter, encargado de filtrar las imágenes
+                de la cámara mediante unos intervalos
+                cromáticos definidos en el espacio HSV.
+            </p>
+
+            <p>
+                Configuré los límites de tonalidad, saturación
+                y valor mediante el archivo de parámetros
+                del proyecto.
+            </p>
+
+            <pre><code>hsv_filter_node:
+  ros__parameters:
+    use_sim_time: true
+    min_h: 160
+    max_h: 180
+    min_s: 120
+    max_s: 255
+    min_v: 130
+    max_v: 255</code></pre>
+
+            <p>
+                A partir de la imagen filtrada se obtiene
+                el centro de la región detectada y se calculan
+                los ángulos asociados a su posición respecto
+                a la cámara.
+            </p>
+
+            <p>
+                También incorporé la publicación de un mensaje
+                booleano para indicar si la pelota se encuentra
+                dentro del campo de visión.
+            </p>
+
+            <h3>Generación del vector de atracción</h3>
+
+            <p>
+                Modifiqué el nodo de procesamiento visual
+                para generar un vector tridimensional
+                a partir de los ángulos yaw y pitch
+                obtenidos durante la detección.
+            </p>
+
+            <pre><code>cv::Point2d point = get_detected_center(image_filtered);
+
+auto [yaw, pitch] = get_detected_angles(point, model_);
+
+x = cos(yaw) * cos(pitch);
+y = sin(yaw) * cos(pitch);
+z = sin(pitch);
+
+magnitude = sqrt(x*x + y*y + z*z);
+
+attractive_vector_msg.x = x / magnitude;
+attractive_vector_msg.y = y / magnitude;
+attractive_vector_msg.z = z / magnitude;
+
+a_vector_pub_-&gt;publish(attractive_vector_msg);</code></pre>
+
+            <p>
+                Normalicé las componentes del vector para
+                obtener un vector unitario que representa
+                la dirección hacia el objetivo detectado.
+            </p>
+
+            <p>
+                El resultado se publica mediante el tópico
+                attractive_vector, utilizando mensajes
+                de tipo geometry_msgs/msg/Vector3.
+            </p>
+
+            <h3>Generación del vector de repulsión</h3>
+
+            <p>
+                Para tener en cuenta los obstáculos presentes
+                en el entorno modifiqué el nodo encargado
+                de procesar las mediciones del sensor láser.
+            </p>
+
+            <p>
+                A partir de la distancia mínima detectada
+                y su correspondiente ángulo calculé un
+                vector orientado en sentido contrario
+                al obstáculo.
+            </p>
+
+            <p>
+                Cuando la distancia es inferior a un metro,
+                la magnitud de la repulsión se calcula
+                mediante el inverso de dicha distancia.
+            </p>
+
+            <pre><code>if (distance_min &lt; 1) {
+    float repulsion = 1.0 / distance_min;
+
+    obstacle_msg.data = true;
+
+    repulsive_vector_msg.x = -repulsion * cos(angle);
+    repulsive_vector_msg.y = -repulsion * sin(angle);
+    repulsive_vector_msg.z = 0.0;
+
+} else {
+    repulsive_vector_msg.x = 0.0;
+    repulsive_vector_msg.y = 0.0;
+    repulsive_vector_msg.z = 0.0;
+}
+
+r_vector_pub_-&gt;publish(repulsive_vector_msg);</code></pre>
+
+            <p>
+                De esta forma, la magnitud del vector
+                aumenta a medida que disminuye la distancia
+                al obstáculo detectado.
+            </p>
+
+            <p>
+                Cuando no se detecta ningún obstáculo
+                dentro de la distancia establecida,
+                las componentes del vector de repulsión
+                toman un valor igual a cero.
+            </p>
+
+            <h3>Comunicación entre nodos mediante ROS 2</h3>
+
+            <p>
+                El nodo FollowBall recibe los vectores de
+                atracción y repulsión mediante suscripciones
+                de ROS 2, almacenando los últimos valores
+                recibidos.
+            </p>
+
+            <p>
+                También recibe un mensaje booleano que
+                indica si el objetivo está siendo detectado
+                por el sistema de procesamiento visual.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Suscripción</span>
+                    <strong>attractive_vector</strong>
+                    <p>geometry_msgs/msg/Vector3</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Suscripción</span>
+                    <strong>repulsive_vector</strong>
+                    <p>geometry_msgs/msg/Vector3</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Suscripción</span>
+                    <strong>object</strong>
+                    <p>std_msgs/msg/Bool</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Publicación</span>
+                    <strong>cmd_vel</strong>
+                    <p>geometry_msgs/msg/Twist</p>
+                </div>
+            </div>
+
+            <p>
+                Configuré un temporizador con un periodo
+                de 100 milisegundos para ejecutar la función
+                encargada de gestionar el comportamiento
+                del robot.
+            </p>
+
+            <pre><code>timer_ = create_wall_timer(
+    100ms,
+    std::bind(&amp;FollowBall::follow_objective, this)
+);</code></pre>
+
+            <h3>Máquina de estados finitos</h3>
+
+            <p>
+                Implementé una máquina de estados finitos
+                formada por tres estados, encargados de
+                gestionar el seguimiento de la pelota
+                y su búsqueda cuando deja de ser detectada.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Estado 0</span>
+                    <strong>FOLLOW</strong>
+                    <p>
+                        Seguimiento del objetivo mediante
+                        la combinación de los vectores
+                        de atracción y repulsión.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Estado 1</span>
+                    <strong>RIGHT_TURN</strong>
+                    <p>
+                        Giro hacia la derecha para
+                        recuperar la referencia visual
+                        de la pelota.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Estado 2</span>
+                    <strong>LEFT_TURN</strong>
+                    <p>
+                        Giro hacia la izquierda para
+                        recuperar la referencia visual
+                        de la pelota.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                Durante el seguimiento, el robot permanece
+                en el estado FOLLOW mientras se detecta
+                el objetivo.
+            </p>
+
+            <p>
+                Cuando pierde la referencia visual, selecciona
+                uno de los dos estados de giro en función
+                de la última dirección registrada de la pelota.
+            </p>
+
+            <p>
+                Una vez recuperada la detección, vuelve al
+                estado FOLLOW para continuar el seguimiento.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/follow_ball/follow_ball_FSM.png"
+                         alt="Diagrama de la máquina de estados del robot FollowBall"
+                         loading="lazy">
+                    <figcaption>
+                        Diagrama de la máquina de estados
+                        finitos que desarrollé para gestionar
+                        el seguimiento y la búsqueda de la pelota
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Seguimiento mediante campos de fuerzas virtuales</h3>
+
+            <p>
+                Dentro del estado FOLLOW implementé el cálculo
+                del vector objetivo a partir de las componentes
+                de los vectores de atracción y repulsión.
+            </p>
+
+            <p>
+                El método de campos de fuerzas virtuales
+                combina un vector orientado hacia el objetivo
+                con otro orientado en sentido contrario al
+                obstáculo detectado.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/follow_ball/follow_ball_vff.png"
+                         alt="Representación de los vectores de atracción, repulsión y fuerza resultante"
+                         loading="lazy">
+                    <figcaption>
+                        Representación del método VFF incluida
+                        en el enunciado de la práctica: vector
+                        de atracción en azul, vector de repulsión
+                        en rojo y vector resultante en verde
+                    </figcaption>
+                </figure>
+            </div>
+
+            <p>
+                Para la componente X utilicé el valor absoluto
+                de la suma de ambos vectores, mientras que
+                la componente Y se obtiene mediante su
+                suma directa.
+            </p>
+
+            <pre><code>objective_vector_.x = std::abs(
+    last_attractive_vector_.x +
+    last_repulsive_vector_.x
+);
+
+objective_vector_.y =
+    last_attractive_vector_.y +
+    last_repulsive_vector_.y;</code></pre>
+
+            <p>
+                A partir del vector resultante calculé
+                la velocidad lineal mediante su módulo
+                y la velocidad angular mediante la
+                función atan2().
+            </p>
+
+            <pre><code>current_vel_.linear.x = sqrt(
+    objective_vector_.x * objective_vector_.x +
+    objective_vector_.y * objective_vector_.y
+);
+
+current_vel_.angular.z = -1 * atan2(
+    objective_vector_.y,
+    objective_vector_.x
+);</code></pre>
+
+            <p>
+                El cálculo permite incorporar tanto la
+                dirección hacia la pelota como la
+                información de repulsión obtenida
+                a partir del sensor láser.
+            </p>
+
+            <h3>Limitación de velocidades</h3>
+
+            <p>
+                Para limitar las consignas de velocidad
+                utilicé la función std::clamp(), estableciendo
+                unos valores mínimos y máximos mediante
+                los parámetros de configuración del nodo.
+            </p>
+
+            <pre><code>current_vel_.linear.x = std::clamp(
+    current_vel_.linear.x,
+    min_l_vel_,
+    max_vel_
+);
+
+current_vel_.angular.z = std::clamp(
+    current_vel_.angular.z,
+    min_a_vel_,
+    max_vel_
+);
+
+vel_pub_-&gt;publish(current_vel_);</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Velocidad lineal mínima</span>
+                    <strong>0 m/s</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Velocidad lineal máxima</span>
+                    <strong>0,25 m/s</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Velocidad angular mínima</span>
+                    <strong>-0,25 rad/s</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Velocidad angular máxima</span>
+                    <strong>0,25 rad/s</strong>
+                </div>
+            </div>
+
+            <h3>Búsqueda y recuperación del objetivo</h3>
+
+            <p>
+                Para evitar que el robot busque siempre
+                la pelota en la misma dirección, incorporé
+                una variable que almacena información
+                sobre su última posición lateral detectada.
+            </p>
+
+            <p>
+                Esta variable se actualiza en función
+                del signo de la componente Y del
+                vector de atracción.
+            </p>
+
+            <pre><code>if (is_object.data) {
+    if (last_attractive_vector_.y &gt;= 0) {
+        lost_right_ = true;
+    } else {
+        lost_right_ = false;
+    }
+}</code></pre>
+
+            <p>
+                Cuando deja de detectarse la pelota,
+                la función check_turn() selecciona
+                el estado de giro correspondiente.
+            </p>
+
+            <pre><code>void
+FollowBall::check_turn()
+{
+    if (lost_right_) {
+        go_state(RIGHT_TURN);
+    } else {
+        go_state(LEFT_TURN);
+    }
+}</code></pre>
+
+            <p>
+                Durante los estados de búsqueda, la
+                velocidad lineal se establece en cero
+                y se aplica una velocidad angular
+                constante hasta recuperar la detección.
+            </p>
+
+            <pre><code>case RIGHT_TURN:
+    current_vel_.linear.x = 0;
+    current_vel_.angular.z = turn_right_vel_;
+
+    vel_pub_-&gt;publish(current_vel_);
+
+    if (is_object.data) {
+        go_state(FOLLOW);
+    }
+    break;
+
+case LEFT_TURN:
+    current_vel_.linear.x = 0;
+    current_vel_.angular.z = turn_left_vel_;
+
+    vel_pub_-&gt;publish(current_vel_);
+
+    if (is_object.data) {
+        go_state(FOLLOW);
+    }
+    break;</code></pre>
+
+            <h3>Configuración mediante parámetros</h3>
+
+            <p>
+                Incorporé un archivo params.yaml para
+                centralizar los valores utilizados
+                por los nodos de seguimiento,
+                procesamiento visual y detección
+                de obstáculos.
+            </p>
+
+            <pre><code>follow_ball:
+  ros__parameters:
+    use_sim_time: true
+    max_vel: 0.25
+    min_l_vel: 0.0
+    min_a_vel: -0.25
+    turn_right_vel: -0.25
+    turn_left_vel: 0.25
+
+hsv_filter_node:
+  ros__parameters:
+    use_sim_time: true
+    min_h: 160
+    max_h: 180
+    min_s: 120
+    max_s: 255
+    min_v: 130
+    max_v: 255
+
+obstacle_detector_node:
+  ros__parameters:
+    use_sim_time: true
+    min_distance: 1.0</code></pre>
+
+            <p>
+                Esta configuración permite modificar
+                los límites de velocidad, las velocidades
+                de giro, los intervalos cromáticos y
+                la distancia configurada para la
+                detección de obstáculos.
+            </p>
+
+            <h3>Integración mediante un archivo de lanzamiento</h3>
+
+            <p>
+                Desarrollé un archivo de lanzamiento
+                de ROS 2 para iniciar conjuntamente
+                los tres nodos necesarios para el
+                funcionamiento de la aplicación.
+            </p>
+
+            <p>
+                El launch carga el archivo de parámetros
+                y establece los remapeos necesarios para
+                conectar los nodos de procesamiento
+                con los tópicos de la cámara y del
+                sensor láser.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Imagen de la cámara</span>
+                    <strong>/camera/color/image_raw</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Información de la cámara</span>
+                    <strong>/camera/color/camera_info</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Mediciones del láser</span>
+                    <strong>/scan</strong>
+                </div>
+            </div>
+
+            <h3>Organización del proyecto</h3>
+
+            <p>
+                Organicé la implementación dentro
+                del paquete follow_ball_cpp, separando
+                el código fuente, las interfaces,
+                los parámetros de configuración
+                y el archivo de lanzamiento.
+            </p>
+
+            <pre><code>p5-followball-jmartinm2021/
+├── FSM.drawio
+├── README.md
+└── follow_ball_cpp/
+    ├── config/
+    │   └── params.yaml
+    ├── include/
+    │   └── follow_ball_cpp/
+    │       └── FollowBall.hpp
+    ├── launch/
+    │   └── launch.py
+    ├── src/
+    │   ├── follow_ball_cpp/
+    │   │   └── FollowBall.cpp
+    │   └── follow_ball_main.cpp
+    ├── CMakeLists.txt
+    └── package.xml</code></pre>
+
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé una aplicación ROS 2 orientada
+                al seguimiento autónomo de una pelota
+                mediante la combinación de información
+                visual y mediciones del sensor láser.
+            </p>
+
+            <p>
+                La implementación utiliza campos de fuerzas
+                virtuales para generar las consignas
+                de movimiento del robot a partir de
+                los vectores de atracción y repulsión.
+            </p>
+
+            <p>
+                Mediante la máquina de estados finitos
+                incorporé un comportamiento de búsqueda
+                que permite al robot intentar recuperar
+                la referencia visual del objetivo cuando
+                deja de detectarlo.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos
+                de navegación reactiva, segmentación
+                cromática, procesamiento de información
+                sensorial, control de robots móviles
+                y comunicación entre nodos mediante ROS 2.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

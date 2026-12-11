@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios ROS 2 y TF2 | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Control de desplazamiento de un robot móvil mediante servicios ROS 2 y TF2</h1>
+
+            <p class="page-description">
+                Desarrollo de una arquitectura cliente-servidor
+                en C++ mediante servicios personalizados de ROS 2,
+                utilizando transformaciones TF2 y una máquina
+                de estados finitos para gestionar el
+                desplazamiento de un robot móvil.
+            </p>
+
+            <div class="tags">
+                <span>C++</span>
+                <span>ROS 2</span>
+                <span>TF2</span>
+                <span>ROS 2 Services</span>
+                <span>FSM</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://github.com/Docencia-fmrico/2024-p4-serviceforward-jmartinm2021"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/service_forward/forward_cover.jpg"
+             alt="Plataforma robótica móvil Kobuki">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Arquitectura Software para Robots</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2024</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el desarrollo de una
+                arquitectura de comunicación cliente-servidor
+                mediante ROS 2, cuyo objetivo es permitir
+                que un robot móvil Kobuki avance una
+                distancia solicitada por el usuario.
+            </p>
+
+            <p>
+                El nodo cliente recibe la distancia deseada
+                y realiza una solicitud al nodo servidor
+                mediante un servicio personalizado.
+            </p>
+
+            <p>
+                El servidor utiliza las transformaciones
+                espaciales proporcionadas por TF2 para
+                calcular el desplazamiento del robot
+                respecto a su posición inicial y gestionar
+                su movimiento mediante una máquina
+                de estados finitos.
+            </p>
+
+            <p>
+                El proyecto se centra en la comunicación
+                entre nodos, la definición de interfaces
+                y el manejo de sistemas de coordenadas
+                dentro de una arquitectura robótica
+                basada en ROS 2.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar nodos de ROS 2 mediante C++ y rclcpp.</li>
+                <li>Implementar una arquitectura de comunicación cliente-servidor.</li>
+                <li>Definir una interfaz de servicio personalizada.</li>
+                <li>Gestionar solicitudes asíncronas entre nodos.</li>
+                <li>Obtener transformaciones espaciales mediante TF2.</li>
+                <li>Calcular el desplazamiento relativo del robot.</li>
+                <li>Implementar una máquina de estados finitos.</li>
+                <li>Generar y publicar comandos de velocidad.</li>
+                <li>Automatizar el lanzamiento de los nodos mediante ROS 2 Launch.</li>
+            </ul>
+        </section>
+
+        <!-- Arquitectura -->
+        <section class="project-section">
+            <h2>Arquitectura del sistema</h2>
+
+            <p>
+                Organicé el proyecto en dos paquetes
+                de ROS 2, separando la definición de
+                interfaces de la implementación de los nodos.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Paquete de interfaces</span>
+                    <strong>service_forward_interfaces</strong>
+                    <p>
+                        Definición de las interfaces de
+                        comunicación del proyecto.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Paquete de implementacion</span>
+                    <strong>service_forward</strong>
+                    <p>
+                        Implementación de los nodos
+                        cliente y servidor en C++.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Comunicación entre componentes</h3>
+
+            <p>
+                El cliente envía una solicitud de
+                desplazamiento al servidor mediante el
+                servicio my_service.
+            </p>
+
+            <p>
+                El servidor procesa la distancia solicitada,
+                consulta las transformaciones disponibles
+                mediante TF2 y publica comandos de velocidad
+                en el tópico cmd_vel.
+            </p>
+
+            <pre><code>ClientNode
+    │
+    │ GetInformation.srv
+    ▼
+ServerNode
+    │
+    ├── TF2: odom / base_footprint
+    │
+    ├── Cálculo del desplazamiento
+    │
+    ├── FSM: FORWARD / STOP
+    │
+    ▼
+cmd_vel
+    │
+    ▼
+Kobuki</code></pre>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Definición de un servicio personalizado</h3>
+
+            <p>
+                Para realizar la comunicación entre el
+                cliente y el servidor utilicé una
+                interfaz personalizada denominada
+                GetInformation.srv.
+            </p>
+
+            <p>
+                La solicitud contiene la distancia que
+                debe recorrer el robot, representada
+                mediante un valor de tipo float64.
+                La respuesta utiliza un mensaje Empty.
+            </p>
+
+            <pre><code>float64 distance
+---
+std_msgs/Empty response</code></pre>
+
+            <h3>Implementación del nodo cliente</h3>
+
+            <p>
+                El nodo cliente se encarga de recibir
+                como argumento la distancia solicitada
+                y establecer la comunicación con
+                el servidor.
+            </p>
+
+            <p>
+                Mediante wait_for_service() se comprueba
+                periódicamente la disponibilidad del
+                servicio antes de enviar la solicitud.
+            </p>
+
+            <p>
+                Una vez disponible, se construye la
+                petición y se realiza una llamada
+                asíncrona mediante async_send_request().
+            </p>
+
+            <p>
+                El cliente espera la respuesta del
+                servidor mediante
+                spin_until_future_complete(),
+                finalizando la comunicación una vez
+                recibida dicha respuesta.
+            </p>
+
+            <h3>Implementación del nodo servidor</h3>
+
+            <p>
+                El nodo servidor recibe las solicitudes
+                mediante un servicio registrado con
+                la función create_service().
+            </p>
+
+            <p>
+                Al recibir una nueva solicitud, se
+                actualiza la distancia objetivo y
+                se activa la adquisición de una
+                nueva referencia espacial para
+                calcular el desplazamiento.
+            </p>
+
+            <p>
+                Organicé el funcionamiento del servidor
+                mediante dos temporizadores
+                periódicos: uno encargado de consultar
+                las transformaciones y otro responsable
+                de gestionar el movimiento del robot.
+            </p>
+
+            <h3>Obtención de transformaciones mediante TF2</h3>
+
+            <p>
+                Para determinar el desplazamiento del robot
+                utilicé la biblioteca TF2, que permite
+                consultar y operar con transformaciones
+                entre diferentes sistemas de coordenadas.
+            </p>
+
+            <p>
+                Trabajé con los sistemas de referencia
+                odom y base_footprint, obteniendo la
+                transformación que representa la posición
+                y orientación del robot respecto al
+                sistema de coordenadas odométrico.
+            </p>
+
+            <p>
+                La disponibilidad de las transformaciones
+                se comprueba mediante canTransform(),
+                mientras que lookupTransform() permite
+                obtener su valor.
+            </p>
+
+            <h3>Cálculo del desplazamiento relativo</h3>
+
+            <p>
+                Al comenzar una nueva solicitud se almacena
+                la transformación inicial del robot.
+                Posteriormente, se obtiene su transformación
+                actual durante el desplazamiento.
+            </p>
+
+            <p>
+                Mediante la inversa de la transformación
+                inicial y su composición con la transformación
+                actual se calcula la pose relativa del
+                robot respecto al punto de partida.
+            </p>
+
+            <pre><code>tf2::Transform bf2bfa =
+    odom2bf_inverse * odom2bfa;
+
+double x = bf2bfa.getOrigin().x();
+double y = bf2bfa.getOrigin().y();
+
+actual_distance_ = sqrt(x * x + y * y);</code></pre>
+
+            <p>
+                A partir de las componentes de traslación
+                x e y se calcula la distancia euclídea
+                entre la posición inicial y la actual.
+            </p>
+
+            <p>
+                Esta distancia se compara con el valor
+                solicitado por el cliente para determinar
+                cuándo debe detenerse el robot.
+            </p>
+
+            <h3>Máquina de estados finitos</h3>
+
+            <p>
+                Organicé el comportamiento del robot
+                mediante una máquina de estados finitos
+                compuesta por dos estados.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Estado</span>
+                    <strong>FORWARD</strong>
+                    <p>
+                        Avance a velocidad constante
+                        mientras no se alcanza la
+                        distancia solicitada.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Estado</span>
+                    <strong>STOP</strong>
+                    <p>
+                        Publicación de velocidad nula
+                        cuando se alcanza la distancia
+                        objetivo.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                La transición entre estados se determina
+                mediante la función check_distance(),
+                que comprueba si el desplazamiento
+                calculado es igual o superior a
+                la distancia solicitada.
+            </p>
+
+            <h3>Publicación de comandos de velocidad</h3>
+
+            <p>
+                El servidor utiliza un publicador de
+                mensajes geometry_msgs/msg/Twist para
+                enviar comandos de velocidad al robot
+                mediante el tópico cmd_vel.
+            </p>
+
+            <p>
+                La componente lineal de la velocidad
+                se establece en función del estado
+                activo de la máquina de estados.
+            </p>
+        </section>
+
+        <!-- Configuracion -->
+        <section class="project-section">
+            <h2>Configuración del sistema</h2>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Periodo de los temporizadores</span>
+                    <strong>50 ms</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Frecuencia nominal</span>
+                    <strong>20 Hz</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Distancia configurada en el launch</span>
+                    <strong>2 m</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Estados de funcionamiento</span>
+                    <strong>2</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Servicio</span>
+                    <strong>my_service</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tópico de velocidad</span>
+                    <strong>cmd_vel</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lanzamiento -->
+        <section class="project-section">
+            <h2>Lanzamiento y ejecución</h2>
+
+            <p>
+                Para facilitar la ejecución conjunta
+                del cliente y el servidor desarrollé
+                un archivo launch de ROS 2 en Python.
+            </p>
+
+            <p>
+                El archivo permite iniciar ambos nodos
+                y establecer la distancia solicitada
+                mediante los argumentos del ejecutable
+                del cliente.
+            </p>
+
+            <p>
+                También es posible ejecutar los nodos
+                de manera independiente desde diferentes
+                terminales.
+            </p>
+
+            <h3>Ejecución del servidor</h3>
+
+            <pre><code>ros2 run service_forward server</code></pre>
+
+            <h3>Ejecución del cliente</h3>
+
+            <pre><code>ros2 run service_forward client 2</code></pre>
+
+            <p>
+                En este ejemplo, el cliente realiza
+                una solicitud de desplazamiento
+                de dos metros al servidor.
+            </p>
+        </section>
+
+        <!-- Demostracion en video -->
+        <section class="project-section">
+            <h2>Demostración en vídeo</h2>
+
+            <p>
+                Demostración del funcionamiento de la
+                arquitectura cliente-servidor y del
+                desplazamiento del robot mediante
+                las solicitudes realizadas a través
+                del servicio de ROS 2.
+            </p>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/service_forward/forward_sol.webm"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>
+                        Ejecución del sistema de desplazamiento
+                        mediante servicios ROS 2 y TF2
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé una arquitectura de
+                comunicación cliente-servidor mediante
+                ROS 2 que permite solicitar desplazamientos
+                a un robot móvil utilizando un servicio
+                personalizado.
+            </p>
+
+            <p>
+                La integración de TF2 permite calcular
+                la distancia relativa recorrida por
+                el robot y utilizarla como condición
+                para gestionar las transiciones de
+                la máquina de estados.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos
+                de arquitectura software para robots,
+                comunicación entre nodos, definición
+                de interfaces, transformaciones espaciales,
+                programación en C++ y gestión del
+                comportamiento robótico mediante ROS 2.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura de comportamientos jerárquicos | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catálogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentación del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Arquitectura de comportamientos jerárquicos mediante ROS 2</h1>
+
+            <p class="page-description">
+                Diseño y desarrollo de una arquitectura robótica basada
+                en subsumption y activación en cascada de nodos,
+                integrando comportamientos de búsqueda, persecución
+                y evasión mediante máquinas de estados finitos.
+            </p>
+
+            <div class="tags">
+                <span>C++</span>
+                <span>ROS 2</span>
+                <span>Subsumption</span>
+                <span>Cascade Lifecycle Nodes</span>
+                <span>FSM</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://github.com/Docencia-fmrico/p7-chase-and-runaway-jmartinm2021"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/chase_runaway/policearquitecture.png"
+             alt="Arquitectura jerárquica de comportamientos robóticos">
+
+        <!-- Información general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Arquitectura Software para Robots</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2024</strong>
+            </div>
+        </section>
+
+        <!-- Descripción -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto aborda el diseño de una arquitectura
+                software para un robot móvil capaz de alternar
+                entre diferentes comportamientos autónomos,
+                utilizando como caso de aplicación una dinámica
+                de policía y ladrón.
+            </p>
+
+            <p>
+                El comportamiento de policía tiene como objetivo
+                buscar y perseguir a una persona dentro del
+                entorno, mientras que el comportamiento de ladrón
+                se basa en una estrategia de navegación reactiva
+                mediante sensores de contacto.
+            </p>
+
+            <p>
+                La arquitectura se organiza siguiendo un modelo
+                de subsumption, dividiendo el comportamiento
+                global del robot en diferentes niveles y
+                componentes independientes.
+            </p>
+
+            <p>
+                Para gestionar la activación de estos componentes
+                se utilizan Cascade Lifecycle Nodes de ROS 2,
+                junto con máquinas de estados finitos encargadas
+                de determinar el comportamiento correspondiente
+                en cada situación.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Diseñar una arquitectura robótica basada en subsumption.</li>
+                <li>Descomponer comportamientos complejos en componentes independientes.</li>
+                <li>Implementar nodos de comportamiento mediante C++ y ROS 2.</li>
+                <li>Gestionar la activación de nodos mediante Cascade Lifecycle Nodes.</li>
+                <li>Diseñar máquinas de estados finitos jerárquicas.</li>
+                <li>Integrar información procedente de sistemas de percepción.</li>
+                <li>Trabajar con transformaciones espaciales mediante TF2.</li>
+                <li>Incorporar controladores PID para la generación de velocidades.</li>
+                <li>Implementar una estrategia de navegación reactiva Bump and Go.</li>
+                <li>Gestionar la ejecución concurrente de múltiples nodos.</li>
+            </ul>
+        </section>
+
+        <!-- Arquitectura software -->
+        <section class="project-section">
+            <h2>Arquitectura software</h2>
+
+            <p>
+                Estructuré el sistema mediante una arquitectura
+                jerárquica en la que los comportamientos de mayor
+                nivel gestionan la activación de comportamientos
+                subordinados.
+            </p>
+
+            <p>
+                Esta organización permite separar la lógica
+                encargada de seleccionar el rol del robot de
+                los comportamientos elementales responsables
+                de generar sus movimientos.
+            </p>
+
+            <h3>Comportamientos de alto nivel</h3>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Controlador principal</span>
+                    <strong>PoliceThiefBehavior</strong>
+                    <p>
+                        Gestión del rol activo y de las
+                        transiciones entre policía y ladrón.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Comportamiento de policía</span>
+                    <strong>PoliceBehavior</strong>
+                    <p>
+                        Gestión de los comportamientos
+                        de búsqueda y persecución.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Comportamiento de ladrón</span>
+                    <strong>ThiefBehavior</strong>
+                    <p>
+                        Gestión de los comportamientos
+                        de avance y evasión.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Comportamientos elementales</h3>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Búsqueda</span>
+                    <strong>SearchBehavior</strong>
+                    <p>
+                        Rotación del robot para facilitar
+                        la búsqueda de personas.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Persecución</span>
+                    <strong>PursuitBehavior</strong>
+                    <p>
+                        Generación de referencias de velocidad
+                        mediante TF2 y controladores PID.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Avance</span>
+                    <strong>ForwardBehavior</strong>
+                    <p>
+                        Generación de comandos de avance
+                        a velocidad constante.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Evasión</span>
+                    <strong>AvoidBehavior</strong>
+                    <p>
+                        Maniobra de retroceso y giro
+                        ante la detección de una colisión.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Organización jerárquica de los nodos</h3>
+
+            <pre><code>PoliceThiefBehavior
+│
+├── PoliceBehavior
+│   ├── SearchBehavior
+│   └── PursuitBehavior
+│
+└── ThiefBehavior
+    ├── ForwardBehavior
+    └── AvoidBehavior</code></pre>
+
+            <p>
+                Los comportamientos de giro y retroceso se
+                gestionan como estados internos de los nodos
+                correspondientes, en lugar de constituir
+                nodos de ROS 2 independientes.
+            </p>
+        </section>
+
+        <!-- Activación en cascada -->
+        <section class="project-section">
+            <h2>Activación en cascada de comportamientos</h2>
+
+            <p>
+                Implementé los diferentes componentes del sistema
+                mediante nodos derivados de
+                CascadeLifecycleNode.
+            </p>
+
+            <p>
+                Esta arquitectura permite gestionar el ciclo
+                de vida de los comportamientos subordinados
+                desde los nodos de nivel superior.
+            </p>
+
+            <p>
+                Utilicé las funciones add_activation() y
+                remove_activation() para establecer y eliminar
+                las dependencias de activación entre los
+                diferentes comportamientos.
+            </p>
+
+            <pre><code>add_activation("search_behavior");
+remove_activation("search_behavior");
+
+add_activation("pursuit_behavior");</code></pre>
+
+            <p>
+                Los nodos utilizan las funciones on_activate()
+                y on_deactivate() para gestionar los recursos
+                asociados a su ciclo de vida, incluyendo
+                temporizadores y publicadores de ROS 2.
+            </p>
+
+            <p>
+                De esta forma, la selección de comportamientos
+                se realiza de manera distribuida, manteniendo
+                separada la lógica de decisión de la lógica
+                de ejecución.
+            </p>
+        </section>
+
+        <!-- Máquinas de estados -->
+        <section class="project-section">
+            <h2>Máquinas de estados finitos</h2>
+
+            <p>
+                Organicé el comportamiento global del robot
+                mediante diferentes máquinas de estados finitos
+                distribuidas entre los niveles de la arquitectura.
+            </p>
+
+            <p>
+                Cada máquina de estados gestiona un conjunto
+                específico de comportamientos y establece
+                las condiciones necesarias para realizar
+                las transiciones correspondientes.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/chase_runaway/police_fsm.png"
+                         alt="Diagrama de máquinas de estados del sistema policía y ladrón"
+                         loading="lazy">
+                    <figcaption>
+                        Diseño de las máquinas de estados
+                        jerárquicas y sus condiciones de transición
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Máquina de estados principal</h3>
+
+            <p>
+                El nodo PoliceThiefBehavior gestiona tres
+                estados principales:
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>POLICE:</strong> activación del
+                    comportamiento de búsqueda y persecución.
+                </li>
+
+                <li>
+                    <strong>THIEF:</strong> activación del
+                    comportamiento de navegación reactiva.
+                </li>
+
+                <li>
+                    <strong>TURN:</strong> comportamiento
+                    intermedio de giro asociado al cambio de rol.
+                </li>
+            </ul>
+
+            <p>
+                Establecí una transición desde
+                el rol de policía cuando se alcanza una
+                determinada distancia respecto a la persona.
+            </p>
+
+            <p>
+                El rol de ladrón se mantiene durante un
+                intervalo temporal antes de iniciar la
+                transición de vuelta al comportamiento
+                de policía.
+            </p>
+
+            <h3>Máquina de estados del policía</h3>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>SEARCH:</strong> búsqueda de
+                    personas mediante la rotación del robot.
+                </li>
+
+                <li>
+                    <strong>PURSUIT:</strong> comportamiento
+                    de seguimiento de la persona detectada.
+                </li>
+            </ul>
+
+            <p>
+                La transición entre ambos estados se
+                determina mediante la información recibida
+                del sistema de detección de personas.
+            </p>
+
+            <h3>Máquina de estados del ladrón</h3>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>FORWARD:</strong> desplazamiento
+                    hacia delante a velocidad constante.
+                </li>
+
+                <li>
+                    <strong>AVOID:</strong> ejecución de una
+                    maniobra de evasión tras detectar una colisión.
+                </li>
+            </ul>
+
+            <h3>Máquina de estados de evasión</h3>
+
+            <p>
+                El comportamiento AvoidBehavior incorpora
+                su propia máquina de estados interna,
+                formada por dos estados:
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>BACK:</strong> desplazamiento
+                    hacia atrás para separarse del obstáculo.
+                </li>
+
+                <li>
+                    <strong>TURN:</strong> giro para modificar
+                    la orientación del robot.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Comportamiento de policía -->
+        <section class="project-section">
+            <h2>Comportamiento de policía</h2>
+
+            <h3>Búsqueda de personas</h3>
+
+            <p>
+                El nodo SearchBehavior se encarga de generar
+                comandos de velocidad angular para realizar
+                una búsqueda mediante la rotación del robot.
+            </p>
+
+            <p>
+                Paralelamente, PoliceBehavior recibe información
+                procedente de un sistema de detección de objetos
+                basado en YOLOv8 mediante el tópico
+                yolo/detections.
+            </p>
+
+            <p>
+                Las detecciones recibidas se analizan para
+                comprobar si alguna de ellas pertenece a la
+                clase person.
+            </p>
+
+            <p>
+                Esta información se utiliza como condición
+                para gestionar la transición entre los
+                estados de búsqueda y persecución.
+            </p>
+
+            <h3>Seguimiento mediante transformaciones TF2</h3>
+
+            <p>
+                El comportamiento PursuitBehavior incorpora
+                una estructura para trabajar con transformaciones
+                espaciales entre el robot, la cámara y la
+                persona detectada.
+            </p>
+
+            <p>
+                Para ello, utilicé los mecanismos de
+                consulta y publicación de transformaciones
+                proporcionados por TF2.
+            </p>
+
+            <p>
+                Planteé la composición de
+                transformaciones para expresar la posición
+                de la persona respecto al sistema de
+                coordenadas odométrico.
+            </p>
+
+            <pre><code>T_odom_person =
+    T_odom_camera * T_camera_person;</code></pre>
+
+            <p>
+                La transformación relativa entre el robot
+                y la persona constituye la referencia
+                espacial para generar las velocidades
+                del comportamiento de persecución.
+            </p>
+
+            <h3>Controladores PID</h3>
+
+            <p>
+                Para la generación de referencias de velocidad
+                incorporé dos controladores PID
+                independientes, correspondientes al movimiento
+                lineal y angular del robot.
+            </p>
+
+            <p>
+                El controlador lineal trabaja sobre la
+                distancia relativa, mientras que el
+                controlador angular utiliza la referencia
+                de orientación respecto a la persona.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Controlador PID lineal</span>
+                    <strong>Velocidad lineal</strong>
+                    <p>Kp = 0,6</p>
+                    <p>Ki = 0,05</p>
+                    <p>Kd = 0,35</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Controlador PID angular</span>
+                    <strong>Velocidad angular</strong>
+                    <p>Kp = 0,6</p>
+                    <p>Ki = 0,08</p>
+                    <p>Kd = 0,32</p>
+                </div>
+            </div>
+
+            <p>
+                Ambos controladores utilizan una implementación
+                común encapsulada en la clase PIDController,
+                permitiendo reutilizar la lógica de control
+                con diferentes configuraciones de ganancias.
+            </p>
+        </section>
+
+        <!-- Comportamiento de ladrón -->
+        <section class="project-section">
+            <h2>Comportamiento de ladrón</h2>
+
+            <p>
+                El comportamiento de ladrón se basa en una
+                estrategia de navegación reactiva denominada
+                Bump and Go.
+            </p>
+
+            <p>
+                A diferencia de una estrategia de navegación
+                global, este comportamiento toma decisiones
+                a partir de los eventos generados por los
+                sensores de contacto del robot.
+            </p>
+
+            <h3>Desplazamiento hacia delante</h3>
+
+            <p>
+                ForwardBehavior genera comandos de velocidad
+                lineal para mantener el desplazamiento del
+                robot mientras no se detecta una colisión.
+            </p>
+
+            <h3>Detección de obstáculos</h3>
+
+            <p>
+                ThiefBehavior recibe los eventos de los
+                sensores bumper del Kobuki mediante el
+                tópico /events/bumper.
+            </p>
+
+            <p>
+                Cuando se detecta un evento de contacto,
+                la máquina de estados selecciona el
+                comportamiento de evasión.
+            </p>
+
+            <h3>Maniobra de evasión</h3>
+
+            <p>
+                AvoidBehavior organiza la maniobra mediante
+                una secuencia de retroceso y giro, utilizando
+                referencias temporales para gestionar
+                las transiciones entre sus estados internos.
+            </p>
+
+            <p>
+                El diseño permite separar la reacción
+                ante una colisión de la lógica encargada
+                de mantener el desplazamiento hacia delante.
+            </p>
+        </section>
+
+        <!-- Comunicaciones -->
+        <section class="project-section">
+            <h2>Comunicación entre nodos</h2>
+
+            <p>
+                Los componentes utilizan el modelo de
+                comunicación mediante tópicos de ROS 2
+                para intercambiar información sensorial,
+                referencias espaciales y comandos de actuación.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Comandos de movimiento</span>
+                    <strong>/cmd_vel</strong>
+                    <p>
+                        Publicación de velocidades lineales
+                        y angulares.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Sensores de contacto</span>
+                    <strong>/events/bumper</strong>
+                    <p>
+                        Recepción de eventos de los sensores
+                        de contacto del robot.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Percepción</span>
+                    <strong>yolo/detections</strong>
+                    <p>
+                        Recepción de detecciones de objetos
+                        y personas.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Información espacial</span>
+                    <strong>distance2person</strong>
+                    <p>
+                        Comunicación de la distancia
+                        relativa a la persona.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Indicadores luminosos</span>
+                    <strong>output_led</strong>
+                    <p>
+                        Representación visual del rol
+                        seleccionado.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                La separación de los componentes mediante
+                interfaces de comunicación permite organizar
+                la arquitectura como un conjunto de nodos
+                especializados en diferentes tareas.
+            </p>
+        </section>
+
+        <!-- Indicadores luminosos -->
+        <section class="project-section">
+            <h2>Representación visual del estado del robot</h2>
+
+            <p>
+                El controlador principal incorpora la
+                publicación de comandos para los indicadores
+                luminosos del robot, asociando diferentes
+                colores a los estados de la máquina principal.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Indicador azul</span>
+                    <strong>POLICE</strong>
+                    <p>Comportamiento de policía.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Indicador rojo</span>
+                    <strong>THIEF</strong>
+                    <p>Comportamiento de ladrón.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Indicador verde</span>
+                    <strong>TURN</strong>
+                    <p>Giro y transición de comportamiento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejecución concurrente -->
+        <section class="project-section">
+            <h2>Ejecución concurrente</h2>
+
+            <p>
+                Organicé la ejecución de los diferentes nodos
+                mediante MultiThreadedExecutor
+                de ROS 2.
+            </p>
+
+            <p>
+                El programa principal instancia los siete
+                nodos de comportamiento y los incorpora
+                a un ejecutor multihilo configurado con
+                ocho hilos de ejecución.
+            </p>
+
+            <p>
+                Esta configuración permite gestionar
+                concurrentemente las diferentes operaciones
+                asociadas a los temporizadores, suscripciones
+                y mecanismos de ciclo de vida de los nodos.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Nodos de comportamiento</span>
+                    <strong>7</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Máquinas de estados</span>
+                    <strong>4</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Hilos del ejecutor</span>
+                    <strong>8</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Controladores PID</span>
+                    <strong>2</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Roles principales</span>
+                    <strong>2</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Arquitectura</span>
+                    <strong>Subsumption</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Durante el proyecto diseñé una arquitectura
+                software modular basada en comportamientos
+                jerárquicos, separando la selección de roles
+                de los componentes responsables de las
+                diferentes acciones del robot.
+            </p>
+
+            <p>
+                La implementación mediante Cascade Lifecycle
+                Nodes permite estructurar las relaciones de
+                activación entre comportamientos de
+                diferentes niveles.
+            </p>
+
+            <p>
+                La utilización de máquinas de estados finitos
+                facilita la representación de comportamientos
+                reactivos y de las condiciones necesarias
+                para realizar transiciones entre ellos.
+            </p>
+
+            <p>
+                El proyecto me permitió trabajar conjuntamente
+                conceptos de arquitectura software para robots,
+                programación concurrente, comunicación entre
+                nodos, gestión del ciclo de vida, percepción,
+                transformaciones espaciales y control de
+                plataformas robóticas móviles.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot aspirador autónomo | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICAS UNIVERSITARIAS</span>
+
+            <h1 class="page-title">Navegación y cobertura autónoma de un robot aspirador</h1>
+
+            <p class="page-description">
+                Desarrollo de dos estrategias de navegación autónoma
+                para un robot aspirador, mediante cobertura
+                pseudoaleatoria y planificación sistemática
+                del entorno.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>Gazebo</span>
+                <span>FSM</span>
+                <span>BSA</span>
+                <span>BFS</span>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/vacuum/vacuum_cover.jpg"
+             alt="Robot aspirador autónomo">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Prácticas universitarias</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Robótica Móvil y de Servicios</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2024 y 2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto reúne dos prácticas orientadas al desarrollo
+                de algoritmos de navegación autónoma para robots
+                aspiradores, cuyo objetivo es recorrer la mayor
+                superficie posible de un entorno doméstico.
+            </p>
+
+            <p>
+                La primera implementación se basa en una estrategia
+                de cobertura pseudoaleatoria, utilizando una máquina
+                de estados finitos y sensores para reaccionar ante
+                los obstáculos del entorno.
+            </p>
+
+            <p>
+                La segunda implementación incorpora información
+                sobre la posición del robot, una representación
+                discreta del entorno y algoritmos de planificación
+                para realizar una cobertura sistemática.
+            </p>
+
+            <p>
+                Ambas soluciones permiten estudiar diferentes
+                enfoques de navegación autónoma y sus ventajas
+                y limitaciones.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar algoritmos de navegación autónoma para robots móviles.</li>
+                <li>Implementar una estrategia de cobertura pseudoaleatoria.</li>
+                <li>Diseñar una máquina de estados finitos para gestionar el comportamiento del robot.</li>
+                <li>Procesar información procedente de sensores láser y de contacto.</li>
+                <li>Representar el entorno mediante un mapa discretizado en celdas.</li>
+                <li>Realizar transformaciones entre sistemas de coordenadas.</li>
+                <li>Implementar algoritmos de planificación de cobertura y búsqueda de caminos.</li>
+                <li>Utilizar la posición del robot para ejecutar las trayectorias planificadas.</li>
+            </ul>
+        </section>
+
+        <!-- Primera practica -->
+        <section class="project-section">
+            <h2>1. Cobertura pseudoaleatoria</h2>
+
+            <p>
+                En la primera implementación desarrollé una estrategia
+                de navegación reactiva sin necesidad de disponer
+                de un mapa previo del entorno ni realizar una
+                planificación global de la trayectoria.
+            </p>
+
+            <h3>Máquina de estados finitos</h3>
+
+            <p>
+                Organicé el comportamiento del robot mediante
+                una máquina de estados finitos (FSM) formada
+                por tres estados principales:
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>Spiral:</strong> movimiento en espiral
+                    hasta alcanzar la velocidad máxima establecida
+                    o detectar una colisión.
+                </li>
+
+                <li>
+                    <strong>Turn:</strong> giro de duración aleatoria,
+                    cuyo sentido se determina en función del sensor
+                    de contacto activado.
+                </li>
+
+                <li>
+                    <strong>Forward:</strong> desplazamiento
+                    rectilíneo durante un intervalo de tiempo
+                    aleatorio, interrumpido si se detecta
+                    un obstáculo.
+                </li>
+            </ul>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/vacuum/vacuum_FSM.jpg"
+                         alt="Máquina de estados finitos del robot aspirador"
+                         loading="lazy">
+                    <figcaption>Diagrama de estados del algoritmo reactivo</figcaption>
+                </figure>
+            </div>
+
+            <h3>Detección y evasión de obstáculos</h3>
+
+            <p>
+                Utilicé sensores de contacto (bumpers)
+                para detectar colisiones y determinar el sentido
+                de giro del robot.
+            </p>
+
+            <p>
+                Incorporé un sensor láser para detectar
+                obstáculos frontales y modificar el comportamiento
+                antes de que se produzca una colisión.
+            </p>
+
+            <h3>Patrones de movimiento pseudoaleatorios</h3>
+
+            <p>
+                Generé intervalos de tiempo variables
+                para los desplazamientos rectilíneos y los giros
+                mediante las bibliotecas random y time de Python.
+            </p>
+
+            <p>
+                La combinación de estos movimientos con las
+                trayectorias en espiral tiene como objetivo
+                favorecer la exploración de diferentes regiones
+                del entorno.
+            </p>
+
+            <h3>Ajuste experimental</h3>
+
+            <p>
+                Ajusté las velocidades lineales y angulares,
+                los tiempos de desplazamiento y las duraciones de giro
+                para encontrar un equilibrio entre la aleatoriedad
+                del movimiento y la cobertura del entorno.
+            </p>
+
+            <h3>Demostración en vídeo</h3>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/vacuum/vacuum_pseudo.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Resultados de cobertura pseudoaleatoria</figcaption>
+                </figure>
+            </div>
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/vacuum-cleaner-4ehc"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Segunda practica -->
+        <section class="project-section">
+            <h2>2. Cobertura planificada y autolocalización</h2>
+
+            <p>
+                En la segunda implementación abordé la cobertura
+                del entorno mediante una estrategia planificada,
+                utilizando un mapa y la posición del robot para
+                organizar sistemáticamente su recorrido.
+            </p>
+
+            <h3>Transformación de coordenadas</h3>
+
+            <p>
+                Realicé la conversión entre las coordenadas del mundo
+                de simulación y las coordenadas del mapa
+                bidimensional mediante una transformación
+                basada en factores de escala y traslación.
+            </p>
+
+            <h3>Discretización del mapa</h3>
+
+            <p>
+                Dividí el entorno en celdas de 37 × 37 píxeles,
+                teniendo en cuenta las dimensiones del robot.
+                Cada celda se clasifica según su ocupación
+                y su estado dentro del algoritmo de cobertura.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/vacuum/vacuum_retorno.gif"
+                         alt="Mapa discretizado en celdas"
+                         loading="lazy">
+                    <figcaption>Retorno a una casilla valida</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/vacuum/vacuum_plan.gif"
+                         alt="Trayectoria planificada sobre el mapa"
+                         loading="lazy">
+                    <figcaption>Planificación de cobertura</figcaption>
+                </figure>
+            </div>
+
+            <h3>Planificación de cobertura mediante BSA</h3>
+
+            <p>
+                Implementé el algoritmo Backtracking Spiral
+                Algorithm (BSA) para organizar el recorrido
+                de las regiones accesibles del mapa.
+            </p>
+
+            <p>
+                Durante la planificación se identifican puntos
+                críticos, en los que no quedan celdas vecinas
+                pendientes de cubrir, y puntos de retorno desde
+                los que puede continuar la exploración.
+            </p>
+
+            <h3>Búsqueda de caminos mediante BFS</h3>
+
+            <p>
+                Al alcanzar un punto crítico, se selecciona
+                un punto de retorno mediante la distancia
+                Manhattan y se calcula una ruta hacia él
+                utilizando una búsqueda en anchura (BFS).
+            </p>
+
+            <h3>Ejecución de la trayectoria</h3>
+
+            <p>
+                Implementé el seguimiento de los centros de las celdas
+                planificadas mediante el control de la posición
+                y orientación del robot, considerando cuatro
+                direcciones principales de desplazamiento.
+            </p>
+
+            <h3>Demostración en vídeo</h3>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/vacuum/vacuum_localized.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Resultados de cobertura planificada</figcaption>
+                </figure>
+            </div>
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/blog-robotica-de-servicios-104a#p1-localized-vacuum-cleaner"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Galeria de resultados -->
+        <section class="project-section">
+            <h2>Resultados de cobertura</h2>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/vacuum/vacuum_pseduo_end.png"
+                         alt="Resultados de cobertura pseudoaleatoria"
+                         loading="lazy">
+                    <figcaption>Cobertura mediante navegación reactiva</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/vacuum/vacuum_local_end.png"
+                         alt="Resultados de cobertura planificada"
+                         loading="lazy">
+                    <figcaption>Cobertura mediante planificación BSA</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Comparacion -->
+        <section class="project-section">
+            <h2>Comparación de estrategias</h2>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Primera implementación</span>
+                    <strong>Cobertura pseudoaleatoria</strong>
+                    <p>
+                        Navegación reactiva mediante sensores,
+                        máquinas de estados y movimientos de
+                        duración variable.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Segunda implementación</span>
+                    <strong>Cobertura planificada</strong>
+                    <p>
+                        Navegación basada en un mapa discretizado,
+                        información de posición y planificación
+                        mediante BSA y BFS.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                La estrategia pseudoaleatoria presenta la ventaja
+                de no necesitar un mapa previo del entorno,
+                mientras que la estrategia planificada permite
+                organizar el recorrido de manera sistemática
+                y registrar las regiones pendientes de cubrir.
+            </p>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Con el desarrollo de ambas implementaciones pude
+                abordar el problema de la cobertura autónoma
+                mediante dos arquitecturas de navegación diferentes:
+                una reactiva y otra basada en planificación.
+            </p>
+
+            <p>
+                Durante los proyectos trabajé conceptos
+                de programación de comportamientos autónomos,
+                gestión de sensores, máquinas de estados,
+                transformación de coordenadas, representación
+                de mapas y algoritmos de búsqueda y planificación.
+            </p>
+
+            <p>
+                Estas prácticas me permitieron comprender las
+                diferencias entre los sistemas que reaccionan
+                directamente a las condiciones del entorno
+                y aquellos que utilizan una representación
+                del espacio para planificar sus movimientos.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

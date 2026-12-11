@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatización logística | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Automatización logística de un almacén mediante robots autónomos</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema de navegación autónoma
+                para el transporte de estanterías en un almacén,
+                mediante algoritmos de planificación de trayectorias
+                y considerando diferentes configuraciones cinemáticas.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>OMPL</span>
+                <span>RRTConnect</span>
+                <span>RRT*</span>
+                <span>Ackermann</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/blog-robotica-de-servicios-104a#p4-amazon-warehouse"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/amazon/amazon_cover.png"
+             alt="Robot autónomo en un almacén logístico">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Robótica de Servicios</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en la programación de un
+                robot móvil encargado de recoger y transportar
+                estanterías dentro de un almacén automatizado,
+                utilizando algoritmos de planificación de
+                trayectorias.
+            </p>
+
+            <p>
+                Desarrollé dos implementaciones adaptadas
+                a diferentes configuraciones cinemáticas:
+                un robot holonómico y un robot con geometría
+                Ackermann.
+            </p>
+
+            <p>
+                La planificación tiene en cuenta tanto las
+                características de movimiento de cada robot
+                como sus dimensiones y las de la carga
+                transportada, evitando colisiones con los
+                obstáculos del entorno.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar un sistema de navegación autónoma para aplicaciones logísticas.</li>
+                <li>Representar los obstáculos del almacén mediante un mapa bidimensional.</li>
+                <li>Realizar transformaciones entre coordenadas del mapa y del simulador.</li>
+                <li>Utilizar la biblioteca OMPL para planificar trayectorias.</li>
+                <li>Implementar un sistema de validación geométrica de estados.</li>
+                <li>Aplicar los algoritmos RRTConnect y RRT*.</li>
+                <li>Considerar las restricciones cinemáticas de diferentes robots móviles.</li>
+                <li>Implementar el seguimiento de trayectorias planificadas.</li>
+                <li>Replanificar las rutas en función de las dimensiones de la carga.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Representación del entorno y transformación de coordenadas</h3>
+
+            <p>
+                El almacén se representa mediante un mapa
+                bidimensional de 279 × 415 píxeles, correspondiente
+                a un entorno de 20,62 metros de longitud y
+                13,6 metros de anchura.
+            </p>
+
+            <p>
+                Implementé transformaciones entre las
+                coordenadas del mapa y las coordenadas del
+                mundo de simulación para representar los
+                obstáculos y las posiciones del robot en
+                un sistema de referencia común.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/amazon/amazon_map.png"
+                         alt="Mapa bidimensional del almacén"
+                         loading="lazy">
+                    <figcaption>Mapa del almacén</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/amazon/amazon_world.jpg"
+                         alt="Entorno de simulación logística"
+                         loading="lazy">
+                    <figcaption>Entorno de simulación</figcaption>
+                </figure>
+            </div>
+
+            <h3>Identificación de obstáculos</h3>
+
+            <p>
+                Procesé el mapa para distinguir las
+                regiones transitables de las ocupadas y
+                almacenar las posiciones de los obstáculos
+                en coordenadas del mundo.
+            </p>
+
+            <h3>Validación geométrica y detección de colisiones</h3>
+
+            <p>
+                Implementé una función de validación
+                de estados que considera la geometría
+                rectangular del robot.
+            </p>
+
+            <p>
+                Para comprobar la validez de una posición,
+                se genera un conjunto de puntos distribuidos
+                sobre la geometría del robot y se transforman
+                según su posición y orientación.
+            </p>
+
+            <p>
+                Una configuración se descarta cuando alguno
+                de estos puntos se encuentra fuera de los
+                límites del almacén o demasiado próximo
+                a un obstáculo.
+            </p>
+
+            <h3>Planificación de trayectorias mediante OMPL</h3>
+
+            <p>
+                Utilicé la biblioteca Open Motion
+                Planning Library (OMPL) para generar
+                trayectorias válidas entre la posición
+                inicial del robot y su destino.
+            </p>
+
+            <p>
+                Adapté la configuración del espacio de estados
+                y del algoritmo de planificación
+                a las características cinemáticas de
+                cada robot.
+            </p>
+        </section>
+
+        <!-- Robot holonomico -->
+        <section class="project-section">
+            <h2>1. Robot holonómico</h2>
+
+            <h3>Espacio de estados SE(2)</h3>
+
+            <p>
+                Representé la pose del robot mediante
+                sus coordenadas bidimensionales y su
+                orientación angular, utilizando SE2StateSpace
+                de OMPL.
+            </p>
+
+            <h3>Planificación mediante RRTConnect</h3>
+
+            <p>
+                Utilicé el algoritmo RRTConnect de OMPL
+                para generar trayectorias entre la posición
+                inicial y la posición objetivo del robot.
+            </p>
+
+            <h3>Seguimiento de trayectorias</h3>
+
+            <p>
+                El robot ajusta continuamente su velocidad
+                angular para orientarse hacia el siguiente
+                punto de la trayectoria mientras avanza.
+                Su capacidad de girar sobre su propio eje
+                facilita las correcciones de orientación.
+            </p>
+
+            <p>
+                La capacidad de girar sobre su propio eje
+                permite realizar correcciones de orientación
+                sin necesidad de efectuar grandes maniobras.
+            </p>
+
+            <h3>Demostración en vídeo</h3>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/amazon/amazon_mini_holonomic.webp">
+                        <source src="../assets/videos/amazon/amazon_holonomic.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Prueba del algoritmo en un espacio de aparcamiento abierto.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Robot Ackermann -->
+        <section class="project-section">
+            <h2>2. Robot con geometría Ackermann</h2>
+
+            <h3>Restricciones cinemáticas</h3>
+
+            <p>
+                A diferencia del robot holonómico, el robot
+                con geometría Ackermann no puede girar sobre
+                su propio eje y debe respetar un radio
+                mínimo de giro.
+            </p>
+
+            <p>
+                Estas restricciones deben tenerse en cuenta
+                durante la planificación para garantizar
+                que las trayectorias generadas sean
+                compatibles con su capacidad de movimiento.
+            </p>
+
+            <h3>Espacio de estados Dubins</h3>
+
+            <p>
+                Utilicé DubinsStateSpace para representar
+                trayectorias que combinan segmentos rectos
+                y curvas, respetando las restricciones
+                de curvatura del vehículo.
+            </p>
+
+            <h3>Planificación mediante RRT*</h3>
+
+            <p>
+                Apliqué el algoritmo RRT* para encontrar
+                trayectorias válidas y mejorar progresivamente
+                su calidad conforme avanza el proceso
+                de planificación.
+            </p>
+
+            <h3>Seguimiento de trayectorias</h3>
+
+            <p>
+                Implementé una estrategia de movimiento
+                adaptada a la geometría Ackermann, ajustando
+                la dirección del vehículo para seguir los
+                puntos de la trayectoria y respetar sus
+                restricciones de giro.
+            </p>
+
+            <h3>Demostración en vídeo</h3>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/amazon/amazon_mini_ackerman.webp">
+                        <source src="../assets/videos/amazon/amazon_ackerman.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Prueba del algoritmo en un espacio de aparcamiento abierto.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Transporte de carga -->
+        <section class="project-section">
+            <h2>Transporte de estanterías y replanificación</h2>
+
+            <p>
+                Una vez alcanzada y recogida la estantería,
+                las dimensiones efectivas del robot cambian,
+                afectando a su capacidad para desplazarse
+                por determinadas regiones del almacén.
+            </p>
+
+            <p>
+                Por este motivo, se actualizan las dimensiones
+                utilizadas por el algoritmo de validación
+                geométrica y se genera una nueva trayectoria
+                hacia la posición de destino.
+            </p>
+
+            <p>
+                La nueva planificación tiene en cuenta
+                la geometría del conjunto robot-estantería,
+                manteniendo las restricciones cinemáticas
+                correspondientes a cada configuración.
+            </p>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                El proyecto me permitió desarrollar dos sistemas
+                de navegación autónoma para aplicaciones
+                logísticas, adaptando la planificación y
+                ejecución de trayectorias a diferentes
+                configuraciones cinemáticas.
+            </p>
+
+            <p>
+                Durante el desarrollo trabajé conceptos
+                de planificación de movimientos basada en
+                muestreo, representación de espacios de estados,
+                validación geométrica, detección de colisiones
+                y control de robots móviles.
+            </p>
+
+            <p>
+                La incorporación del transporte de estanterías
+                me permitió abordar un problema adicional de
+                planificación en el que las dimensiones
+                del robot varían durante la ejecución de
+                la tarea.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

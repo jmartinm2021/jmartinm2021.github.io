@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control no lineal de un manipulador RR | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Control no lineal de un manipulador robótico de dos grados de libertad</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema de seguimiento de trayectorias
+                cartesianas mediante linealización por realimentación,
+                modelado dinámico, control PD y compensación gravitatoria
+                de un manipulador robótico plano en MATLAB.
+            </p>
+
+            <div class="tags">
+                <span>MATLAB</span>
+                <span>Control PD</span>
+                <span>Feedback Linearization</span>
+                <span>Dinámica de robots</span>
+                <span>Compensación gravitatoria</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                   href="https://github.com/jmartinm2021/ing_Control.git"
+                   target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                         fill="currentColor">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55C20.72 21.38 24 17.08 24 12 24 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/rr/rr_cover.png"
+             alt="Simulación del seguimiento de una trayectoria circular mediante un manipulador RR">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Ingeniería de control</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2024</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el desarrollo de un
+                sistema de control no lineal para un manipulador
+                robótico plano compuesto por dos articulaciones
+                rotacionales, cuyo objetivo es realizar el
+                seguimiento de una trayectoria circular en
+                el espacio cartesiano.
+            </p>
+
+            <p>
+                El sistema utiliza el modelo cinemático y
+                dinámico del manipulador para calcular los
+                pares articulares necesarios mediante una
+                estrategia de linealización por realimentación
+                y una acción de control proporcional-derivativa.
+            </p>
+
+            <p>
+                El desarrollo se divide en dos implementaciones.
+                En la primera se considera la dinámica del
+                manipulador sin gravedad, mientras que en la
+                segunda se incorpora el efecto gravitatorio
+                tanto en el modelo dinámico como en la ley
+                de control.
+            </p>
+
+            <p>
+                Ambas implementaciones se simulan mediante MATLAB,
+                representando gráficamente el movimiento del
+                manipulador y la trayectoria de referencia.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Modelar un manipulador robótico plano de dos grados de libertad.</li>
+                <li>Obtener las ecuaciones de cinemática directa del manipulador.</li>
+                <li>Calcular la matriz jacobiana y su derivada temporal.</li>
+                <li>Implementar el modelo dinámico mediante las matrices de inercia y Coriolis.</li>
+                <li>Definir una trayectoria circular en el espacio cartesiano.</li>
+                <li>Implementar una estrategia de linealización por realimentación.</li>
+                <li>Diseñar una acción de control PD para el seguimiento de la trayectoria.</li>
+                <li>Incorporar el efecto de la gravedad al modelo dinámico.</li>
+                <li>Adaptar la ley de control para compensar los términos gravitatorios.</li>
+                <li>Simular y representar gráficamente el comportamiento del manipulador.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Modelado del manipulador robótico</h3>
+
+            <p>
+                Definí un manipulador plano formado por dos
+                eslabones unidos mediante articulaciones
+                rotacionales, estableciendo sus parámetros
+                geométricos e inerciales para realizar
+                el modelado cinemático y dinámico.
+            </p>
+
+            <p>
+                Consideré ambos eslabones de igual longitud,
+                masa y momento de inercia, situando sus
+                centros de masas en la mitad de cada eslabón.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Grados de libertad</span>
+                    <strong>2</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Longitud de cada eslabón</span>
+                    <strong>1 m</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Masa de cada eslabón</span>
+                    <strong>1 kg</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Momento de inercia de cada eslabón</span>
+                    <strong>1 kg·m²</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Distancia al centro de masas</span>
+                    <strong>0,5 m</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Configuración</span>
+                    <strong>RR</strong>
+                </div>
+            </div>
+
+            <p>
+                Representé el estado del sistema mediante
+                un vector de cuatro componentes, formado por
+                las posiciones angulares de las articulaciones
+                y sus correspondientes velocidades.
+            </p>
+
+            <pre><code>x = [q1; q2; dq1; dq2];</code></pre>
+
+            <h3>Cinemática directa</h3>
+
+            <p>
+                Implementé las ecuaciones de cinemática
+                directa para obtener la posición cartesiana
+                del extremo del manipulador a partir de
+                las posiciones angulares de las articulaciones
+                y las longitudes de los eslabones.
+            </p>
+
+            <pre><code>p1 = l1*cos(x(1)) + l2*cos(x(1) + x(2));
+p2 = l1*sin(x(1)) + l2*sin(x(1) + x(2));
+
+p = [p1; p2];</code></pre>
+
+            <p>
+                Las coordenadas obtenidas permiten determinar
+                la posición actual del extremo del manipulador
+                y calcular el error respecto a la posición
+                deseada de la trayectoria.
+            </p>
+
+            <h3>Cinemática diferencial y matriz jacobiana</h3>
+
+            <p>
+                Calculé la matriz jacobiana del manipulador
+                para establecer la relación entre las
+                velocidades articulares y la velocidad
+                cartesiana del extremo.
+            </p>
+
+            <pre><code>J = [
+    -l2*sin(x(1)+x(2))-l1*sin(x(1)), -l2*sin(x(1)+x(2));
+     l2*cos(x(1)+x(2))+l1*cos(x(1)),  l2*cos(x(1)+x(2))
+];</code></pre>
+
+            <p>
+                También calculé la derivada temporal de
+                la matriz jacobiana, necesaria para relacionar
+                las aceleraciones articulares con las
+                aceleraciones cartesianas.
+            </p>
+
+            <p>
+                Ambas matrices se actualizan durante cada
+                iteración de la simulación utilizando el
+                estado actual del manipulador.
+            </p>
+
+            <h3>Modelado dinámico del manipulador</h3>
+
+            <p>
+                Implementé el modelo dinámico del manipulador
+                mediante una matriz de inercia B y una matriz
+                C que representa los términos de Coriolis
+                y centrífugos.
+            </p>
+
+            <p>
+                En la primera implementación, el modelo
+                dinámico se expresa mediante la siguiente
+                ecuación:
+            </p>
+
+            <pre><code>B(q) · q_ddot + C(q, q_dot) · q_dot = u</code></pre>
+
+            <p>
+                Los parámetros utilizados para construir
+                ambas matrices se calculan a partir de las
+                masas, longitudes, centros de masas y
+                momentos de inercia de los eslabones.
+            </p>
+
+            <pre><code>alpha = Iz1 + Iz2 + m1*r1^2 + m2*(l1^2+r2^2);
+beta = m2*l1*r2;
+delta = Iz2 + m2*r2^2;</code></pre>
+
+            <h3>Matriz de inercia</h3>
+
+            <p>
+                Construí la matriz de inercia del manipulador
+                utilizando los parámetros dinámicos
+                y la posición angular de la segunda articulación.
+            </p>
+
+            <pre><code>B = [
+    alpha + 2*beta*cos(x(2)), delta + beta*cos(x(2));
+    delta + beta*cos(x(2)),   delta
+];</code></pre>
+
+            <p>
+                Para calcular las aceleraciones articulares
+                utilicé la inversa de esta matriz dentro
+                de la función que representa la dinámica
+                del sistema.
+            </p>
+
+            <h3>Matriz de Coriolis y términos centrífugos</h3>
+
+            <p>
+                Incorporé los términos dinámicos asociados
+                a las velocidades articulares mediante
+                la matriz C.
+            </p>
+
+            <pre><code>C = [
+    -beta*sin(x(2))*x(4), -beta*sin(x(2))*(x(3)+x(4));
+     beta*sin(x(2))*x(3),  0
+];</code></pre>
+
+            <p>
+                Esta matriz se actualiza en función de
+                la configuración y las velocidades
+                articulares del manipulador.
+            </p>
+
+            <h3>Definición de la trayectoria de referencia</h3>
+
+            <p>
+                Definí una trayectoria circular en el
+                espacio cartesiano, centrada en las
+                coordenadas (1, 1) y con un radio
+                de 0,5 metros.
+            </p>
+
+            <pre><code>pd = [
+    1 + 0.5*cos(t);
+    1 + 0.5*sin(t)
+];</code></pre>
+
+            <p>
+                También obtuve las expresiones correspondientes
+                a la velocidad y aceleración deseadas
+                del extremo del manipulador mediante
+                la derivación de la trayectoria de posición.
+            </p>
+
+            <pre><code>pddot = [
+    -0.5*sin(t);
+     0.5*cos(t)
+];
+
+pdddot = [
+    -0.5*cos(t);
+    -0.5*sin(t)
+];</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Tipo de trayectoria</span>
+                    <strong>Circular</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Centro de la trayectoria</span>
+                    <strong>(1, 1) m</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Radio</span>
+                    <strong>0,5 m</strong>
+                </div>
+            </div>
+
+            <h3>Control PD en el espacio cartesiano</h3>
+
+            <p>
+                Implementé una acción de control
+                proporcional-derivativa utilizando los errores
+                de posición y velocidad del extremo del
+                manipulador respecto a la trayectoria deseada.
+            </p>
+
+            <p>
+                Establecí las mismas ganancias proporcionales
+                y derivativas para ambos ejes cartesianos,
+                representándolas mediante matrices diagonales.
+            </p>
+
+            <pre><code>Kp = [
+    30, 0;
+    0, 30
+];
+
+Kd = [
+    10, 0;
+    0, 10
+];</code></pre>
+
+            <p>
+                La acción proporcional actúa sobre el
+                error de posición, mientras que la acción
+                derivativa utiliza la diferencia entre
+                la velocidad cartesiana deseada y la
+                velocidad actual del extremo.
+            </p>
+
+            <h3>Linealización por realimentación</h3>
+
+            <p>
+                Utilicé una estrategia de linealización
+                por realimentación para calcular los
+                pares articulares necesarios para realizar
+                el seguimiento de la trayectoria.
+            </p>
+
+            <p>
+                A partir de la aceleración cartesiana
+                deseada, los errores de posición y velocidad,
+                la matriz jacobiana y su derivada temporal,
+                calculé una entrada auxiliar v.
+            </p>
+
+            <pre><code>v = inv(J)*(pdddot
+    + Kd*(pddot - J*[x(3); x(4)])
+    + Kp*(pd-p)
+    - Jdot*[x(3); x(4)]);</code></pre>
+
+            <p>
+                Esta entrada auxiliar permite establecer
+                las referencias de aceleración articular
+                necesarias para corregir los errores
+                de seguimiento en el espacio cartesiano.
+            </p>
+
+            <h3>Primera implementación: control sin gravedad</h3>
+
+            <p>
+                En la primera implementación consideré
+                el modelo dinámico del manipulador sin
+                incluir los efectos de la gravedad.
+            </p>
+
+            <p>
+                Calculé la entrada de control a partir
+                de la matriz de inercia, la entrada
+                auxiliar v y los términos dinámicos
+                dependientes de las velocidades articulares.
+            </p>
+
+            <pre><code>u = B*v + C*[x(3);x(4)];</code></pre>
+
+            <p>
+                A partir de los pares articulares obtenidos,
+                calculé las aceleraciones de las articulaciones
+                mediante la función dinámica del manipulador.
+            </p>
+
+            <pre><code>dotx = -Binv*C*[x(3);x(4)]
+       + Binv*[u(1);u(2)];
+
+dx = [x(3);x(4);dotx(1);dotx(2)];</code></pre>
+
+            <p>
+                Esta implementación constituye la primera
+                etapa del desarrollo del sistema de
+                seguimiento mediante linealización por
+                realimentación.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/rr/nogravedad.png"
+                        alt="Simulación del manipulador RR sin gravedad"
+                        loading="lazy">
+                    <figcaption>
+                        Simulación del movimiento del manipulador mediante
+                        linealización por realimentación sin gravedad
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/rr/rr_dos.png"
+                        alt="Comparación de la trayectoria real y deseada sin gravedad"
+                        loading="lazy">
+                    <figcaption>
+                        Comparación entre la trayectoria real y la trayectoria
+                        de referencia sin incorporar efectos gravitatorios
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Segunda implementación: incorporación de la gravedad</h3>
+
+            <p>
+                Amplié el modelo dinámico para incorporar
+                los efectos de la gravedad sobre los
+                dos eslabones del manipulador.
+            </p>
+
+            <p>
+                Para ello introduje un vector de términos
+                gravitatorios N, calculado a partir de
+                las masas, las posiciones articulares y
+                las distancias a los centros de masas.
+            </p>
+
+            <pre><code>g = 9.81;
+
+N = [
+    (m1*r1 + m2*l1)*g*cos(x(1))
+    + m2*r2*g*cos(x(1) + x(2));
+
+    m2*r2*g*cos(x(1) + x(2))
+];</code></pre>
+
+            <p>
+                Con esta ampliación, el modelo dinámico
+                del manipulador queda representado mediante:
+            </p>
+
+            <pre><code>B(q) · q_ddot + C(q, q_dot) · q_dot + N(q) = u</code></pre>
+
+            <p>
+                Modifiqué la función dinámica para incluir
+                el efecto de los términos gravitatorios
+                en el cálculo de las aceleraciones
+                articulares.
+            </p>
+
+            <pre><code>dotx = -Binv*C*[x(3);x(4)]
+       + Binv*[u(1);u(2)]
+       - Binv*N;</code></pre>
+            
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/rr/rr_gravedad.png"
+                        alt="Simulación del manipulador RR sin gravedad"
+                        loading="lazy">
+                    <figcaption>
+                        Simulación del movimiento del manipulador mediante
+                        linealización por realimentación sin gravedad
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/rr/grav_lin_tray1.png"
+                        alt="Comparación de la trayectoria real y deseada sin gravedad"
+                        loading="lazy">
+                    <figcaption>
+                        Comparación entre la trayectoria real y la trayectoria
+                        de referencia sin incorporar efectos gravitatorios
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Compensación gravitatoria</h3>
+
+            <p>
+                Adapté la ley de control de la segunda
+                implementación incorporando el vector
+                de términos gravitatorios a los pares
+                articulares calculados.
+            </p>
+
+            <pre><code>u = B*v + C*[x(3);x(4)] + N;</code></pre>
+
+            <p>
+                De esta forma, el controlador contempla
+                tanto los términos de inercia, Coriolis
+                y centrífugos como el efecto de la
+                gravedad sobre el manipulador.
+            </p>
+
+            <p>
+                Mantuve la misma trayectoria de referencia,
+                las mismas ganancias de control y las
+                mismas condiciones iniciales de la
+                primera implementación.
+            </p>
+
+            <h3>Configuración de la simulación</h3>
+
+            <p>
+                Establecí las condiciones iniciales del
+                manipulador mediante las posiciones
+                angulares de sus dos articulaciones,
+                considerando inicialmente velocidades
+                articulares nulas.
+            </p>
+
+            <pre><code>dt = 0.01;
+
+x = [-pi/3; 2*pi/3; 0; 0];</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Posición inicial de la articulación 1</span>
+                    <strong>-60°</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Posición inicial de la articulación 2</span>
+                    <strong>120°</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Velocidades articulares iniciales</span>
+                    <strong>0 rad/s</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Paso de integración</span>
+                    <strong>0,01 s</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Duración de la simulación</span>
+                    <strong>10 s</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Método de integración</span>
+                    <strong>Euler</strong>
+                </div>
+            </div>
+
+            <h3>Integración numérica del modelo dinámico</h3>
+
+            <p>
+                Utilicé el método de Euler para actualizar
+                el estado del manipulador en cada iteración
+                de la simulación, a partir de las derivadas
+                obtenidas mediante el modelo dinámico.
+            </p>
+
+            <pre><code>x = x + prob_RR_f(x,u)*dt;</code></pre>
+
+            <p>
+                Durante cada iteración calculé la posición
+                cartesiana del extremo, la matriz jacobiana,
+                su derivada temporal y la posición deseada
+                de la trayectoria.
+            </p>
+
+            <p>
+                Con esta información obtuve la entrada
+                de control y actualicé el estado del
+                sistema mediante la integración numérica.
+            </p>
+
+            <pre><code>u = u_RR(x, J, Jdot, Kd, Kp, p, pd, t);
+
+x = x + prob_RR_f(x,u)*dt;</code></pre>
+
+            <h3>Representación gráfica del manipulador</h3>
+
+            <p>
+                Implementé una función de representación
+                gráfica encargada de calcular y dibujar
+                las posiciones de las articulaciones y
+                del extremo del manipulador durante
+                la simulación.
+            </p>
+
+            <p>
+                Para ello calculé las coordenadas del
+                punto de unión entre ambos eslabones
+                y las coordenadas correspondientes al
+                extremo del segundo eslabón.
+            </p>
+
+            <pre><code>xelbow = l1*cos(x(1));
+yelbow = l1*sin(x(1));
+
+xtip = xelbow + l2*cos(x(1) + x(2));
+ytip = yelbow + l2*sin(x(1) + x(2));</code></pre>
+
+            <p>
+                Representé la trayectoria circular de
+                referencia en color azul, los eslabones
+                del manipulador en negro y la posición
+                deseada mediante marcas de color rojo.
+            </p>
+
+            <p>
+                Para gestionar la frecuencia de actualización
+                de la representación gráfica, utilicé un
+                contador que permite dibujar el manipulador
+                cada ocho iteraciones de la simulación.
+            </p>
+
+            <h3>Organización del código</h3>
+
+            <p>
+                Organicé ambas implementaciones mediante
+                diferentes archivos MATLAB, separando
+                la simulación principal, el modelo dinámico,
+                la ley de control y la representación
+                gráfica del manipulador.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Simulación principal</span>
+                    <strong>prob_RR_main.m</strong>
+                    <p>
+                        Configuración de parámetros,
+                        trayectoria y ejecución de la simulación.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Modelo dinámico</span>
+                    <strong>prob_RR_f.m</strong>
+                    <p>
+                        Cálculo de las derivadas del
+                        estado del manipulador.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Ley de control</span>
+                    <strong>u_RR.m</strong>
+                    <p>
+                        Cálculo de los pares articulares
+                        mediante linealización por realimentación.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Representación gráfica</span>
+                    <strong>problem_draw.m</strong>
+                    <p>
+                        Visualización del manipulador
+                        y de la trayectoria circular.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Inicialización</span>
+                    <strong>init.m</strong>
+                    <p>
+                        Preparación del entorno gráfico
+                        de la simulación.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Cálculos auxiliares</span>
+                    <strong>calculos.m</strong>
+                    <p>
+                        Expresiones simbólicas relacionadas
+                        con el modelado del manipulador.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demostracion en video -->
+        <section class="project-section">
+            <h2>Demostración en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/rr/rr_no_gravedad.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>
+                        Simulación del seguimiento de trayectoria
+                        mediante linealización por realimentación
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/rr/rr_gravedad.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>
+                        Simulación del seguimiento de trayectoria
+                        con compensación gravitatoria
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé dos implementaciones de un sistema
+                de control no lineal para un manipulador
+                robótico de dos grados de libertad, orientadas
+                al seguimiento de una trayectoria circular
+                en el espacio cartesiano.
+            </p>
+
+            <p>
+                La primera implementación integra el modelo
+                cinemático y dinámico del manipulador con
+                una estrategia de linealización por
+                realimentación y una acción de control PD.
+            </p>
+
+            <p>
+                En la segunda implementación amplié el
+                modelo dinámico incorporando los términos
+                gravitatorios y adapté la ley de control
+                para compensar dichos efectos.
+            </p>
+
+            <p>
+                La simulación en MATLAB permite visualizar
+                el movimiento del manipulador respecto
+                a la trayectoria de referencia durante
+                la ejecución del sistema de control.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos de
+                cinemática directa y diferencial, modelado
+                dinámico de manipuladores, control no lineal,
+                linealización por realimentación, compensación
+                gravitatoria e integración numérica de
+                sistemas dinámicos.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

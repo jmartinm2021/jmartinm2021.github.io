@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navegación global | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Navegación global y planificación de rutas mediante gradientes</h1>
+
+            <p class="page-description">
+                Desarrollo de un algoritmo de navegación autónoma
+                para un taxi mediante mapas de costes, planificación
+                de rutas por gradientes y penalización de obstáculos.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>NumPy</span>
+                <span>Path Planning</span>
+                <span>Cost Map</span>
+                <span>Gradient Descent</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/global-navigation-gradient-path-planning-40cg"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/global_navigation/taxi_cover.png"
+             alt="Taxi autónomo en un entorno urbano simulado">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Robótica Móvil</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2024</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                Desarrollo de un sistema de navegación global
+                para un taxi autónomo en un entorno urbano simulado,
+                utilizando un mapa del entorno para alcanzar
+                diferentes destinos.
+            </p>
+
+            <p>
+                El algoritmo asigna costes a las regiones del mapa
+                y utiliza esta información para determinar los
+                movimientos del vehículo hacia su destino,
+                favoreciendo las trayectorias alejadas de
+                los obstáculos.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar un algoritmo de navegación global.</li>
+                <li>Generar un mapa de costes a partir del mapa del entorno.</li>
+                <li>Implementar la expansión de obstáculos mediante penalizaciones.</li>
+                <li>Realizar transformaciones entre coordenadas del mundo y del mapa.</li>
+                <li>Planificar desplazamientos mediante descenso de gradiente.</li>
+                <li>Generar comandos de velocidad lineal y angular.</li>
+                <li>Evitar situaciones de bloqueo durante la navegación.</li>
+                <li>Validar el algoritmo con diferentes destinos y recorridos.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Representación del entorno</h3>
+
+            <p>
+                Utilicé un mapa bidimensional del entorno
+                urbano para distinguir las regiones transitables
+                de las ocupadas por obstáculos.
+            </p>
+
+            <p>
+                Implementé transformaciones entre el sistema
+                de coordenadas del simulador y los índices de
+                filas y columnas del mapa.
+            </p>
+
+            <h3>Generación del mapa de costes</h3>
+
+            <p>
+                Construí un mapa de costes mediante la
+                propagación de valores desde la posición objetivo,
+                asignando un coste inicial de cero al destino.
+            </p>
+
+            <p>
+                Las regiones inaccesibles conservan un coste
+                infinito, mientras que las regiones alcanzables
+                reciben valores que permiten orientar la
+                navegación hacia el objetivo.
+            </p>
+
+            <h3>Expansión de obstáculos</h3>
+
+            <p>
+                Incrementé el coste de las celdas próximas a
+                los obstáculos para establecer un margen de
+                seguridad alrededor de estos y evitar que el
+                vehículo circule demasiado cerca de ellos.
+            </p>
+
+            <h3>Normalización del mapa de costes</h3>
+
+            <p>
+                Normalicé los costes finitos al intervalo
+                de 0 a 255 para facilitar su representación
+                y visualización sobre el mapa.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/global_navigation/taxi_cost_map.gif"
+                         alt="Mapa de costes con penalización de obstáculos"
+                         loading="lazy">
+                    <figcaption>Mapa de costes y penalización de obstáculos</figcaption>
+                </figure>
+            </div>
+
+            <h3>Navegación mediante descenso de gradiente</h3>
+
+            <p>
+                Evalué las ocho celdas vecinas a la
+                posición actual del vehículo, incluyendo
+                desplazamientos horizontales, verticales
+                y diagonales.
+            </p>
+
+            <p>
+                Entre las posiciones válidas, el algoritmo
+                selecciona aquella con menor coste y la
+                establece como siguiente objetivo de movimiento.
+                El proceso se repite hasta alcanzar el destino.
+            </p>
+
+            <h3>Control del movimiento</h3>
+
+            <p>
+                Convertí las posiciones seleccionadas
+                en el mapa a coordenadas del entorno simulado.
+            </p>
+
+            <p>
+                Calculé el error angular entre la orientación
+                actual del vehículo y la dirección del siguiente
+                objetivo. El vehículo corrige primero su orientación
+                y posteriormente avanza hacia la posición seleccionada.
+            </p>
+
+            <h3>Resolución de situaciones de bloqueo</h3>
+
+            <p>
+                Durante las pruebas identifiqué situaciones
+                en las que el vehículo alternaba repetidamente
+                entre celdas con costes similares.
+            </p>
+
+            <p>
+                Para evitar este comportamiento, introduje
+                una restricción que impide regresar a una
+                celda anterior, reduciendo la aparición
+                de movimientos repetitivos.
+            </p>
+        </section>
+
+        <!-- Galeria de imagenes -->
+        <section class="project-section">
+            <h2>Galería</h2>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/global_navigation/taxi_model.png"
+                         alt="Modelo del taxi"
+                         loading="lazy">
+                    <figcaption>Modelo del taxi</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/global_navigation/taxi_route.png"
+                         alt="Taxi navegando mediante el mapa de costes"
+                         loading="lazy">
+                    <figcaption>Ruta elegida</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Demostraciones en video -->
+        <section class="project-section">
+            <h2>Demostración en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/global_navigation/taxi_ride.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Evaluación del algoritmo mediante destinos situados en extremos opuestos del mapa.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Implementé un sistema de
+                navegación autónoma basado en mapas de costes
+                y planificación mediante gradientes, capaz de
+                dirigir el vehículo hacia diferentes destinos
+                dentro de un entorno urbano simulado.
+            </p>
+
+            <p>
+                Durante el desarrollo trabajé conceptos
+                de planificación de rutas, representación de
+                entornos, transformación de coordenadas,
+                control de movimiento y resolución de problemas
+                de navegación.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

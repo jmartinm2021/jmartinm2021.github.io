@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shell UNIX en C | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PROYECTO ACADÉMICO</span>
+
+            <h1 class="page-title">Desarrollo de un intérprete de comandos UNIX en C</h1>
+
+            <p class="page-description">
+                Diseño e implementación de una shell en C para sistemas
+                UNIX/Linux, incorporando ejecución de comandos, gestión
+                de procesos, redirección de entrada y salida,
+                variables de entorno y comunicación mediante tuberías.
+            </p>
+
+            <div class="tags">
+                <span>C</span>
+                <span>Linux</span>
+                <span>POSIX</span>
+                <span>IPC</span>
+                <span>System Calls</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://github.com/jmartinm2021/shell-ssoo/tree/main"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/shell/shell_cover.jpeg"
+             alt="Intérprete de comandos UNIX desarrollado en C">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Proyecto académico</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Sistemas Operativos</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el desarrollo de un
+                intérprete de comandos propio en lenguaje C,
+                utilizando las funcionalidades proporcionadas
+                por el sistema operativo UNIX/Linux.
+            </p>
+
+            <p>
+                La shell permite introducir comandos de manera
+                interactiva, interpretar sus argumentos y ejecutar
+                tanto comandos internos como programas externos
+                mediante la creación de procesos.
+            </p>
+
+            <p>
+                La implementación incorpora funcionalidades
+                relacionadas con la gestión de procesos,
+                variables de entorno, redirección de flujos
+                de entrada y salida, expansión de patrones
+                y ejecución condicional de comandos.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar un intérprete de comandos en lenguaje C.</li>
+                <li>Procesar y tokenizar las instrucciones introducidas por el usuario.</li>
+                <li>Crear y ejecutar procesos mediante llamadas al sistema.</li>
+                <li>Implementar comandos internos propios de la shell.</li>
+                <li>Gestionar procesos en primer y segundo plano.</li>
+                <li>Manipular descriptores de archivo y flujos de entrada y salida.</li>
+                <li>Gestionar variables de entorno.</li>
+                <li>Utilizar tuberías como mecanismo de comunicación entre procesos.</li>
+                <li>Implementar la ejecución condicional de comandos.</li>
+                <li>Almacenar un historial de comandos en un archivo.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Interpretación y tokenización de comandos</h3>
+
+            <p>
+                Implementé un bucle interactivo encargado
+                de solicitar instrucciones al usuario, leer la
+                entrada estándar y procesar los comandos introducidos.
+            </p>
+
+            <p>
+                Utilicé la función strtok_r() para dividir la línea
+                de entrada en tokens, identificando el comando,
+                sus argumentos y los operadores especiales
+                reconocidos por la shell.
+            </p>
+
+            <h3>Ejecución de programas externos</h3>
+
+            <p>
+                Utilicé la llamada al sistema fork()
+                para crear un proceso hijo encargado de
+                ejecutar el programa solicitado mediante execv().
+            </p>
+
+            <p>
+                El proceso padre mantiene el control de la shell
+                y utiliza waitpid() para esperar la finalización
+                de los comandos ejecutados en primer plano.
+            </p>
+
+            <p>
+                El resultado de ejecución se obtiene mediante
+                las macros WIFEXITED() y WEXITSTATUS(),
+                almacenándose en la variable de entorno result.
+            </p>
+
+            <h3>Búsqueda de ejecutables</h3>
+
+            <p>
+                Implementé una función de búsqueda
+                de ejecutables en los directorios definidos
+                por la variable de entorno PATH.
+            </p>
+
+            <p>
+                La función recorre los diferentes directorios y
+                comprueba los permisos de ejecución mediante
+                access(), obteniendo la ruta del
+                programa que debe ejecutarse.
+            </p>
+
+            <h3>Comandos internos</h3>
+
+            <p>
+                Desarrollé comandos internos que se ejecutan
+                directamente desde la shell, sin necesidad de
+                crear un proceso hijo.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Comando</span>
+                    <strong>cd</strong>
+                    <p>Cambio del directorio de trabajo.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Comando</span>
+                    <strong>exit</strong>
+                    <p>Finalización del intérprete.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Comando</span>
+                    <strong>pidsbg</strong>
+                    <p>Consulta de los PID registrados en segundo plano.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Comando</span>
+                    <strong>nforks</strong>
+                    <p>Consulta y reinicio del contador de llamadas a fork().</p>
+                </div>
+            </div>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/shell/shell_commands.jpeg"
+                         alt="Ejecución de comandos internos y externos"
+                         loading="lazy">
+                    <figcaption>
+                        Ejecución de comandos desde el intérprete
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Gestión de procesos en segundo plano</h3>
+
+            <p>
+                Implementé el operador &amp; para ejecutar
+                programas en segundo plano, permitiendo continuar
+                utilizando la shell sin esperar a la finalización
+                del proceso lanzado.
+            </p>
+
+            <p>
+                Los identificadores de los procesos creados
+                en segundo plano se almacenan en una estructura
+                de datos para permitir su consulta mediante
+                el comando interno pidsbg.
+            </p>
+
+            <p>
+                También incorporé un mecanismo de terminación
+                de estos procesos mediante la señal SIGKILL,
+                activado mediante la variable de entorno KILLBACK.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/shell/shell_background.jpeg"
+                         alt="Ejecución de procesos en segundo plano"
+                         loading="lazy">
+                    <figcaption>
+                        Gestión de procesos en segundo plano
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Redirección de entrada y salida</h3>
+
+            <p>
+                Implementé los operadores de redirección
+                de entrada y salida mediante la apertura de
+                archivos y la manipulación de sus descriptores.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>&lt;:</strong> redirección de la entrada
+                    estándar desde un archivo.
+                </li>
+
+                <li>
+                    <strong>&gt;:</strong> redirección de la salida
+                    estándar hacia un archivo.
+                </li>
+            </ul>
+
+            <p>
+                Utilicé las funciones open(), dup2() y close()
+                para modificar los descriptores asociados a la
+                entrada y salida estándar del proceso hijo.
+            </p>
+
+            <p>
+                Para los procesos ejecutados en segundo plano
+                sin una entrada especificada, se utiliza
+                /dev/null como entrada estándar.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/shell/shelll_redirection.jpeg"
+                         alt="Redirección de entrada y salida mediante archivos"
+                         loading="lazy">
+                    <figcaption>
+                        Redirección de los flujos de entrada y salida
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Gestión de variables de entorno</h3>
+
+            <p>
+                Implementé mecanismos para consultar,
+                asignar y sustituir variables de entorno
+                mediante las funciones getenv() y setenv().
+            </p>
+
+            <p>
+                La shell reconoce asignaciones con la sintaxis
+                NOMBRE=valor y permite sustituir argumentos
+                correspondientes a variables de entorno
+                mediante el prefijo $.
+            </p>
+
+            <h3>Expansión de patrones (Globbing)</h3>
+
+            <p>
+                Utilicé la función glob() para identificar
+                archivos cuyos nombres coinciden con patrones
+                introducidos como argumentos de los comandos.
+            </p>
+
+            <p>
+                La shell reconoce patrones que contienen caracteres
+                especiales como *, ? y [], permitiendo incorporar
+                los nombres de los archivos encontrados a los
+                argumentos de ejecución.
+            </p>
+
+            <h3>Ejecución condicional</h3>
+
+            <p>
+                Implementé dos instrucciones propias
+                que permiten ejecutar comandos en función
+                del resultado de la ejecución anterior.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>ifok:</strong> ejecuta el comando
+                    indicado cuando el resultado anterior es cero.
+                </li>
+
+                <li>
+                    <strong>ifnot:</strong> ejecuta el comando
+                    indicado cuando el resultado anterior
+                    es distinto de cero.
+                </li>
+            </ul>
+
+            <h3>Entrada multilínea y comunicación mediante tuberías</h3>
+
+            <p>
+                Desarrollé un mecanismo de entrada multilínea
+                mediante una sintaxis propia basada en HERE{,
+                que permite introducir varias líneas de texto
+                hasta encontrar el delimitador de cierre }.
+            </p>
+
+            <p>
+                El contenido introducido se almacena temporalmente
+                en un búfer y se transmite mediante una tubería
+                creada con la función pipe().
+            </p>
+
+            <p>
+                El extremo de lectura de la tubería se utiliza
+                como entrada estándar del programa ejecutado,
+                permitiendo procesar el texto introducido
+                directamente desde la shell.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/shell/shell_HERE.jpeg"
+                         alt="Entrada multilínea mediante HERE"
+                         loading="lazy">
+                    <figcaption>
+                        Entrada multilínea y comunicación mediante pipe()
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Historial de comandos</h3>
+
+            <p>
+                Implementé un mecanismo de almacenamiento
+                de comandos en un archivo denominado .hist_myshell,
+                situado en el directorio personal del usuario.
+            </p>
+
+            <p>
+                Utilicé funciones de gestión de archivos
+                para escribir y actualizar el historial durante
+                la sesión del intérprete.
+            </p>
+        </section>
+
+        <!-- Funcionalidades -->
+        <section class="project-section">
+            <h2>Principales funciones utilizadas</h2>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Creación de procesos</span>
+                    <strong>fork()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Ejecución de programas</span>
+                    <strong>execv()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Espera de procesos</span>
+                    <strong>waitpid()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Comunicación entre procesos</span>
+                    <strong>pipe()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Gestión de archivos</span>
+                    <strong>open() / close()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Redirección de descriptores</span>
+                    <strong>dup2()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Gestión de señales</span>
+                    <strong>kill()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Variables de entorno</span>
+                    <strong>getenv() / setenv()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Expansión de patrones</span>
+                    <strong>glob()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Cambio de directorio</span>
+                    <strong>chdir()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Comprobación de permisos</span>
+                    <strong>access()</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tokenización</span>
+                    <strong>strtok_r()</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé un intérprete de comandos en C
+                que integra diferentes mecanismos de interacción
+                con el sistema operativo, incluyendo la ejecución
+                de programas, la creación de procesos y la
+                manipulación de los flujos de entrada y salida.
+            </p>
+
+            <p>
+                Este proyecto me permitió profundizar en el
+                funcionamiento de los sistemas UNIX/Linux
+                y comprender la interacción entre los procesos,
+                los archivos y los recursos del sistema.
+            </p>
+
+            <p>
+                Durante su desarrollo trabajé conceptos
+                de programación de sistemas, gestión de procesos,
+                comunicación entre procesos, señales, manejo de
+                cadenas y descriptores de archivo en lenguaje C.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

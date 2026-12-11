@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localización visual | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Localización visual mediante AprilTags y odometría</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema de autolocalización
+                para un robot móvil mediante marcadores visuales
+                AprilTags, estimación de pose y odometría.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>AprilTags</span>
+                <span>PnP</span>
+                <span>Odometría</span>
+                <span>Visión artificial</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/blog-robotica-de-servicios-104a#p6-marker-visual-loc"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/visual_loc/visual_loc_map.png"
+             alt="Entorno de simulación con marcadores AprilTags">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Robótica de Servicios</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el desarrollo de un
+                sistema de autolocalización para un robot móvil
+                dentro de un entorno que dispone de marcadores
+                visuales AprilTags situados en posiciones conocidas.
+            </p>
+
+            <p>
+                Mediante la detección de estos marcadores y
+                el algoritmo Perspective-n-Point (PnP), el robot
+                estima su posición y orientación dentro del mapa.
+            </p>
+
+            <p>
+                Cuando no dispone de referencias visuales,
+                utiliza la información proporcionada por la
+                odometría para mantener una estimación de su
+                pose hasta detectar nuevamente un marcador.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar un sistema de autolocalización para un robot móvil.</li>
+                <li>Implementar un comportamiento de navegación autónoma.</li>
+                <li>Detectar e identificar marcadores visuales AprilTags.</li>
+                <li>Estimar la pose relativa mediante el algoritmo PnP.</li>
+                <li>Realizar transformaciones entre sistemas de coordenadas.</li>
+                <li>Obtener la pose global a partir de referencias visuales conocidas.</li>
+                <li>Utilizar la odometría en ausencia de marcadores visibles.</li>
+                <li>Representar la posición estimada del robot sobre el mapa.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Navegación autónoma del robot</h3>
+
+            <p>
+                Implementé una máquina de estados finitos
+                para gestionar el desplazamiento del robot
+                y la evasión de obstáculos durante la exploración
+                del entorno.
+            </p>
+
+            <p>
+                El robot avanza en línea recta hasta detectar
+                un obstáculo mediante el sensor láser.
+                Posteriormente, realiza un giro de amplitud
+                aleatoria comprendida entre 45 y 60 grados
+                antes de continuar su desplazamiento.
+            </p>
+
+            <h3>Carga de las referencias visuales</h3>
+
+            <p>
+                Leí un archivo de configuración YAML
+                que contiene las posiciones y orientaciones
+                conocidas de los marcadores AprilTags
+                distribuidos por el entorno.
+            </p>
+
+            <p>
+                Esta información permite relacionar cada marcador
+                detectado con su correspondiente sistema de
+                referencia dentro del mapa global.
+            </p>
+
+            <h3>Detección de AprilTags</h3>
+
+            <p>
+                Procesé las imágenes capturadas por
+                la cámara del robot para detectar e identificar
+                los marcadores visuales presentes en el entorno.
+            </p>
+
+            <p>
+                Las detecciones se validan teniendo en cuenta
+                la distancia y el ángulo de observación del
+                marcador, evitando utilizar referencias que
+                no cumplen las condiciones establecidas.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/visual_loc/visual_example_tag.png"
+                         alt="Ejemplo de marcador visual AprilTag"
+                         loading="lazy">
+                    <figcaption>Marcador visual AprilTag</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/visual_loc/visual_loc_pov.png"
+                         alt="Detección de AprilTags desde la cámara del robot"
+                         loading="lazy">
+                    <figcaption>Detección e identificación de marcadores</figcaption>
+                </figure>
+            </div>
+
+            <h3>Estimación de pose mediante PnP</h3>
+
+            <p>
+                Utilicé el algoritmo Perspective-n-Point
+                (PnP) para estimar la pose relativa entre
+                la cámara y el marcador detectado.
+            </p>
+
+            <p>
+                Este procedimiento permite obtener información
+                sobre la posición y orientación relativas
+                a partir de la geometría conocida del marcador
+                y su proyección sobre la imagen.
+            </p>
+
+            <h3>Transformación al sistema de coordenadas global</h3>
+
+            <p>
+                A partir de la pose relativa obtenida y de
+                la posición conocida del AprilTag, realicé
+                las transformaciones necesarias para calcular
+                la pose del robot respecto al sistema de
+                referencia global del mapa.
+            </p>
+
+            <h3>Localización mediante odometría</h3>
+
+            <p>
+                Cuando no se detecta ningún marcador válido,
+                el sistema utiliza la información odométrica
+                para calcular los cambios de posición y
+                orientación del robot.
+            </p>
+
+            <p>
+                Estos desplazamientos se aplican sobre la
+                última estimación visual disponible,
+                permitiendo mantener una estimación de la
+                pose durante los periodos sin referencias
+                visuales.
+            </p>
+
+            <h3>Combinación de localización visual y odométrica</h3>
+
+            <p>
+                El sistema selecciona el método de localización
+                en función de la disponibilidad de referencias
+                visuales durante el desplazamiento del robot.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>Localización visual:</strong> actualización
+                    de la pose global mediante la detección de
+                    un AprilTag válido.
+                </li>
+
+                <li>
+                    <strong>Localización odométrica:</strong> actualización
+                    de la pose mediante los desplazamientos y
+                    rotaciones realizados desde la última
+                    estimación visual.
+                </li>
+            </ul>
+
+            <p>
+                La detección de nuevos marcadores permite
+                actualizar la referencia global y corregir
+                el error acumulado durante la navegación
+                basada en odometría.
+            </p>
+        </section>
+
+        <!-- Dificultades -->
+        <section class="project-section">
+            <h2>Dificultades y soluciones</h2>
+
+            <p>
+                Una de las principales dificultades que encontré fue
+                identificar una discrepancia entre el rango
+                angular del sensor láser indicado en la
+                documentación de la API y su funcionamiento
+                en el entorno de simulación.
+            </p>
+
+            <p>
+                Aunque la documentación indicaba un rango
+                de 0 a 180 grados, el sensor proporcionaba
+                mediciones correspondientes a 360 grados.
+            </p>
+
+            <p>
+                Al identificar y corregir esta
+                discrepancia, pude ajustar el procesamiento
+                de las mediciones y mejorar el comportamiento
+                de navegación del robot.
+            </p>
+        </section>
+
+        <!-- Demostracion en video -->
+        <section class="project-section">
+            <h2>Demostración en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/visual_loc/visual_loc_mini.webp">
+                        <source src="../assets/videos/visua_loc/marker_loc.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Exploración del almacén pequeño</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé un sistema de autolocalización
+                basado en la combinación de referencias
+                visuales conocidas e información odométrica,
+                permitiendo mantener una estimación de la
+                pose durante el desplazamiento del robot.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos
+                de visión artificial, estimación de pose,
+                transformaciones geométricas, odometría,
+                procesamiento de sensores y navegación
+                autónoma.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

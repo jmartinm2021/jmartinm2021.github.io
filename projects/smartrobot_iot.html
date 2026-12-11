@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRobot FollowLine e IoT | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catálogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentación del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Robot seguidor de línea con FreeRTOS y comunicaciones IoT</h1>
+
+            <p class="page-description">
+                Desarrollo de un robot móvil mediante Arduino y ESP32-CAM,
+                integrando tareas concurrentes con FreeRTOS, seguimiento
+                de línea, detección de obstáculos y comunicaciones MQTT.
+            </p>
+
+            <div class="tags">
+                <span>C++</span>
+                <span>Arduino</span>
+                <span>ESP32-CAM</span>
+                <span>FreeRTOS</span>
+                <span>IoT</span>
+                <span>MQTT</span>
+                <span>Wi-Fi</span>
+                <span>JSON</span>
+                <span>Comunicación serie</span>
+                <span>FSM</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/smartrobot-followline-iot-1885"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/followline/followline_cover.jpg"
+             alt="Robot móvil Elegoo Smart Robot Car V4.0">
+
+        <!-- Información general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Sistemas Distribuidos y Concurrentes</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2024</strong>
+            </div>
+        </section>
+
+        <!-- Descripción -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                Programación de un vehículo seguidor de línea
+                utilizando Arduino IDE y la plataforma
+                Elegoo Smart Robot Car V4.0.
+            </p>
+
+            <p>
+                El sistema combina la ejecución concurrente
+                de tareas sensoriales con la comunicación
+                entre Arduino, ESP32-CAM y un servidor MQTT.
+            </p>
+
+            <p>
+                El vehículo utiliza sensores infrarrojos para
+                seguir una trayectoria y un sensor de ultrasonidos
+                para detectar obstáculos. La gestión de estas
+                tareas se realiza mediante FreeRTOS.
+            </p>
+
+            <p>
+                La incorporación del ESP32-CAM permite establecer
+                una conexión Wi-Fi y transmitir información
+                sobre los eventos del robot a un servidor
+                mediante el protocolo MQTT.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Ejecutar tareas concurrentes mediante FreeRTOS.</li>
+                <li>Configurar las prioridades y retardos de las tareas.</li>
+                <li>Implementar el seguimiento de línea mediante sensores infrarrojos.</li>
+                <li>Detectar obstáculos mediante ultrasonidos.</li>
+                <li>Implementar una máquina de estados para gestionar el movimiento.</li>
+                <li>Establecer comunicación serie bidireccional.</li>
+                <li>Conectar el ESP32-CAM a una red Wi-Fi.</li>
+                <li>Transmitir eventos mediante MQTT y JSON.</li>
+            </ul>
+        </section>
+
+        <!-- Bibliotecas -->
+        <section class="project-section">
+            <h2>Bibliotecas utilizadas</h2>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Concurrencia</span>
+                    <strong>FreeRTOS</strong>
+                    <p>
+                        Creación y planificación de tareas
+                        en sistemas embebidos.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Iluminación</span>
+                    <strong>FastLED</strong>
+                    <p>
+                        Control de LED direccionables.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Conectividad</span>
+                    <strong>WiFi / WiFiClient</strong>
+                    <p>
+                        Conexión inalámbrica del ESP32-CAM.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Comunicaciones IoT</span>
+                    <strong>Adafruit MQTT</strong>
+                    <p>
+                        Conexión y publicación de mensajes
+                        mediante MQTT.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arquitectura -->
+        <section class="project-section">
+            <h2>Arquitectura del sistema</h2>
+
+            <p>
+                El sistema se organiza en dos componentes
+                principales, correspondientes a las placas
+                Arduino y ESP32-CAM.
+            </p>
+
+            <p>
+                Arduino se encarga de gestionar los sensores
+                y el comportamiento del vehículo, mientras
+                que el ESP32-CAM establece la conexión
+                inalámbrica y transmite los mensajes MQTT.
+            </p>
+
+            <pre><code>Arduino
+│
+├── FreeRTOS
+│   ├── Tarea de infrarrojos
+│   │   └── Seguimiento de línea
+│   │
+│   └── Tarea de ultrasonidos
+│       └── Detección de obstáculos
+│
+└── Comunicación serie
+            ↕
+        ESP32-CAM
+            │
+          Wi-Fi
+            │
+           MQTT
+            │
+            ▼
+       Servidor MQTT</code></pre>
+        </section>
+
+        <!-- FreeRTOS -->
+        <section class="project-section">
+            <h2>Programación concurrente mediante FreeRTOS</h2>
+
+            <p>
+                Para gestionar las diferentes funcionalidades
+                del robot creamos dos tareas mediante
+                xTaskCreate(), con prioridades independientes
+                y retardos configurados mediante vTaskDelay().
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Tarea</span>
+                    <strong>callback_infrared</strong>
+                    <p>Seguimiento de línea.</p>
+                    <p>Retardo: 70 ms</p>
+                    <p>Prioridad: 1</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tarea</span>
+                    <strong>callback_check_distance</strong>
+                    <p>Detección de obstáculos.</p>
+                    <p>Retardo: 90 ms</p>
+                    <p>Prioridad: 3</p>
+                </div>
+            </div>
+
+            <h3>Configuración de las tareas</h3>
+
+            <pre><code>xTaskCreate(callback_infrared, "Infrarrojo",
+            100, NULL, 1, NULL);
+
+xTaskCreate(callback_check_distance, "Ultrasonido",
+            100, NULL, 3, NULL);</code></pre>
+
+            <p>
+                Ambas tareas se mantienen activas mediante
+                bucles de ejecución continua, incorporando
+                retardos para gestionar su frecuencia
+                de ejecución.
+            </p>
+
+            <h3>Tarea de infrarrojos</h3>
+
+            <pre><code>static void callback_infrared(void* pvParameters)
+{
+    while(1)
+    {
+        vTaskDelay(70 / portTICK_PERIOD_MS);
+
+        // Implementación del seguimiento de línea
+    }
+}</code></pre>
+
+            <h3>Tarea de ultrasonidos</h3>
+
+            <pre><code>static void callback_check_distance(void* pvParameters)
+{
+    while(1)
+    {
+        vTaskDelay(90 / portTICK_PERIOD_MS);
+
+        // Implementación de la detección de obstáculos
+    }
+}</code></pre>
+
+            <p>
+                Esta organización permite separar el
+                procesamiento de los sensores infrarrojos
+                del procesamiento de las mediciones
+                del sensor de ultrasonidos.
+            </p>
+        </section>
+
+        <!-- Seguimiento de línea -->
+        <section class="project-section">
+            <h2>Implementación del seguimiento de línea</h2>
+
+            <p>
+                Implementamos el seguimiento de línea utilizando
+                las lecturas analógicas de tres sensores
+                infrarrojos situados en la parte inferior
+                del vehículo.
+            </p>
+
+            <p>
+                En función de los valores obtenidos, el robot
+                selecciona el comportamiento correspondiente
+                mediante una máquina de estados que implementamos
+                con una estructura switch-case.
+            </p>
+
+            <h3>Lectura de los sensores</h3>
+
+            <pre><code>sensors[0] = analogRead(PIN_ITR20001_LEFT);
+sensors[1] = analogRead(PIN_ITR20001_MIDDLE);
+sensors[2] = analogRead(PIN_ITR20001_RIGHT);</code></pre>
+
+            <h3>Estados de funcionamiento</h3>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Estado 1</span>
+                    <strong>Avance</strong>
+                    <p>
+                        Desplazamiento recto cuando el
+                        vehículo se encuentra sobre la línea.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Estado 2</span>
+                    <strong>Giro a la izquierda</strong>
+                    <p>
+                        Corrección de la trayectoria mediante
+                        velocidades diferentes en los motores.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Estado 3</span>
+                    <strong>Giro a la derecha</strong>
+                    <p>
+                        Corrección de la trayectoria en
+                        el sentido contrario.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Estado 4</span>
+                    <strong>Recuperación derecha</strong>
+                    <p>
+                        Búsqueda de la línea mediante
+                        la función recover_r().
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Estado 5</span>
+                    <strong>Recuperación izquierda</strong>
+                    <p>
+                        Búsqueda de la línea mediante
+                        la función recover_i().
+                    </p>
+                </div>
+            </div>
+
+            <h3>Umbrales de detección</h3>
+
+            <p>
+                La selección del estado se realiza
+                comparando las lecturas de los sensores
+                con diferentes umbrales.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Sensor central durante el avance</span>
+                    <strong>&gt; 800</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Sensores laterales durante el avance</span>
+                    <strong>&lt; 400</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Umbral de pérdida de línea</span>
+                    <strong>400</strong>
+                    <p>
+                        Los tres sensores se encuentran
+                        por debajo del umbral.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Referencias de velocidad</h3>
+
+            <p>
+                Para corregir la trayectoria establecimos
+                diferentes referencias de velocidad en
+                los motores derecho e izquierdo.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Avance</span>
+                    <strong>205 × 0,9</strong>
+                    <p>Ambos motores.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Giro a la izquierda</span>
+                    <strong>150 / 70</strong>
+                    <p>Motor derecho / izquierdo.</p>
+                    <p>Factor aplicado: 0,9</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Giro a la derecha</span>
+                    <strong>70 / 150</strong>
+                    <p>Motor derecho / izquierdo.</p>
+                    <p>Factor aplicado: 0,9</p>
+                </div>
+            </div>
+
+            <h3>Recuperación de la trayectoria</h3>
+
+            <p>
+                Cuando el robot pierde la línea, se utilizan
+                las últimas lecturas almacenadas de los
+                sensores laterales para determinar el
+                sentido en el que debe realizarse la búsqueda.
+            </p>
+
+            <p>
+                Esta información permite seleccionar uno de
+                los dos estados de recuperación, dependiendo
+                de los valores anteriores de los sensores.
+            </p>
+        </section>
+
+        <!-- Ultrasonidos -->
+        <section class="project-section">
+            <h2>Detección de obstáculos mediante ultrasonidos</h2>
+
+            <p>
+                La segunda tarea de FreeRTOS se encarga
+                de comprobar la distancia entre el vehículo
+                y los obstáculos situados delante de él.
+            </p>
+
+            <p>
+                Para obtener la medición se genera un pulso
+                de disparo y se mide el tiempo de retorno
+                mediante la función pulseIn().
+            </p>
+
+            <pre><code>digitalWrite(TRIG_PIN, HIGH);
+delayMicroseconds(10);
+digitalWrite(TRIG_PIN, LOW);
+
+ultrasonic_time = pulseIn(ECHO_PIN, HIGH);
+ultrasonic_distance = ultrasonic_time / 59;</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Duración del pulso</span>
+                    <strong>10 µs</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Distancia de parada</span>
+                    <strong>&lt; 8 cm</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Retardo de la tarea</span>
+                    <strong>90 ms</strong>
+                </div>
+            </div>
+
+            <p>
+                Cuando la distancia medida es inferior
+                al umbral establecido, se ejecuta la
+                función stop() para detener el vehículo.
+            </p>
+        </section>
+
+        <!-- Comunicación serie -->
+        <section class="project-section">
+            <h2>Comunicación serie entre Arduino y ESP32-CAM</h2>
+
+            <p>
+                Para transmitir la información generada
+                por el vehículo establecimos una comunicación
+                serie bidireccional entre Arduino y ESP32-CAM.
+            </p>
+
+            <p>
+                Inicialmente, el ESP32 envía un mensaje a
+                Arduino para establecer la comunicación.
+                Posteriormente, Arduino transmite códigos
+                de acción acompañados de sus parámetros.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Velocidad de transmisión</span>
+                    <strong>9600 baudios</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Configuración</span>
+                    <strong>SERIAL_8N1</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Pin de recepción</span>
+                    <strong>RXD2: 33</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Pin de transmisión</span>
+                    <strong>TXD2: 4</strong>
+                </div>
+            </div>
+
+            <h3>Configuración de la comunicación</h3>
+
+            <pre><code>#define RXD2 33
+#define TXD2 4
+
+Serial.begin(9600);
+
+Serial2.begin(9600, SERIAL_8N1, RXD2, TXD2);</code></pre>
+
+            <h3>Notificación de obstáculos</h3>
+
+            <p>
+                El código de acción 3 identifica la detección
+                de obstáculos y va acompañado de la distancia
+                medida por el sensor de ultrasonidos.
+            </p>
+
+            <pre><code>Serial.print(3);
+Serial.println(ultrasonic_distance);</code></pre>
+
+            <p>
+                Al recibir esta información, el ESP32
+                interpreta el código de acción y construye
+                el mensaje correspondiente para enviarlo
+                al servidor MQTT.
+            </p>
+
+            <p>
+                Para que la comunicación funcione correctamente,
+                el interruptor S1 de la placa de expansión
+                debe permanecer en la posición CAM.
+            </p>
+        </section>
+
+        <!-- Conectividad Wi-Fi -->
+        <section class="project-section">
+            <h2>Conectividad Wi-Fi</h2>
+
+            <p>
+                El ESP32-CAM se encarga de establecer
+                la conexión inalámbrica necesaria para
+                comunicarse con el servidor MQTT.
+            </p>
+
+            <p>
+                Configuramos la conexión mediante autenticación
+                WPA2-Enterprise con PEAP, utilizando la
+                configuración correspondiente a la red.
+            </p>
+
+            <p>
+                Una vez establecida la conexión Wi-Fi,
+                se ejecuta la rutina MQTT_connect()
+                para iniciar la comunicación con el broker.
+            </p>
+        </section>
+
+        <!-- Comunicaciones IoT -->
+        <section class="project-section">
+            <h2>Comunicaciones IoT mediante MQTT</h2>
+
+            <p>
+                El ESP32 interpreta los datos recibidos
+                mediante el puerto serie y construye
+                mensajes en formato JSON para publicarlos
+                en el servidor MQTT.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Protocolo de comunicación</span>
+                    <strong>MQTT</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Formato de los mensajes</span>
+                    <strong>JSON</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Puerto</span>
+                    <strong>21883</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Servidor</span>
+                    <strong>garceta.tsc.urjc.es</strong>
+                </div>
+            </div>
+
+            <h3>Organización de los tópicos</h3>
+
+            <p>
+                Los mensajes se publican en un tópico
+                específico asociado al identificador
+                de cada equipo.
+            </p>
+
+            <pre><code>/SETR/2023/$TEAM_ID/</code></pre>
+
+            <p>
+                En este proyecto, nuestro equipo
+                LiaDitto utiliza el identificador 6,
+                correspondiente al siguiente tópico:
+            </p>
+
+            <pre><code>/SETR/2023/6/</code></pre>
+
+            <h3>Conexión con el broker</h3>
+
+            <p>
+                La rutina MQTT_connect() contempla tres
+                intentos de conexión al servidor,
+                separados por esperas de cinco segundos.
+            </p>
+
+            <p>
+                Una vez establecida la conexión, los
+                mensajes generados por el ESP32 pueden
+                publicarse mediante el cliente MQTT.
+            </p>
+
+            <h3>Estructura de los mensajes JSON</h3>
+
+            <p>
+                Los mensajes utilizan un formato JSON
+                predefinido que incluye el nombre del
+                equipo, su identificador, el tipo de
+                evento y los parámetros correspondientes
+                a dicho evento.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Nombre del equipo</span>
+                    <strong>team_name</strong>
+                    <p>LiaDitto.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Identificador del equipo</span>
+                    <strong>id</strong>
+                    <p>6.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tipo de evento</span>
+                    <strong>action</strong>
+                    <p>
+                        Identificación de la acción
+                        notificada por el robot.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Evento de detección de obstáculos</h3>
+
+            <p>
+                El evento OBSTACLE_DETECTED permite
+                transmitir al servidor la detección de
+                un obstáculo y la distancia registrada
+                por el vehículo.
+            </p>
+
+            <pre><code>{
+    "team_name": "LiaDitto",
+    "id": "6",
+    "action": "OBSTACLE_DETECTED",
+    "distance": 8
+}</code></pre>
+
+            <h3>Evento de finalización de vuelta</h3>
+
+            <p>
+                El evento END_LAP notifica la finalización
+                de una vuelta, incorporando el tiempo
+                registrado en el campo time.
+            </p>
+
+            <pre><code>{
+    "team_name": "LiaDitto",
+    "id": "6",
+    "action": "END_LAP",
+    "time": 11409
+}</code></pre>
+
+            <h3>Publicación de los mensajes</h3>
+
+            <p>
+                La función sendMQTTMessage() se encarga
+                de preparar el contenido del mensaje
+                y realizar su publicación mediante MQTT.
+            </p>
+
+            <h3>Flujo de información</h3>
+
+            <pre><code>Sensor de ultrasonidos
+          │
+          ▼
+       Arduino
+          │
+   Código y distancia
+          │
+   Comunicación serie
+          │
+          ▼
+      ESP32-CAM
+          │
+   Construcción JSON
+          │
+    Publicación MQTT
+          │
+          ▼
+     Servidor MQTT</code></pre>
+
+            <h3>Recepción de mensajes en el servidor</h3>
+
+            <p>
+                La siguiente captura muestra los mensajes
+                recibidos por el servidor MQTT durante
+                las pruebas del proyecto.
+            </p>
+
+            <p>
+                En ella se observa la recepción de un
+                evento de detección de obstáculos y de
+                un evento de finalización de vuelta,
+                ambos publicados en el tópico correspondiente
+                al equipo.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/followline/json_msg.png"
+                         alt="Mensajes JSON recibidos en el servidor MQTT"
+                         loading="lazy">
+                    <figcaption>
+                        Recepción de mensajes JSON mediante MQTT:
+                        detección de obstáculos y finalización de vuelta.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Demostraciones en video -->
+        <section class="project-section">
+            <h2>Demostraciones en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/followline/video1_followline.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Funcionalidad 19/12/23</figcaption>
+                </figure>
+                
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/followline/Final_Test.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Funcionalidad Final 21/12/23</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                En este proyecto integramos programación concurrente,
+                procesamiento de información sensorial y
+                comunicaciones entre dispositivos embebidos,
+                utilizando MQTT como mecanismo de intercambio
+                de información con un servidor externo.
+            </p>
+
+            <p>
+                La utilización de FreeRTOS permite organizar
+                el seguimiento de línea y la detección
+                de obstáculos mediante tareas independientes.
+            </p>
+
+            <p>
+                La comunicación entre Arduino y ESP32-CAM
+                permite transmitir los eventos del vehículo
+                a través de una conexión inalámbrica,
+                utilizando mensajes estructurados en formato JSON.
+            </p>
+
+            <p>
+                Durante el proyecto trabajamos conceptos
+                de programación concurrente, sistemas embebidos,
+                planificación de tareas, máquinas de estados,
+                comunicación serie y protocolos de comunicación
+                utilizados en aplicaciones IoT.
+            </p>
+        </section>
+
+        <!-- Colaboradores -->
+        <section class="project-section">
+            <h2>Colaboración</h2>
+
+            <p>
+                Proyecto desarrollado conjuntamente con
+                <a href="https://www.linkedin.com/in/rebeca-sánchez-69529b27b/"
+                   target="_blank" rel="noopener noreferrer">
+                    Rebeca Sánchez Denegri
+                </a>.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrupamiento y redes neuronales | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Agrupamiento de datos mediante K-Means y clasificación mediante redes neuronales</h1>
+
+            <p class="page-description">
+                Implementación de técnicas de aprendizaje automático
+                supervisado y no supervisado mediante Python, aplicando
+                algoritmos de agrupamiento, preprocesamiento de datos
+                y desarrollo de redes neuronales con Scikit-learn
+                y PyTorch.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>PyTorch</span>
+                <span>Scikit-learn</span>
+                <span>K-Means</span>
+                <span>Neural Networks</span>
+            </div>
+
+            <!-- Enlace al repositorio pendiente de publicacion -->
+            <div class="project-links">
+                <a class="repository-link"
+                   href="https://github.com/jmartinm2021/clustering_neural_networks"
+                   target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                         fill="currentColor">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55C20.72 21.38 24 17.08 24 12 24 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/ml/ml_cover.jpg"
+             alt="Aprendizaje automático mediante agrupamiento de datos y redes neuronales">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Aprendizaje Automático</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2026</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto aborda la aplicación de diferentes
+                técnicas de aprendizaje automático mediante
+                dos ejercicios independientes desarrollados
+                en Python utilizando Jupyter Notebook.
+            </p>
+
+            <p>
+                El primer ejercicio se centra en el aprendizaje
+                no supervisado mediante el algoritmo K-Means,
+                utilizando un conjunto de datos de vinos para
+                identificar agrupaciones a partir de sus
+                características.
+            </p>
+
+            <p>
+                El segundo ejercicio aborda un problema de
+                clasificación supervisada mediante el desarrollo
+                de una red neuronal en PyTorch, utilizando
+                un conjunto de datos relacionado con diferentes
+                niveles de riesgo de salud materna.
+            </p>
+
+            <p>
+                Ambos ejercicios incluyen el tratamiento de los
+                datos, la configuración de los modelos y la
+                evaluación de los resultados obtenidos mediante
+                diferentes técnicas y métricas.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Realizar la carga y el preprocesamiento de conjuntos de datos mediante Pandas.</li>
+                <li>Aplicar técnicas de estandarización de características.</li>
+                <li>Implementar agrupamientos mediante el algoritmo K-Means.</li>
+                <li>Determinar el número de agrupaciones mediante el método del codo.</li>
+                <li>Evaluar los agrupamientos mediante el coeficiente de silueta.</li>
+                <li>Transformar variables categóricas en representaciones numéricas.</li>
+                <li>Dividir los datos en conjuntos de entrenamiento, validación y prueba.</li>
+                <li>Desarrollar una red neuronal mediante PyTorch.</li>
+                <li>Implementar el proceso de entrenamiento y evaluación de una red neuronal.</li>
+                <li>Gestionar el procesamiento mediante CPU o CUDA.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Bibliotecas utilizadas</h3>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Tratamiento de datos</span>
+                    <strong>Pandas</strong>
+                    <p>
+                        Carga de archivos CSV, selección de
+                        características y transformación de datos.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Operaciones numericas</span>
+                    <strong>NumPy</strong>
+                    <p>
+                        Procesamiento de matrices y cálculo
+                        de métricas.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Aprendizaje automatico</span>
+                    <strong>Scikit-learn</strong>
+                    <p>
+                        Estandarización, agrupamiento, codificación
+                        y división de conjuntos de datos.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Redes neuronales</span>
+                    <strong>PyTorch</strong>
+                    <p>
+                        Definición, entrenamiento y evaluación
+                        de modelos neuronales.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Visualizacion de resultados</span>
+                    <strong>Matplotlib</strong>
+                    <p>
+                        Representación gráfica de la distorsión
+                        y los coeficientes de silueta.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Ejercicio 1: aprendizaje no supervisado mediante K-Means</h3>
+
+            <p>
+                En el primer ejercicio utilicé el conjunto
+                de datos wine.csv para realizar un agrupamiento
+                de muestras mediante aprendizaje no supervisado.
+            </p>
+
+            <p>
+                El objetivo consiste en identificar grupos
+                de muestras con características similares
+                sin utilizar etiquetas de clasificación
+                durante el proceso de agrupamiento.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Conjunto de datos</span>
+                    <strong>wine.csv</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Numero de muestras</span>
+                    <strong>178</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Caracteristicas utilizadas</span>
+                    <strong>12</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tipo de aprendizaje</span>
+                    <strong>No supervisado</strong>
+                </div>
+            </div>
+
+            <h3>Preprocesamiento del conjunto de datos</h3>
+
+            <p>
+                Cargué el conjunto de datos mediante Pandas
+                y seleccioné las características utilizadas
+                para realizar el agrupamiento, eliminando
+                las columnas identificadas como 0 y 13.
+            </p>
+
+            <pre><code>df = pd.read_csv('wine.csv')
+
+X = df.drop(columns=["0", "13"])</code></pre>
+
+            <p>
+                Posteriormente, apliqué una estandarización
+                mediante StandardScaler para transformar
+                las características antes de utilizar
+                el algoritmo de agrupamiento.
+            </p>
+
+            <pre><code>stdsc = StandardScaler()
+
+X = stdsc.fit_transform(X)</code></pre>
+
+            <p>
+                La estandarización permite reducir la influencia
+                de las diferentes escalas de las variables
+                sobre las distancias utilizadas por K-Means.
+            </p>
+
+            <h3>Determinación del número de agrupaciones</h3>
+
+            <p>
+                Utilicé el método del codo para determinar
+                un número adecuado de agrupaciones a partir
+                de la evolución de la distorsión del modelo.
+            </p>
+
+            <p>
+                Para ello entrené diferentes modelos K-Means,
+                variando el número de agrupaciones entre
+                1 y 10 y almacenando el valor de inercia
+                obtenido en cada caso.
+            </p>
+
+            <pre><code>distortions = []
+
+for i in range(1, 11):
+    km = KMeans(
+        n_clusters=i,
+        init='k-means++',
+        n_init=10,
+        max_iter=300,
+        random_state=0
+    )
+
+    km.fit(X)
+    distortions.append(km.inertia_)</code></pre>
+
+            <p>
+                Representé los valores obtenidos mediante
+                Matplotlib para analizar la evolución
+                de la distorsión en función del número
+                de agrupaciones.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/ml/ml_elbow.png"
+                         alt="Método del codo para determinar el número de agrupaciones"
+                         loading="lazy">
+                    <figcaption>
+                        Evolución de la distorsión en función
+                        del número de agrupaciones mediante
+                        el método del codo
+                    </figcaption>
+                </figure>
+            </div>
+
+            <p>
+                A partir de la gráfica obtenida seleccioné
+                tres agrupaciones para realizar el
+                agrupamiento definitivo del conjunto
+                de datos.
+            </p>
+
+            <h3>Configuración del algoritmo K-Means</h3>
+
+            <p>
+                Configuré el modelo utilizando la inicialización
+                K-Means++, estableciendo tres agrupaciones
+                y manteniendo los parámetros empleados
+                durante el análisis anterior.
+            </p>
+
+            <pre><code>km = KMeans(
+    n_clusters=3,
+    init='k-means++',
+    n_init=10,
+    max_iter=300,
+    tol=1e-04,
+    random_state=0
+)
+
+y_km = km.fit_predict(X)</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Numero de agrupaciones</span>
+                    <strong>3</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Inicializacion</span>
+                    <strong>K-Means++</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Numero de inicializaciones</span>
+                    <strong>10</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Maximo de iteraciones</span>
+                    <strong>300</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tolerancia</span>
+                    <strong>0,0001</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Semilla aleatoria</span>
+                    <strong>0</strong>
+                </div>
+            </div>
+
+            <h3>Evaluación mediante el coeficiente de silueta</h3>
+
+            <p>
+                Evalué el agrupamiento obtenido mediante
+                el coeficiente de silueta, utilizando
+                la función silhouette_samples() de
+                Scikit-learn.
+            </p>
+
+            <p>
+                Para calcular los coeficientes individuales
+                utilicé la distancia euclídea entre
+                las muestras del conjunto de datos.
+            </p>
+
+            <pre><code>silhouette_vals = silhouette_samples(
+    X, y_km, metric='euclidean'
+)
+
+silhouette_avg = np.mean(silhouette_vals)</code></pre>
+
+            <p>
+                Organicé los coeficientes obtenidos según
+                la agrupación asignada a cada muestra
+                y los ordené para realizar su posterior
+                representación gráfica.
+            </p>
+
+            <p>
+                También calculé el coeficiente de silueta
+                medio y lo representé mediante una línea
+                vertical discontinua de color rojo.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/ml/ml_silhouette.png"
+                         alt="Análisis del coeficiente de silueta de las tres agrupaciones"
+                         loading="lazy">
+                    <figcaption>
+                        Representación de los coeficientes
+                        de silueta individuales y su valor
+                        medio para las tres agrupaciones
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Ejercicio 2: clasificación mediante redes neuronales</h3>
+
+            <p>
+                En el segundo ejercicio desarrollé una
+                red neuronal mediante PyTorch para abordar
+                un problema de clasificación multiclase
+                utilizando un conjunto de datos relacionado
+                con el riesgo de salud materna.
+            </p>
+
+            <p>
+                El conjunto de datos contiene características
+                numéricas y categóricas, así como una variable
+                objetivo que identifica el nivel de riesgo
+                asociado a cada muestra.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Numero de muestras</span>
+                    <strong>1014</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Caracteristicas tras el preprocesamiento</span>
+                    <strong>10</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Numero de clases</span>
+                    <strong>3</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tipo de aprendizaje</span>
+                    <strong>Supervisado</strong>
+                </div>
+            </div>
+
+            <h3>Características del conjunto de datos</h3>
+
+            <p>
+                Utilicé el archivo
+                maternal_health_risk_data_set_augmented.csv,
+                que contiene las siguientes variables de entrada:
+            </p>
+
+            <ul class="responsibilities">
+                <li>Edad.</li>
+                <li>Presión arterial sistólica.</li>
+                <li>Presión arterial diastólica.</li>
+                <li>Nivel de glucosa en sangre.</li>
+                <li>Temperatura corporal.</li>
+                <li>Frecuencia cardíaca.</li>
+                <li>Estado civil.</li>
+                <li>Nivel de ingresos.</li>
+            </ul>
+
+            <p>
+                La variable RiskLevel representa la clase
+                que debe predecir la red neuronal y
+                contiene tres posibles valores:
+            </p>
+
+            <ul class="responsibilities">
+                <li>Low risk: riesgo bajo.</li>
+                <li>Mid risk: riesgo medio.</li>
+                <li>High risk: riesgo alto.</li>
+            </ul>
+
+            <h3>Preprocesamiento y codificación de variables</h3>
+
+            <p>
+                Separé las características de entrada
+                de la variable objetivo mediante Pandas.
+            </p>
+
+            <pre><code>X = df.drop(columns=["RiskLevel"])
+y = df["RiskLevel"]</code></pre>
+
+            <p>
+                Transformé las variables categóricas
+                correspondientes al estado civil y
+                al nivel de ingresos mediante la función
+                get_dummies(), eliminando la primera
+                categoría de cada variable.
+            </p>
+
+            <pre><code>cat_cols = ["MaritalStatus", "IncomeLevel"]
+
+X = pd.get_dummies(
+    X, cat_cols, drop_first=True
+).astype(float)</code></pre>
+
+            <p>
+                Para transformar las etiquetas de clasificación
+                en valores numéricos utilicé LabelEncoder.
+            </p>
+
+            <pre><code>le = LabelEncoder()
+
+y = le.fit_transform(y)</code></pre>
+
+            <h3>Estandarización de características numéricas</h3>
+
+            <p>
+                Utilicé ColumnTransformer para aplicar
+                StandardScaler exclusivamente sobre las
+                seis características numéricas, manteniendo
+                sin modificaciones las cuatro columnas
+                resultantes de la codificación categórica.
+            </p>
+
+            <pre><code>stdsc = StandardScaler()
+
+c_transf = ColumnTransformer([
+    ('standar', stdsc, [0, 1, 2, 3, 4, 5]),
+    ('nothing', 'passthrough', [6, 7, 8, 9])
+])
+
+X = c_transf.fit_transform(X).astype(float)</code></pre>
+
+            <p>
+                Como resultado obtuve una representación
+                numérica de diez características por muestra,
+                utilizada posteriormente como entrada
+                de la red neuronal.
+            </p>
+
+            <h3>División del conjunto de datos</h3>
+
+            <p>
+                Dividí las muestras en tres conjuntos
+                independientes destinados al entrenamiento,
+                la validación y la prueba del modelo.
+            </p>
+
+            <p>
+                Realicé la división en dos etapas mediante
+                train_test_split(), utilizando una
+                partición estratificada respecto a las
+                etiquetas de clasificación.
+            </p>
+
+            <pre><code>X_train, X_temp, y_train, y_temp = train_test_split(
+    X, y, test_size=0.3,
+    random_state=1, stratify=y
+)
+
+X_test, X_valid, y_test, y_valid = train_test_split(
+    X_temp, y_temp, test_size=0.5,
+    random_state=1, stratify=y_temp
+)</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Entrenamiento</span>
+                    <strong>70 %</strong>
+                    <p>709 muestras.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Validacion</span>
+                    <strong>15 %</strong>
+                    <p>153 muestras.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Prueba</span>
+                    <strong>15 %</strong>
+                    <p>152 muestras.</p>
+                </div>
+            </div>
+
+            <h3>Conversión de datos a tensores</h3>
+
+            <p>
+                Convertí los diferentes conjuntos de datos
+                en tensores de PyTorch para poder utilizarlos
+                durante el entrenamiento y la evaluación
+                de la red neuronal.
+            </p>
+
+            <p>
+                Las características se representan mediante
+                valores float32 y las etiquetas de clasificación
+                mediante enteros int64.
+            </p>
+
+            <pre><code>X_train_tensor = torch.tensor(
+    X_train, dtype=torch.float32
+)
+
+y_train_tensor = torch.tensor(
+    y_train, dtype=torch.int64
+)</code></pre>
+
+            <p>
+                Apliqué el mismo procedimiento sobre los
+                conjuntos de validación y prueba.
+            </p>
+
+            <h3>Implementación de un Dataset personalizado</h3>
+
+            <p>
+                Implementé una clase denominada RiskDataset,
+                derivada de la clase Dataset de PyTorch,
+                para organizar las características y
+                etiquetas de cada conjunto de datos.
+            </p>
+
+            <pre><code>class RiskDataset(Dataset):
+
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __len__(self):
+        return len(self.x)
+
+    def __getitem__(self, idx):
+        return self.x[idx], self.y[idx]</code></pre>
+
+            <p>
+                La clase permite obtener el número de
+                muestras disponibles y acceder a las
+                características y etiquetas correspondientes
+                a un determinado índice.
+            </p>
+
+            <h3>Gestión de lotes mediante DataLoader</h3>
+
+            <p>
+                Utilicé DataLoader para organizar las
+                muestras en lotes de 32 elementos
+                durante el entrenamiento, la validación
+                y la evaluación del modelo.
+            </p>
+
+            <pre><code>batch_size = 32
+
+train_dl = DataLoader(
+    train_dataset, batch_size, shuffle=True
+)
+
+valid_dl = DataLoader(
+    valid_dataset, batch_size, shuffle=True
+)
+
+test_dl = DataLoader(
+    test_dataset, batch_size, shuffle=True
+)</code></pre>
+
+            <h3>Arquitectura de la red neuronal</h3>
+
+            <p>
+                Desarrollé una red neuronal completamente
+                conectada mediante una clase denominada
+                RiskModule, derivada de nn.Module.
+            </p>
+
+            <p>
+                La arquitectura recibe diez características
+                de entrada, incorpora dos capas ocultas
+                y genera tres valores de salida,
+                correspondientes a las posibles clases
+                del problema.
+            </p>
+
+            <pre><code>class RiskModule(nn.Module):
+
+    def __init__(self):
+        super().__init__()
+
+        self.l1 = nn.Linear(10, 64)
+        self.a1 = nn.ReLU()
+
+        self.l2 = nn.Linear(64, 32)
+        self.a2 = nn.ReLU()
+
+        self.l3 = nn.Linear(32, 3)
+
+    def forward(self, x):
+
+        out = self.l1(x)
+        out = self.a1(out)
+
+        out = self.l2(out)
+        out = self.a2(out)
+
+        out = self.l3(out)
+
+        return out</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Capa de entrada</span>
+                    <strong>10 características</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Primera capa oculta</span>
+                    <strong>64 neuronas</strong>
+                    <p>Activación ReLU.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Segunda capa oculta</span>
+                    <strong>32 neuronas</strong>
+                    <p>Activación ReLU.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Capa de salida</span>
+                    <strong>3 valores</strong>
+                </div>
+            </div>
+
+            <p>
+                Utilicé funciones de activación ReLU
+                después de cada una de las capas ocultas,
+                manteniendo una salida lineal en la
+                última capa para obtener los valores
+                asociados a las diferentes clases.
+            </p>
+
+            <h3>Selección del dispositivo de procesamiento</h3>
+
+            <p>
+                Incorporé una selección automática del
+                dispositivo utilizado para ejecutar
+                las operaciones de la red neuronal,
+                utilizando CUDA cuando se encuentra
+                disponible y CPU en caso contrario.
+            </p>
+
+            <pre><code>model = RiskModule()
+
+device = torch.device(
+    'cuda' if torch.cuda.is_available() else 'cpu'
+)
+
+model = model.to(device)</code></pre>
+
+            <p>
+                Durante el procesamiento de los lotes,
+                tanto las características como las
+                etiquetas se transfieren al mismo
+                dispositivo que el modelo.
+            </p>
+
+            <h3>Configuración del entrenamiento</h3>
+
+            <p>
+                Utilicé la función de pérdida
+                CrossEntropyLoss para abordar el problema
+                de clasificación multiclase y el
+                optimizador Adam para actualizar
+                los parámetros de la red neuronal.
+            </p>
+
+            <pre><code>loss_fn = nn.CrossEntropyLoss()
+
+optimizer = torch.optim.Adam(model.parameters())
+
+epochs = 3</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Funcion de perdida</span>
+                    <strong>CrossEntropyLoss</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Optimizador</span>
+                    <strong>Adam</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Numero de epocas</span>
+                    <strong>3</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tamaño del lote</span>
+                    <strong>32 muestras</strong>
+                </div>
+            </div>
+
+            <h3>Entrenamiento de la red neuronal</h3>
+
+            <p>
+                Implementé el proceso de entrenamiento
+                mediante un bucle que recorre los
+                diferentes lotes del conjunto de datos
+                durante cada época.
+            </p>
+
+            <p>
+                En cada iteración se reinician los
+                gradientes, se realiza la propagación
+                hacia delante, se calcula la función
+                de pérdida y se ejecuta la
+                retropropagación del error.
+            </p>
+
+            <pre><code>optimizer.zero_grad()
+
+output = model(batch_x)
+
+loss = loss_fn(output, batch_y)
+
+loss.backward()
+
+optimizer.step()</code></pre>
+
+            <p>
+                Para obtener la clase predicha utilicé
+                torch.argmax() sobre los valores de
+                salida de la red neuronal.
+            </p>
+
+            <pre><code>predicted_labels = torch.argmax(output, 1)
+
+correct_pred += (
+    predicted_labels == batch_y
+).sum()</code></pre>
+
+            <p>
+                A partir del número de predicciones
+                correctas y del número total de muestras
+                calculé la exactitud de clasificación
+                durante cada época.
+            </p>
+
+            <h3>Validación del modelo</h3>
+
+            <p>
+                Después de cada época de entrenamiento
+                utilicé el conjunto de validación para
+                evaluar el comportamiento del modelo
+                sobre muestras que no se utilizan
+                para actualizar sus parámetros.
+            </p>
+
+            <p>
+                Para ello establecí el modelo en modo
+                de evaluación mediante model.eval()
+                y calculé las predicciones correspondientes
+                a los diferentes lotes de validación.
+            </p>
+
+            <p>
+                Los resultados de exactitud registrados
+                en el notebook original durante las
+                tres épocas fueron los siguientes:
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Primera epoca</span>
+                    <strong>42,74 %</strong>
+                    <p>Entrenamiento.</p>
+                    <strong>47,06 %</strong>
+                    <p>Validación.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Segunda epoca</span>
+                    <strong>57,40 %</strong>
+                    <p>Entrenamiento.</p>
+                    <strong>58,82 %</strong>
+                    <p>Validación.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tercera epoca</span>
+                    <strong>59,66 %</strong>
+                    <p>Entrenamiento.</p>
+                    <strong>56,21 %</strong>
+                    <p>Validación.</p>
+                </div>
+            </div>
+
+            <p>
+                Durante las tres épocas se observa un
+                aumento de la exactitud de entrenamiento,
+                mientras que la mayor exactitud de
+                validación registrada corresponde a
+                la segunda época.
+            </p>
+
+            <h3>Evaluación mediante el conjunto de prueba</h3>
+
+            <p>
+                Finalmente, implementé un bucle de evaluación
+                sobre el conjunto de prueba para calcular
+                las predicciones del modelo y obtener
+                la proporción de clasificaciones correctas.
+            </p>
+
+            <p>
+                Esta etapa permite completar el procedimiento
+                de entrenamiento y evaluación mediante los
+                tres conjuntos de datos definidos inicialmente.
+            </p>
+
+            <h3>Organización del código</h3>
+
+            <p>
+                Organicé el desarrollo mediante dos
+                notebooks independientes, separando
+                el ejercicio de agrupamiento del
+                ejercicio de clasificación mediante
+                redes neuronales.
+            </p>
+
+            <pre><code>clustering_neural_networks/
+├── ej1.ipynb
+├── ej2.ipynb
+├── wine.csv
+└── maternal_health_risk_data_set_augmented.csv</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Aprendizaje no supervisado</span>
+                    <strong>ej1.ipynb</strong>
+                    <p>
+                        Preprocesamiento, agrupamiento mediante
+                        K-Means, método del codo y análisis
+                        del coeficiente de silueta.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Aprendizaje supervisado</span>
+                    <strong>ej2.ipynb</strong>
+                    <p>
+                        Preprocesamiento, definición de la red
+                        neuronal, entrenamiento, validación
+                        y evaluación.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé dos ejercicios de aprendizaje
+                automático que permiten abordar diferentes
+                problemas de agrupamiento y clasificación
+                mediante Python.
+            </p>
+
+            <p>
+                En el primer ejercicio utilicé K-Means
+                para realizar un agrupamiento de muestras,
+                seleccionando tres grupos mediante el
+                método del codo y analizando los resultados
+                mediante el coeficiente de silueta.
+            </p>
+
+            <p>
+                En el segundo ejercicio implementé una
+                red neuronal completamente conectada
+                mediante PyTorch, trabajando con el
+                preprocesamiento de variables numéricas
+                y categóricas, la organización de los
+                datos y el entrenamiento del modelo.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos de
+                aprendizaje supervisado y no supervisado,
+                estandarización de características,
+                agrupamiento, clasificación multiclase,
+                redes neuronales, funciones de activación,
+                retropropagación y optimización de modelos.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificación cognitiva en bibliotecas | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PROYECTO ACADÉMICO</span>
+
+            <h1 class="page-title">Sistema de planificación cognitiva para un robot de asistencia en bibliotecas</h1>
+
+            <p class="page-description">
+                Diseño e implementación de un sistema de planificación
+                automática de tareas mediante PDDL, PlanSys2 y OPTIC,
+                integrando árboles de comportamiento y navegación
+                autónoma con ROS 2 y Nav2.
+            </p>
+
+            <div class="tags">
+                <span>ROS 2</span>
+                <span>C++</span>
+                <span>PlanSys2</span>
+                <span>PDDL</span>
+                <span>Nav2</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://github.com/Docencia-fmrico/trabajo-plansys2-envidio33"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/library/library_escenario.png"
+             alt="Entorno de simulación de la biblioteca en Gazebo">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Proyecto académico</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Planificación y Sistemas Cognitivos</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el diseño e implementación
+                de un sistema de planificación automática para
+                un robot de asistencia dentro de una biblioteca.
+            </p>
+
+            <p>
+                El sistema debe gestionar diferentes objetivos
+                relacionados con las tareas habituales de una
+                biblioteca, como acompañar visitantes, localizar
+                libros, recolocar objetos o solicitar silencio
+                en determinadas zonas.
+            </p>
+
+            <p>
+                Para ello, desarrollamos un modelo simbólico del
+                entorno mediante PDDL y utilizamos PlanSys2 como
+                infraestructura de planificación y ejecución
+                de tareas.
+            </p>
+
+            <p>
+                Implementamos las acciones de alto nivel
+                mediante árboles de comportamiento, integrando
+                la navegación del robot Kobuki con Nav2 y
+                simulando las acciones de manipulación e
+                interacción con los elementos del entorno.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Diseñar un dominio de planificación mediante PDDL.</li>
+                <li>Representar simbólicamente el conocimiento del entorno.</li>
+                <li>Definir acciones durativas, condiciones y efectos.</li>
+                <li>Generar planes capaces de satisfacer múltiples objetivos.</li>
+                <li>Integrar el planificador temporal OPTIC con PlanSys2.</li>
+                <li>Implementar acciones mediante árboles de comportamiento.</li>
+                <li>Desarrollar nodos de comportamiento en C++.</li>
+                <li>Introducir una componente probabilística en la búsqueda de libros.</li>
+                <li>Integrar la ejecución de acciones con ROS 2 y Nav2.</li>
+                <li>Validar el sistema en un entorno de simulación.</li>
+            </ul>
+        </section>
+
+        <!-- Entorno de simulacion -->
+        <section class="project-section">
+            <h2>Entorno de simulación</h2>
+
+            <p>
+                El escenario utilizado corresponde a un entorno
+                de biblioteca basado en el modelo
+                AWS RoboMaker Bookstore World, integrado
+                en el simulador Gazebo.
+            </p>
+
+            <p>
+                Como plataforma robótica utilizamos Kobuki,
+                configurado para realizar desplazamientos
+                autónomos mediante Nav2.
+            </p>
+
+            <p>
+                Organizamos el entorno mediante diferentes
+                puntos de interés, correspondientes a la
+                entrada, mesas, estanterías y otras zonas
+                relevantes para las tareas del robot.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/library/library_puntos_interes.png"
+                         alt="Esquema de los puntos de interés de la biblioteca"
+                         loading="lazy">
+                    <figcaption>
+                        Definición de las localizaciones y puntos
+                        de interés del escenario
+                    </figcaption>
+                </figure>
+            </div>
+
+            <p>
+                Cada localización dispone de unas coordenadas
+                asociadas, almacenadas en un archivo de
+                configuración YAML y utilizadas posteriormente
+                por los nodos de navegación.
+            </p>
+        </section>
+
+        <!-- Representacion del conocimiento -->
+        <section class="project-section">
+            <h2>Representación simbólica del conocimiento</h2>
+
+            <p>
+                Representamos el conocimiento del sistema
+                mediante PDDL (Planning Domain Definition
+                Language), separando la definición del dominio
+                de la descripción del problema concreto.
+            </p>
+
+            <h3>Definición de tipos</h3>
+
+            <p>
+                Establecimos una jerarquía de tipos para
+                representar las diferentes entidades que
+                intervienen en el escenario.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>location:</strong> localizaciones
+                    del entorno, incluyendo hall, table
+                    y bookshelf.
+                </li>
+
+                <li>
+                    <strong>prop:</strong> objetos presentes
+                    en la biblioteca, incluyendo libros y
+                    otros elementos.
+                </li>
+
+                <li>
+                    <strong>robot:</strong> plataforma
+                    encargada de ejecutar las acciones.
+                </li>
+
+                <li>
+                    <strong>visitor:</strong> visitantes
+                    presentes en la biblioteca.
+                </li>
+            </ul>
+
+            <h3>Predicados del dominio</h3>
+
+            <p>
+                Los predicados permiten representar las
+                relaciones entre las entidades y el estado
+                del problema de planificación.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>robot_at</strong>
+                    <p>Localización actual del robot.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>object_at</strong>
+                    <p>Posición de un objeto.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>visitor_at</strong>
+                    <p>Localización de un visitante.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>connected</strong>
+                    <p>Conexión entre localizaciones.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>robot_not_busy</strong>
+                    <p>Disponibilidad del robot.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>gripper_free</strong>
+                    <p>Disponibilidad simbólica de la pinza.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>book_found</strong>
+                    <p>Libro localizado en una estantería.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>solved</strong>
+                    <p>Objeto marcado como resuelto.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicados</span>
+                    <strong>noise_at / quiet</strong>
+                    <p>Estado de ruido de una localización.</p>
+                </div>
+            </div>
+
+            <h3>Estado inicial del problema</h3>
+
+            <p>
+                El estado inicial establece la posición del
+                robot, la distribución de los libros y otros
+                objetos, la ubicación de los visitantes y
+                las zonas en las que existe ruido.
+            </p>
+
+            <p>
+                También definimos las conexiones disponibles
+                entre las distintas localizaciones, formando
+                una representación simbólica de los posibles
+                desplazamientos dentro de la biblioteca.
+            </p>
+        </section>
+
+        <!-- Acciones PDDL -->
+        <section class="project-section">
+            <h2>Diseño del dominio PDDL</h2>
+
+            <p>
+                Incorporamos al dominio seis
+                acciones durativas que representan las
+                diferentes capacidades del robot.
+            </p>
+
+            <p>
+                Cada acción establece sus parámetros,
+                duración, condiciones de ejecución y
+                efectos sobre el conocimiento del sistema.
+            </p>
+
+            <h3>1. Desplazamiento entre localizaciones</h3>
+
+            <p>
+                La acción move permite desplazar el robot
+                entre dos localizaciones conectadas,
+                actualizando su posición simbólica al
+                finalizar el desplazamiento.
+            </p>
+
+            <h3>2. Acompañamiento de visitantes</h3>
+
+            <p>
+                La acción guide_visitor permite trasladar
+                a un visitante desde una localización
+                hasta otra, actualizando tanto la posición
+                del robot como la del visitante.
+            </p>
+
+            <h3>3. Transporte de objetos</h3>
+
+            <p>
+                La acción move_object representa la recogida,
+                transporte y depósito de un objeto en otra
+                localización del entorno.
+            </p>
+
+            <p>
+                Entre sus aplicaciones se encuentran la
+                recolocación de libros y el traslado de basura.
+            </p>
+
+            <h3>4. Búsqueda de libros</h3>
+
+            <p>
+                La acción search_book representa la búsqueda
+                de un libro en una estantería, estableciendo
+                el predicado book_found cuando la acción
+                finaliza satisfactoriamente.
+            </p>
+
+            <h3>5. Resolución de un cubo de Rubik</h3>
+
+            <p>
+                La acción solve representa una tarea sintética
+                de resolución de un cubo de Rubik, actualizando
+                el predicado solved al finalizar.
+            </p>
+
+            <h3>6. Solicitud de silencio</h3>
+
+            <p>
+                La acción shut_up permite representar
+                la intervención del robot en una zona
+                ruidosa, modificando el estado simbólico
+                de dicha localización.
+            </p>
+
+            <h3>Gestión de disponibilidad y recursos</h3>
+
+            <p>
+                Mediante los predicados robot_not_busy
+                y gripper_free establecimos restricciones
+                sobre la disponibilidad del robot y de
+                sus recursos simbólicos.
+            </p>
+
+            <p>
+                Estos predicados se modifican al inicio
+                y al final de las acciones correspondientes,
+                restringiendo la ejecución simultánea
+                de comportamientos incompatibles.
+            </p>
+        </section>
+
+        <!-- Planificacion temporal -->
+        <section class="project-section">
+            <h2>Planificación temporal mediante OPTIC</h2>
+
+            <p>
+                Para gestionar las acciones durativas
+                definidas en el dominio PDDL, utilizamos
+                OPTIC como planificador integrado en PlanSys2.
+            </p>
+
+            <p>
+                La incorporación de este planificador
+                responde a la necesidad de trabajar con
+                acciones que incluyen una duración y
+                condiciones y efectos asociados a diferentes
+                instantes de su ejecución.
+            </p>
+
+            <p>
+                Para realizar la integración utilizamos
+                un plugin de OPTIC basado en el plugin
+                existente de POPF, configurado como
+                planificador de PlanSys2.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Planificador</span>
+                    <strong>OPTIC</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Infraestructura</span>
+                    <strong>PlanSys2</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Acciones del dominio</span>
+                    <strong>6</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tipo de planificación</span>
+                    <strong>Temporal</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arboles de comportamiento -->
+        <section class="project-section">
+            <h2>Implementación mediante árboles de comportamiento</h2>
+
+            <p>
+                Implementamos las acciones de alto nivel definidas en
+                PDDL mediante árboles
+                de comportamiento utilizando la biblioteca
+                BehaviorTree.CPP.
+            </p>
+
+            <p>
+                Esta arquitectura permite descomponer
+                las acciones del planificador en
+                comportamientos elementales implementados
+                mediante nodos en C++.
+            </p>
+
+            <p>
+                Definimos la estructura de cada árbol
+                mediante archivos XML, utilizando nodos
+                Sequence para ejecutar ordenadamente los
+                comportamientos que componen cada acción.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/library/library_acciones.png"
+                         alt="Nodos de comportamiento implementados en C++"
+                         loading="lazy">
+                    <figcaption>
+                        Organización de los nodos C++ utilizados
+                        en los árboles de comportamiento
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Acompañamiento de visitantes</h3>
+
+            <p>
+                La acción de acompañamiento se compone
+                de una secuencia de comportamientos de
+                recogida del visitante, desplazamiento
+                y finalización del acompañamiento.
+            </p>
+
+            <pre><code>Sequence
+├── PickUp
+├── Move (arg3)
+├── Move (arg4)
+└── Leave</code></pre>
+
+            <h3>Transporte de objetos</h3>
+
+            <p>
+                La acción de transporte combina la recogida
+                del objeto, el desplazamiento entre
+                localizaciones y su depósito en el destino.
+            </p>
+
+            <pre><code>Sequence
+├── Pick
+├── Move (arg3)
+├── Move (arg4)
+└── Drop</code></pre>
+
+            <h3>Búsqueda de libros</h3>
+
+            <p>
+                La búsqueda de un libro se organiza mediante
+                un desplazamiento hasta la localización
+                indicada y la ejecución del comportamiento
+                encargado de simular su detección.
+            </p>
+
+            <pre><code>Sequence
+├── Move (arg3)
+└── Search (arg2)</code></pre>
+
+            <h3>Resolución del cubo de Rubik</h3>
+
+            <p>
+                La resolución del cubo se representa
+                mediante tres comportamientos sintéticos
+                ejecutados secuencialmente.
+            </p>
+
+            <pre><code>Sequence
+├── Pick
+├── DoCube
+└── Drop</code></pre>
+
+            <h3>Solicitud de silencio</h3>
+
+            <p>
+                La intervención en zonas ruidosas se
+                representa mediante una secuencia de
+                comportamientos de interacción simulada.
+            </p>
+
+            <pre><code>Sequence
+├── StandUp
+├── SayShhh
+└── StandDown</code></pre>
+        </section>
+
+        <!-- Componente probabilistica -->
+        <section class="project-section">
+            <h2>Componente probabilística de las acciones</h2>
+
+            <p>
+                Para introducir incertidumbre en la
+                ejecución de las tareas, implementamos
+                un comportamiento de búsqueda de libros
+                con un resultado probabilístico.
+            </p>
+
+            <p>
+                El nodo Search utiliza un generador
+                pseudoaleatorio std::mt19937 y una
+                distribución uniforme entre cero y uno.
+            </p>
+
+            <p>
+                En cada ejecución del nodo, el valor
+                generado se compara con un umbral de
+                probabilidad de 0,15.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Probabilidad de éxito</span>
+                    <strong>15 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Probabilidad de fallo</span>
+                    <strong>85 %</strong>
+                </div>
+            </div>
+
+            <p>
+                Dependiendo del resultado, el nodo devuelve
+                el estado SUCCESS o FAILURE al árbol
+                de comportamiento correspondiente.
+            </p>
+
+            <p>
+                La detección se realiza de forma sintética,
+                sin utilizar algoritmos de percepción
+                o visión artificial.
+            </p>
+        </section>
+
+        <!-- Integracion Nav2 -->
+        <section class="project-section">
+            <h2>Integración con ROS 2 y Nav2</h2>
+
+            <p>
+                Implementamos los desplazamientos del robot
+                mediante un nodo de comportamiento Move,
+                integrado con la acción NavigateToPose
+                de Nav2.
+            </p>
+
+            <p>
+                El nodo recibe como parámetro una localización
+                simbólica y consulta las coordenadas asociadas
+                en la configuración YAML del sistema.
+            </p>
+
+            <p>
+                Las coordenadas se convierten en un mensaje
+                PoseStamped, expresado respecto al sistema
+                de referencia map, y se establece el
+                objetivo de navegación correspondiente.
+            </p>
+
+            <p>
+                Esta integración permite conectar la
+                planificación simbólica de tareas con
+                la navegación del robot dentro del
+                entorno de simulación.
+            </p>
+
+            <p>
+                Las tareas de interacción con visitantes
+                y manipulación de objetos se ejecutan
+                mediante comportamientos sintéticos,
+                sin requerir un manipulador físico.
+            </p>
+        </section>
+
+        <!-- Controlador de planificacion -->
+        <section class="project-section">
+            <h2>Controlador de planificación</h2>
+
+            <p>
+                Desarrollamos un nodo controlador en C++
+                encargado de inicializar el conocimiento,
+                establecer los objetivos, solicitar el plan
+                y supervisar su ejecución.
+            </p>
+
+            <h3>Interfaces de PlanSys2</h3>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Dominio</span>
+                    <strong>DomainExpertClient</strong>
+                    <p>Consulta del dominio PDDL.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Problema</span>
+                    <strong>ProblemExpertClient</strong>
+                    <p>Gestión del conocimiento y los objetivos.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Planificador</span>
+                    <strong>PlannerClient</strong>
+                    <p>Generación del plan de acciones.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Ejecutor</span>
+                    <strong>ExecutorClient</strong>
+                    <p>Ejecución y supervisión del plan.</p>
+                </div>
+            </div>
+
+            <h3>Inicialización del conocimiento</h3>
+
+            <p>
+                Mediante ProblemExpertClient se registran
+                las instancias del problema y los predicados
+                correspondientes al estado inicial.
+            </p>
+
+            <p>
+                Posteriormente se establece un objetivo
+                compuesto mediante una expresión lógica
+                que reúne las diferentes tareas que debe
+                completar el robot.
+            </p>
+
+            <h3>Generación y ejecución del plan</h3>
+
+            <p>
+                El controlador obtiene el dominio y el
+                problema de planificación, proporcionando
+                esta información a PlannerClient para
+                generar un plan mediante OPTIC.
+            </p>
+
+            <p>
+                Una vez obtenido el plan, se inicia su
+                ejecución mediante ExecutorClient y se
+                supervisa periódicamente su estado.
+            </p>
+
+            <p>
+                Al finalizar, el controlador consulta
+                el resultado para determinar si el plan
+                se ha completado satisfactoriamente.
+            </p>
+        </section>
+
+        <!-- Arquitectura -->
+        <section class="project-section">
+            <h2>Arquitectura del sistema</h2>
+
+            <p>
+                La arquitectura separa la representación
+                del conocimiento, la generación de planes
+                y la ejecución de comportamientos robóticos.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>PDDL:</strong> representación
+                    simbólica del dominio, estado inicial
+                    y objetivos.
+                </li>
+
+                <li>
+                    <strong>PlanSys2:</strong> gestión del
+                    conocimiento y coordinación de la
+                    planificación y ejecución.
+                </li>
+
+                <li>
+                    <strong>OPTIC:</strong> generación
+                    de planes con acciones durativas.
+                </li>
+
+                <li>
+                    <strong>Controlador C++:</strong>
+                    inicialización del problema,
+                    solicitud y supervisión del plan.
+                </li>
+
+                <li>
+                    <strong>BehaviorTree.CPP:</strong>
+                    composición y ejecución de los
+                    comportamientos asociados a las acciones.
+                </li>
+
+                <li>
+                    <strong>Nav2:</strong> navegación
+                    hacia los puntos de interés.
+                </li>
+
+                <li>
+                    <strong>Gazebo y Kobuki:</strong>
+                    plataforma de ejecución simulada.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Validacion -->
+        <section class="project-section">
+            <h2>Validación del sistema</h2>
+
+            <p>
+                Para la demostración del sistema establecimos
+                un objetivo compuesto por diferentes tareas
+                distribuidas por el entorno de la biblioteca.
+            </p>
+
+            <p>
+                El controlador define siete condiciones
+                objetivo que deben ser satisfechas mediante
+                las acciones generadas por el planificador.
+            </p>
+
+            <ul class="responsibilities">
+                <li>Trasladar el libro 3 a la estantería 1.</li>
+                <li>Trasladar el libro 4 a la estantería 6.</li>
+                <li>Acompañar al visitante hasta la mesa large_table1.</li>
+                <li>Completar la acción sintética de resolución del cubo de Rubik.</li>
+                <li>Trasladar la basura hasta la entrada.</li>
+                <li>Establecer el estado de silencio en large_table1.</li>
+                <li>Establecer el estado de silencio en large_table2.</li>
+            </ul>
+
+            <p>
+                A partir de estas condiciones, el planificador
+                determina las acciones y desplazamientos
+                necesarios teniendo en cuenta el estado
+                inicial y las restricciones del dominio.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/library/library_solution.png"
+                         alt="Plan temporal de acciones generado mediante OPTIC"
+                         loading="lazy">
+                    <figcaption>
+                        Plan temporal generado para satisfacer
+                        los objetivos del problema de planificación
+                    </figcaption>
+                </figure>
+            </div>
+
+            <p>
+                En el plan generado se pueden observar
+                las acciones seleccionadas, sus argumentos,
+                los instantes de inicio y sus respectivas
+                duraciones.
+            </p>
+
+            <p>
+                La secuencia incluye acciones de acompañamiento
+                de visitantes, transporte de objetos,
+                desplazamientos entre localizaciones,
+                solicitud de silencio y resolución sintética
+                del cubo de Rubik.
+            </p>
+        </section>
+
+        <!-- Demostracion en video -->
+        <section class="project-section">
+            <h2>Demostración en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/library/library_solution.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>
+                        Ejecución de las tareas planificadas
+                        en el entorno de la biblioteca
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollamos en equipo un sistema de
+                planificación automática que integra
+                la representación simbólica del conocimiento,
+                la generación de planes temporales y
+                la ejecución de comportamientos robóticos.
+            </p>
+
+            <p>
+                La utilización de árboles de comportamiento
+                permite estructurar las acciones de alto
+                nivel mediante comportamientos elementales,
+                conectando la planificación con la ejecución
+                de las tareas.
+            </p>
+
+            <p>
+                La integración con Nav2 permite trasladar
+                las decisiones del planificador al movimiento
+                del robot dentro de la biblioteca simulada.
+            </p>
+
+            <p>
+                Durante el proyecto trabajamos conceptos
+                de planificación deliberativa, sistemas
+                cognitivos, acciones durativas, representación
+                del conocimiento, árboles de comportamiento
+                e integración de sistemas robóticos mediante
+                ROS 2.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

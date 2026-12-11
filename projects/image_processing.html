@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesamiento de imágenes | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Procesamiento de imágenes y detección de figuras geométricas mediante OpenCV</h1>
+
+            <p class="page-description">
+                Desarrollo de diferentes técnicas de visión artificial
+                mediante C++, ROS 2 y OpenCV, incluyendo segmentación
+                cromática, filtrado frecuencial, transformaciones
+                geométricas, ecualización de histogramas y detección
+                de figuras.
+            </p>
+
+            <div class="tags">
+                <span>C++</span>
+                <span>OpenCV</span>
+                <span>HSV</span>
+                <span>DFT</span>
+                <span>Hough Transform</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                   href="https://github.com/jmartinm2021/image_processing.git"
+                   target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                         fill="currentColor">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55C20.72 21.38 24 17.08 24 12 24 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                    Ver código fuente en Github
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/img_proc/image_processing_cover.jpg"
+             alt="Imagen representativa del procesamiento de imágenes y la detección de figuras geométricas">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Prácticas universitarias</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Visión Artificial</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto reúne dos prácticas de la asignatura
+                de Visión Artificial centradas en el procesamiento
+                de imágenes y la extracción de información visual
+                mediante técnicas clásicas de visión por computador.
+            </p>
+
+            <p>
+                En la primera práctica trabajamos con diferentes
+                espacios de color, técnicas de segmentación
+                cromática y filtrado de imágenes en el dominio
+                de la frecuencia mediante la transformada
+                discreta de Fourier.
+            </p>
+
+            <p>
+                En la segunda práctica desarrollamos diferentes
+                funcionalidades relacionadas con las transformaciones
+                geométricas, el análisis de histogramas y la
+                detección de líneas, círculos y rectángulos.
+            </p>
+
+            <p>
+                Ambas prácticas se desarrollaron mediante C++
+                y OpenCV sobre un paquete ROS 2 proporcionado
+                como base para la asignatura, permitiendo procesar
+                las imágenes recibidas por el sistema.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Procesar imágenes mediante C++ y OpenCV dentro de un entorno ROS 2.</li>
+                <li>Trabajar con los espacios de color BGR y HSV.</li>
+                <li>Implementar técnicas de segmentación cromática mediante máscaras binarias.</li>
+                <li>Aplicar la transformada discreta de Fourier al procesamiento de imágenes.</li>
+                <li>Implementar filtros frecuenciales de paso bajo y paso alto.</li>
+                <li>Realizar transformaciones afines mediante la selección interactiva de puntos.</li>
+                <li>Calcular y ecualizar los histogramas de los canales de color.</li>
+                <li>Comparar histogramas mediante correlación.</li>
+                <li>Evaluar la exposición de una imagen mediante sus intensidades.</li>
+                <li>Detectar bordes mediante el algoritmo de Canny.</li>
+                <li>Detectar líneas y círculos mediante la transformada de Hough.</li>
+                <li>Identificar figuras rectangulares mediante el análisis de contornos.</li>
+                <li>Desarrollar interfaces interactivas para seleccionar los modos de procesamiento.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Integración con ROS 2 y OpenCV</h3>
+
+            <p>
+                Desarrollamos las funcionalidades de ambas
+                prácticas sobre la infraestructura ROS 2
+                proporcionada como base para la asignatura.
+            </p>
+
+            <p>
+                Las implementaciones se encuentran en la función
+                processing() de la clase CVSubscriber, encargada
+                de procesar las imágenes recibidas y ejecutar
+                los algoritmos seleccionados.
+            </p>
+
+            <p>
+                Utilizamos OpenCV para realizar las operaciones
+                sobre las imágenes y para desarrollar las
+                interfaces gráficas de ambas prácticas.
+            </p>
+
+            <h3>Práctica 1: segmentación cromática y filtrado frecuencial</h3>
+
+            <p>
+                En la primera práctica implementamos seis
+                modos de funcionamiento relacionados con
+                la visualización, la segmentación cromática
+                y el filtrado de imágenes.
+            </p>
+
+            <p>
+                Incorporamos tres barras deslizantes que
+                permiten seleccionar el modo de procesamiento,
+                el color que se desea segmentar y el parámetro
+                utilizado durante el filtrado frecuencial.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Option</span>
+                    <strong>0 - 5</strong>
+                    <p>
+                        Selección del algoritmo de procesamiento.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Color selection</span>
+                    <strong>0 - 3</strong>
+                    <p>
+                        Selección del intervalo de color
+                        utilizado durante la segmentación.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>DFT value</span>
+                    <strong>0 - 100</strong>
+                    <p>
+                        Control del radio de la máscara
+                        utilizada durante el filtrado frecuencial.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Visualización y conversión al espacio HSV</h3>
+
+            <p>
+                El primer modo permite visualizar la imagen
+                original recibida por el sistema, reduciendo
+                sus dimensiones al 50 % para su representación
+                en la interfaz.
+            </p>
+
+            <p>
+                En el segundo modo realizamos una conversión
+                desde el espacio de color BGR al espacio HSV
+                mediante la función cvtColor() de OpenCV.
+            </p>
+
+            <p>
+                El espacio HSV permite representar el color
+                mediante tres componentes: tonalidad,
+                saturación y valor.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>H</span>
+                    <strong>Hue</strong>
+                    <p>Tonalidad del color.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>S</span>
+                    <strong>Saturation</strong>
+                    <p>Saturación del color.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>V</span>
+                    <strong>Value</strong>
+                    <p>Valor o intensidad del color.</p>
+                </div>
+            </div>
+
+            <h3>Segmentación cromática mediante HSV</h3>
+
+            <p>
+                Implementamos un filtro cromático destinado
+                a seleccionar una pelota de color rosa
+                dentro de la imagen.
+            </p>
+
+            <p>
+                Convertimos la imagen al espacio HSV y
+                establecimos unos límites inferiores y
+                superiores para seleccionar los píxeles
+                pertenecientes al intervalo cromático deseado.
+            </p>
+
+            <pre><code>cv::Mat hsv, mask, result;
+
+cv::cvtColor(rgb, hsv, cv::COLOR_BGR2HSV);
+
+cv::inRange(
+    hsv,
+    cv::Scalar(140, 70, 70),
+    cv::Scalar(190, 255, 255),
+    mask
+);
+
+cv::bitwise_and(rgb, rgb, result, mask);</code></pre>
+
+            <p>
+                Mediante la función inRange() generamos una
+                máscara binaria que identifica los píxeles
+                incluidos dentro del intervalo establecido.
+            </p>
+
+            <p>
+                Aplicamos posteriormente la máscara sobre
+                la imagen original mediante bitwise_and(),
+                conservando únicamente las regiones que
+                cumplen el criterio de segmentación.
+            </p>
+
+            <h3>Segmentación cromática mediante BGR</h3>
+
+            <p>
+                También desarrollamos una implementación
+                de segmentación utilizando directamente
+                los canales de color BGR de la imagen.
+            </p>
+
+            <p>
+                Definimos cuatro intervalos cromáticos
+                destinados a seleccionar diferentes cubos
+                de colores mediante la barra Color selection.
+            </p>
+
+            <p>
+                Para cada selección generamos una máscara
+                binaria utilizando unos límites específicos
+                para los canales azul, verde y rojo.
+            </p>
+
+            <p>
+                A continuación aplicamos la máscara sobre
+                la imagen original, obteniendo una imagen
+                en la que únicamente se conservan los
+                píxeles incluidos dentro del intervalo
+                seleccionado.
+            </p>
+
+            <h3>Procesamiento en el dominio de la frecuencia</h3>
+
+            <p>
+                Implementamos dos filtros frecuenciales
+                utilizando la transformada discreta de
+                Fourier (DFT), con el objetivo de trabajar
+                con las componentes frecuenciales de una imagen.
+            </p>
+
+            <p>
+                Antes de aplicar la transformada convertimos
+                la imagen a escala de grises y calculamos
+                unas dimensiones adecuadas para realizar
+                la DFT mediante getOptimalDFTSize().
+            </p>
+
+            <p>
+                Ampliamos la imagen mediante bordes de
+                valor cero y convertimos sus datos a una
+                representación de coma flotante.
+            </p>
+
+            <p>
+                Posteriormente construimos una matriz compleja
+                formada por la imagen como parte real y una
+                matriz de ceros como parte imaginaria.
+            </p>
+
+            <pre><code>padded.convertTo(padded, CV_32F);
+
+cv::Mat planes[] = {
+    padded,
+    cv::Mat::zeros(padded.size(), CV_32F)
+};
+
+cv::merge(planes, 2, complexI);
+
+cv::dft(complexI, complexI, cv::DFT_COMPLEX_OUTPUT);</code></pre>
+
+            <h3>Filtro frecuencial de paso bajo</h3>
+
+            <p>
+                En el primer modo de filtrado frecuencial
+                construimos una máscara circular destinada
+                a conservar las componentes de baja frecuencia
+                y eliminar las componentes de alta frecuencia.
+            </p>
+
+            <p>
+                Generamos una matriz de ceros sobre la que
+                dibujamos una región circular de valor uno.
+                El radio del círculo se controla mediante
+                la barra DFT value.
+            </p>
+
+            <pre><code>mask = cv::Mat::zeros(padded.size(), CV_32F);
+
+cv::circle(
+    mask,
+    cv::Point(mask.cols / 2, mask.rows / 2),
+    dft_value,
+    cv::Scalar(1),
+    -1
+);</code></pre>
+
+            <p>
+                Realizamos un intercambio de los cuadrantes
+                de la máscara para adaptar su posición
+                a la distribución de las frecuencias
+                utilizada por la DFT.
+            </p>
+
+            <p>
+                El objetivo de este filtro es conservar
+                las variaciones suaves de intensidad y
+                reducir las componentes asociadas a
+                cambios rápidos de intensidad.
+            </p>
+
+            <h3>Filtro frecuencial de paso alto</h3>
+
+            <p>
+                En el segundo modo construimos una máscara
+                destinada a eliminar las componentes de baja
+                frecuencia y conservar las componentes de
+                alta frecuencia.
+            </p>
+
+            <p>
+                Para ello generamos una matriz de unos y
+                dibujamos una región circular de valor cero,
+                utilizando nuevamente la barra DFT value
+                para controlar su radio.
+            </p>
+
+            <pre><code>mask = cv::Mat::ones(padded.size(), CV_32F);
+
+cv::circle(
+    mask,
+    cv::Point(mask.cols / 2, mask.rows / 2),
+    dft_value,
+    cv::Scalar(0),
+    -1
+);</code></pre>
+
+            <p>
+                Este modo está orientado a conservar las
+                componentes relacionadas con variaciones
+                rápidas de intensidad, como las presentes
+                en bordes y detalles de una imagen.
+            </p>
+
+            <h3>Reconstrucción de la imagen filtrada</h3>
+
+            <p>
+                En ambos modos utilizamos mulSpectrums()
+                para aplicar la máscara al espectro obtenido
+                mediante la transformada discreta de Fourier.
+            </p>
+
+            <p>
+                Posteriormente realizamos la transformada
+                discreta inversa mediante idft() para
+                recuperar una representación de la imagen
+                en el dominio espacial.
+            </p>
+
+            <pre><code>cv::idft(
+    complexI,
+    complexI,
+    cv::DFT_SCALE | cv::DFT_REAL_OUTPUT
+);
+
+cv::normalize(
+    complexI,
+    complexI,
+    0,
+    255,
+    cv::NORM_MINMAX
+);
+
+complexI.convertTo(out_rgb, CV_8U);</code></pre>
+
+            <p>
+                Finalmente normalizamos los valores obtenidos
+                al intervalo comprendido entre 0 y 255 y
+                convertimos la imagen a una representación
+                de ocho bits para su visualización.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Filtro paso bajo</span>
+                    <strong>Bajas frecuencias</strong>
+                    <p>
+                        Orientado al suavizado de la imagen
+                        y la reducción de detalles de alta frecuencia.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Filtro paso alto</span>
+                    <strong>Altas frecuencias</strong>
+                    <p>
+                        Orientado a conservar las variaciones
+                        rápidas de intensidad de la imagen.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Práctica 2: transformaciones y detección de figuras geométricas</h3>
+
+            <p>
+                En la segunda práctica ampliamos las técnicas
+                de procesamiento de imágenes mediante la
+                implementación de transformaciones geométricas,
+                análisis de histogramas y detección de figuras.
+            </p>
+
+            <p>
+                Desarrollamos una interfaz que permite
+                seleccionar seis modos de funcionamiento
+                y modificar determinados parámetros
+                utilizados durante los algoritmos de detección.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Option</span>
+                    <strong>0 - 5</strong>
+                    <p>
+                        Selección del algoritmo de procesamiento.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Hough accumulator</span>
+                    <strong>0 - 255</strong>
+                    <p>
+                        Umbral del acumulador utilizado
+                        durante la detección de líneas.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Area</span>
+                    <strong>0 - 20000</strong>
+                    <p>
+                        Umbral de área utilizado durante
+                        la detección de rectángulos.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Transformación afín mediante selección interactiva</h3>
+
+            <p>
+                Implementamos un sistema de selección de
+                puntos mediante eventos del ratón, utilizando
+                la función setMouseCallback() de OpenCV.
+            </p>
+
+            <p>
+                Cada vez que el usuario realiza una pulsación
+                con el botón izquierdo del ratón, almacenamos
+                las coordenadas del punto seleccionado
+                dentro de un vector.
+            </p>
+
+            <pre><code>void on_mouse(int event, int x, int y, int, void*) {
+    if (event == cv::EVENT_LBUTTONDOWN) {
+        click_points.push_back(
+            cv::Point2f(
+                static_cast&lt;float&gt;(x),
+                static_cast&lt;float&gt;(y)
+            )
+        );
+    }
+}</code></pre>
+
+            <p>
+                La interfaz permite seleccionar cuatro puntos
+                sobre la imagen y muestra su orden de selección
+                mediante etiquetas numéricas.
+            </p>
+
+            <p>
+                Una vez seleccionados los puntos, utilizamos
+                getAffineTransform() para calcular una
+                transformación afín y warpAffine() para
+                aplicarla sobre la imagen.
+            </p>
+
+            <p>
+                Aunque la interfaz permite seleccionar cuatro
+                puntos, la transformación afín se calcula
+                utilizando tres correspondencias.
+            </p>
+
+            <pre><code>cv::Mat M = cv::getAffineTransform(
+    pts_mod,
+    pts_origen
+);
+
+cv::Mat dst;
+
+cv::warpAffine(
+    out_color,
+    dst,
+    M,
+    out_color.size()
+);</code></pre>
+
+            <p>
+                De esta forma realizamos una ampliación
+                de la región seleccionada mediante una
+                transformación geométrica de la imagen.
+                Una quinta pulsación reinicia la selección
+                de puntos.
+            </p>
+
+            <h3>Cálculo de histogramas de color</h3>
+
+            <p>
+                Implementamos un procedimiento para analizar
+                la distribución de intensidades de los
+                diferentes canales de color de una imagen.
+            </p>
+
+            <p>
+                Separamos la imagen en sus tres canales BGR
+                mediante la función split() y calculamos
+                los histogramas correspondientes mediante
+                calcHist().
+            </p>
+
+            <p>
+                Utilizamos 256 intervalos para representar
+                las intensidades comprendidas entre 0 y 255.
+                Posteriormente normalizamos los histogramas
+                para realizar su representación gráfica.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Canales analizados</span>
+                    <strong>BGR</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Intervalos del histograma</span>
+                    <strong>256</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Dimensiones de representación</span>
+                    <strong>512 × 400 píxeles</strong>
+                </div>
+            </div>
+
+            <h3>Ecualización de histogramas</h3>
+
+            <p>
+                Aplicamos la ecualización del histograma
+                de manera independiente sobre los tres
+                canales de color utilizando equalizeHist().
+            </p>
+
+            <pre><code>cv::Mat b_eqhist, g_eqhist, r_eqhist;
+
+cv::equalizeHist(bgr_planes[0], b_eqhist);
+cv::equalizeHist(bgr_planes[1], g_eqhist);
+cv::equalizeHist(bgr_planes[2], r_eqhist);</code></pre>
+
+            <p>
+                A partir de los canales ecualizados
+                reconstruimos una imagen en color
+                mediante la función merge().
+            </p>
+
+            <p>
+                Calculamos también los histogramas de
+                los canales ecualizados y los representamos
+                gráficamente para compararlos con los
+                histogramas originales.
+            </p>
+
+            <h3>Comparación de histogramas mediante correlación</h3>
+
+            <p>
+                Utilizamos la función compareHist()
+                de OpenCV para comparar los histogramas
+                originales y ecualizados mediante el
+                método de correlación.
+            </p>
+
+            <pre><code>double corr_r = cv::compareHist(
+    r_hist,
+    r_histeq,
+    cv::HISTCMP_CORREL
+);
+
+double corr_g = cv::compareHist(
+    g_hist,
+    g_histeq,
+    cv::HISTCMP_CORREL
+);
+
+double corr_b = cv::compareHist(
+    b_hist,
+    b_histeq,
+    cv::HISTCMP_CORREL
+);</code></pre>
+
+            <p>
+                Mostramos los valores de correlación de
+                cada canal sobre una representación
+                combinada de los histogramas originales
+                y ecualizados.
+            </p>
+
+            <p>
+                Para realizar esta representación utilizamos
+                addWeighted(), asignando diferentes pesos
+                a ambas imágenes de histogramas.
+            </p>
+
+            <h3>Evaluación de la exposición</h3>
+
+            <p>
+                Incorporamos un criterio de evaluación
+                de exposición basado en la intensidad
+                media del primer canal de la imagen.
+            </p>
+
+            <p>
+                Clasificamos la exposición utilizando
+                dos umbrales de intensidad que permiten
+                distinguir tres posibles estados.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Intensidad inferior a 65</span>
+                    <strong>Underexposed</strong>
+                    <p>Imagen subexpuesta.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Intensidad entre 65 y 190</span>
+                    <strong>Well exposed</strong>
+                    <p>Imagen dentro del intervalo establecido.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Intensidad superior a 190</span>
+                    <strong>Overexposed</strong>
+                    <p>Imagen sobreexpuesta.</p>
+                </div>
+            </div>
+
+            <h3>Detección de líneas mediante Canny y Hough</h3>
+
+            <p>
+                Desarrollamos un sistema de detección
+                de líneas mediante la combinación del
+                detector de bordes de Canny y la
+                transformada de Hough.
+            </p>
+
+            <p>
+                Convertimos inicialmente la imagen a
+                escala de grises y aplicamos Canny
+                utilizando unos umbrales de 50 y 200.
+            </p>
+
+            <pre><code>cv::cvtColor(
+    out_color,
+    src,
+    cv::COLOR_BGR2GRAY
+);
+
+Canny(src, dst, 50, 200, 3);
+
+cv::HoughLines(
+    dst,
+    lines,
+    1,
+    CV_PI / 180,
+    hough_accumulator,
+    0,
+    0
+);</code></pre>
+
+            <p>
+                Utilizamos HoughLines() para detectar
+                líneas representadas mediante sus
+                parámetros de distancia y orientación,
+                utilizando una resolución espacial
+                de un píxel y una resolución angular
+                de un grado.
+            </p>
+
+            <p>
+                El umbral del acumulador se puede modificar
+                mediante la barra deslizante de la interfaz,
+                permitiendo ajustar el criterio de detección.
+            </p>
+
+            <h3>Filtrado de líneas duplicadas</h3>
+
+            <p>
+                Implementamos un procedimiento adicional
+                para reducir la presencia de líneas
+                similares entre las detecciones obtenidas.
+            </p>
+
+            <p>
+                Comparamos los parámetros de distancia
+                y orientación de cada línea con los
+                correspondientes a las líneas previamente
+                aceptadas.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Tolerancia de distancia</span>
+                    <strong>15 píxeles</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tolerancia angular</span>
+                    <strong>6°</strong>
+                </div>
+            </div>
+
+            <p>
+                Cuando una línea presenta diferencias
+                inferiores a ambas tolerancias respecto
+                a otra previamente aceptada, se considera
+                duplicada y no se incorpora al resultado.
+            </p>
+
+            <p>
+                Finalmente dibujamos las líneas detectadas
+                sobre la imagen original y mostramos
+                el número total de líneas obtenidas
+                después del filtrado.
+            </p>
+
+            <h3>Detección de círculos mediante Hough</h3>
+
+            <p>
+                Implementamos un sistema de detección
+                de círculos orientado a identificar
+                objetos circulares de color rosa.
+            </p>
+
+            <p>
+                En primer lugar aplicamos una segmentación
+                cromática en el espacio HSV para seleccionar
+                las regiones correspondientes al intervalo
+                de color establecido.
+            </p>
+
+            <p>
+                Convertimos la imagen segmentada a escala
+                de grises y aplicamos un filtro de mediana
+                de tamaño cinco antes de realizar la
+                detección mediante HoughCircles().
+            </p>
+
+            <pre><code>cv::medianBlur(gray, gray, 5);
+
+cv::HoughCircles(
+    gray,
+    circles,
+    cv::HOUGH_GRADIENT,
+    1,
+    gray.rows / 16,
+    100,
+    30,
+    1,
+    0
+);</code></pre>
+
+            <p>
+                La función proporciona las coordenadas
+                del centro y el radio de los círculos
+                detectados.
+            </p>
+
+            <p>
+                Representamos los centros mediante puntos
+                de color verde y las circunferencias
+                mediante líneas de color azul sobre
+                la imagen original.
+            </p>
+
+            <h3>Detección de rectángulos mediante contornos</h3>
+
+            <p>
+                Desarrollamos un procedimiento de detección
+                de figuras rectangulares utilizando
+                información geométrica obtenida a partir
+                de los contornos de la imagen.
+            </p>
+
+            <p>
+                Convertimos la imagen a escala de grises,
+                aplicamos el detector de bordes de Canny
+                y extraemos los contornos externos mediante
+                la función findContours().
+            </p>
+
+            <pre><code>cv::findContours(
+    edges,
+    contours,
+    hierarchy,
+    cv::RETR_EXTERNAL,
+    cv::CHAIN_APPROX_SIMPLE
+);</code></pre>
+
+            <p>
+                Aproximamos cada contorno mediante un
+                polígono utilizando approxPolyDP(),
+                estableciendo una tolerancia equivalente
+                al 2 % de su perímetro.
+            </p>
+
+            <pre><code>cv::approxPolyDP(
+    contours[i],
+    approx,
+    cv::arcLength(contours[i], true) * 0.02,
+    true
+);</code></pre>
+
+            <p>
+                Seleccionamos los polígonos convexos
+                formados por cuatro vértices y aplicamos
+                criterios adicionales relacionados con
+                su área y su relación de aspecto.
+            </p>
+
+            <p>
+                El área mínima se puede modificar mediante
+                la barra deslizante de la interfaz.
+                También descartamos las figuras cuya
+                relación de aspecto se encuentra entre
+                0,9 y 1,1, evitando seleccionar figuras
+                aproximadamente cuadradas.
+            </p>
+
+            <h3>Cálculo de centroides y asignación de identificadores</h3>
+
+            <p>
+                Calculamos el centroide de cada figura
+                seleccionada utilizando los momentos
+                geométricos de su contorno.
+            </p>
+
+            <pre><code>cv::Moments m = cv::moments(approx);
+
+float Cx = static_cast&lt;float&gt;(m.m10 / m.m00);
+float Cy = static_cast&lt;float&gt;(m.m01 / m.m00);
+
+cv::Point2f current_centroid(Cx, Cy);</code></pre>
+
+            <p>
+                Incorporamos un mecanismo de asociación
+                de detecciones basado en la distancia
+                entre centroides actuales y centroides
+                almacenados previamente.
+            </p>
+
+            <p>
+                Utilizamos un umbral de distancia de
+                30 píxeles para intentar asociar cada
+                detección con un identificador existente.
+            </p>
+
+            <p>
+                Cuando no encontramos una detección
+                almacenada suficientemente próxima,
+                asignamos un nuevo identificador y
+                un nuevo color a la figura.
+            </p>
+
+            <p>
+                Esta información se conserva mediante
+                estructuras persistentes durante la
+                ejecución del programa.
+            </p>
+
+            <h3>Representación de las figuras detectadas</h3>
+
+            <p>
+                Dibujamos los contornos de las figuras
+                seleccionadas utilizando sus colores
+                asociados y representamos sus centroides
+                mediante puntos.
+            </p>
+
+            <p>
+                También mostramos el área calculada
+                junto a cada centroide y el número total
+                de figuras rectangulares detectadas en
+                la imagen.
+            </p>
+
+            <h3>Organización del proyecto</h3>
+
+            <p>
+                Ambas prácticas se encuentran organizadas
+                como paquetes ROS 2 independientes,
+                utilizando la infraestructura proporcionada
+                para el desarrollo de los algoritmos
+                de visión artificial.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Práctica 1</span>
+                    <strong>practica1-grupo3</strong>
+                    <p>
+                        Conversión de espacios de color,
+                        segmentación cromática y filtrado
+                        mediante la transformada de Fourier.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Práctica 2</span>
+                    <strong>practica2-grupo3</strong>
+                    <p>
+                        Transformaciones afines, histogramas
+                        y detección de figuras geométricas.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Implementación principal</span>
+                    <strong>CVSubscriber.cpp</strong>
+                    <p>
+                        Implementación de los algoritmos
+                        de procesamiento de imágenes.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Biblioteca de procesamiento</span>
+                    <strong>OpenCV</strong>
+                    <p>
+                        Operaciones sobre imágenes,
+                        algoritmos de detección e
+                        interfaces gráficas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollamos dos aplicaciones de visión
+                artificial que reúnen diferentes técnicas
+                de procesamiento de imágenes mediante
+                C++, ROS 2 y OpenCV.
+            </p>
+
+            <p>
+                En la primera práctica trabajamos con
+                espacios de color y técnicas de segmentación
+                cromática, además de implementar dos
+                procedimientos de filtrado en el dominio
+                de la frecuencia mediante la transformada
+                discreta de Fourier.
+            </p>
+
+            <p>
+                En la segunda práctica incorporamos
+                transformaciones geométricas, técnicas de
+                análisis y ecualización de histogramas,
+                detección de bordes y extracción de
+                información geométrica.
+            </p>
+
+            <p>
+                Las interfaces desarrolladas permiten
+                seleccionar los algoritmos y modificar
+                determinados parámetros durante la
+                ejecución de las aplicaciones.
+            </p>
+
+            <p>
+                Durante ambas prácticas trabajamos conceptos
+                fundamentales de visión artificial, desde
+                el procesamiento de intensidades y colores
+                hasta la detección de características
+                y figuras geométricas.
+            </p>
+
+            <p>
+                La imagen de portada es una referencia
+                visual de las técnicas descritas y no
+                corresponde a una captura original
+                de la ejecución del proyecto.
+            </p>
+        </section>
+
+        <!-- Colaboradores -->
+        <section class="project-section">
+            <h2>Colaboración</h2>
+
+            <p>
+                Práctica desarrollada conjuntamente con
+                <a href="https://www.linkedin.com/in/toni-lázaro-mari-mari-8392a3382/"
+                   target="_blank" rel="noopener noreferrer">
+                    Toni Lázaro Mari
+                </a>.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controlador de máquina expendedora | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Controlador de una máquina expendedora mediante Arduino</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema embebido para gestionar
+                el funcionamiento de una máquina expendedora,
+                integrando tareas periódicas, interrupciones,
+                temporizadores, sensores y mecanismos de
+                recuperación mediante watchdog.
+            </p>
+
+            <div class="tags">
+                <span>C++</span>
+                <span>Arduino</span>
+                <span>ArduinoThread</span>
+                <span>Interrupciones</span>
+                <span>Watchdog</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                   href="https://dev.to/notlongas/vending-machine-controller-1397"
+                   target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                         fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+
+                <a class="repository-link"
+                   href="https://github.com/JMMinguez/Vending_Machine_Controller"
+                   target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                         fill="currentColor">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55C20.72 21.38 24 17.08 24 12 24 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/vending/vending_cover.png"
+             alt="Montaje electrónico del controlador de una máquina expendedora">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Sistemas Distribuidos y Concurrentes</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2024</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el desarrollo de un
+                controlador para una máquina expendedora
+                utilizando una placa Arduino Uno y diferentes
+                componentes electrónicos.
+            </p>
+
+            <p>
+                El sistema dispone de dos modos de funcionamiento,
+                cliente y administrador, e incorpora sensores
+                de distancia, temperatura y humedad, junto con
+                una pantalla LCD, un joystick y diferentes
+                elementos de señalización.
+            </p>
+
+            <p>
+                La implementación combina la ejecución de tareas
+                periódicas con interrupciones asociadas a un
+                pulsador y a un temporizador, permitiendo gestionar
+                diferentes acciones durante el funcionamiento
+                del programa.
+            </p>
+
+            <p>
+                También incorpora un mecanismo watchdog destinado
+                a reiniciar el sistema ante posibles bloqueos
+                durante la ejecución de las interrupciones.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar un controlador mediante Arduino y C++.</li>
+                <li>Integrar diferentes sensores y componentes electrónicos.</li>
+                <li>Implementar tareas periódicas mediante ArduinoThread.</li>
+                <li>Coordinar la ejecución de tareas mediante ThreadController.</li>
+                <li>Implementar interrupciones asociadas a un pulsador.</li>
+                <li>Utilizar temporizadores para medir el tiempo de pulsación.</li>
+                <li>Gestionar diferentes modos de funcionamiento.</li>
+                <li>Incorporar mecanismos de recuperación mediante watchdog.</li>
+                <li>Utilizar una pantalla LCD para mostrar información.</li>
+                <li>Regular la intensidad de un LED mediante PWM.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Montaje y componentes electrónicos</h3>
+
+            <p>
+                Realicé el montaje del circuito utilizando
+                una placa Arduino Uno y una protoboard,
+                integrando los diferentes sensores y
+                componentes necesarios para el funcionamiento
+                del controlador.
+            </p>
+
+            <ul class="responsibilities">
+                <li>1 placa Arduino Uno.</li>
+                <li>1 protoboard.</li>
+                <li>2 LED.</li>
+                <li>1 pulsador.</li>
+                <li>1 sensor de temperatura y humedad DHT11.</li>
+                <li>1 sensor de ultrasonidos.</li>
+                <li>1 joystick.</li>
+                <li>1 pantalla LCD.</li>
+                <li>3 resistencias de 330 Ω.</li>
+                <li>1 resistencia de 2 kΩ.</li>
+            </ul>
+
+            <p>
+                Para realizar las conexiones tuve en cuenta
+                los requisitos de cada componente, utilizando
+                entradas analógicas para los ejes X e Y del
+                joystick y entradas digitales para los pulsadores
+                y los elementos de señalización.
+            </p>
+
+            <p>
+                El pulsador asociado a las interrupciones debe
+                conectarse a uno de los pines habilitados para
+                interrupciones externas de Arduino Uno,
+                correspondientes a los pines 2 y 3.
+            </p>
+
+            <p>
+                Uno de los LED se conecta a un pin compatible
+                con PWM para permitir la regulación de su
+                intensidad. El pulsador del joystick se configura
+                mediante una entrada digital con pull-up.
+            </p>
+
+            <h3>Bibliotecas utilizadas</h3>
+
+            <p>
+                Utilicé diferentes bibliotecas para gestionar
+                las tareas periódicas, los sensores, la pantalla
+                LCD, los temporizadores y el mecanismo watchdog.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Gestion de tareas</span>
+                    <strong>ArduinoThread</strong>
+                    <p>
+                        Creación, configuración y gestión
+                        de tareas periódicas.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Interfaz de usuario</span>
+                    <strong>LiquidCrystal</strong>
+                    <p>
+                        Control de la pantalla LCD.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Sensores ambientales</span>
+                    <strong>DHT / Adafruit Sensor</strong>
+                    <p>
+                        Lectura de temperatura y humedad
+                        mediante el sensor DHT11.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Temporizadores</span>
+                    <strong>TimerOne</strong>
+                    <p>
+                        Configuración del temporizador
+                        y sus interrupciones.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Recuperacion del sistema</span>
+                    <strong>avr/wdt.h</strong>
+                    <p>
+                        Configuración y gestión
+                        del watchdog.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Gestión de tareas periódicas</h3>
+
+            <p>
+                Implementé cinco tareas periódicas utilizando
+                la biblioteca ArduinoThread, asociando cada
+                una de ellas a una función encargada de realizar
+                una operación específica.
+            </p>
+
+            <p>
+                Para configurar las tareas utilicé el método
+                setInterval(), que establece su intervalo de
+                ejecución, y onRun(), que permite asociar
+                la función correspondiente.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Tarea</span>
+                    <strong>show_distanceThread</strong>
+                    <p>
+                        Medición y visualización
+                        de la distancia.
+                    </p>
+                    <p>Intervalo: 200 ms.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tarea</span>
+                    <strong>clockThread</strong>
+                    <p>
+                        Visualización del tiempo transcurrido
+                        desde el inicio del programa.
+                    </p>
+                    <p>Intervalo: 200 ms.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tarea</span>
+                    <strong>check_distanceThread</strong>
+                    <p>
+                        Comprobación de la presencia
+                        de una persona próxima.
+                    </p>
+                    <p>Intervalo: 2500 ms.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tarea</span>
+                    <strong>measure_tempThread</strong>
+                    <p>
+                        Medición y visualización
+                        de la temperatura.
+                    </p>
+                    <p>Intervalo: 1000 ms.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tarea</span>
+                    <strong>measure_humThread</strong>
+                    <p>
+                        Medición y visualización
+                        de la humedad.
+                    </p>
+                    <p>Intervalo: 1000 ms.</p>
+                </div>
+            </div>
+
+            <h3>Medición de distancia mediante ultrasonidos</h3>
+
+            <p>
+                Utilicé un sensor de ultrasonidos para calcular
+                la distancia a los objetos situados frente
+                a la máquina expendedora.
+            </p>
+
+            <p>
+                Para obtener la distancia generé un pulso
+                de disparo de 10 microsegundos y medí el
+                tiempo de retorno mediante la función
+                pulseIn().
+            </p>
+
+            <pre><code>digitalWrite(trigPin, HIGH);
+delayMicroseconds(10);
+digitalWrite(trigPin, LOW);
+
+t = pulseIn(echoPin, HIGH);
+d = t / 59;</code></pre>
+
+            <p>
+                La distancia calculada se expresa en centímetros
+                y puede visualizarse mediante la pantalla LCD.
+            </p>
+
+            <h3>Detección de presencia</h3>
+
+            <p>
+                Implementé una tarea independiente para comprobar
+                si existe una persona situada a menos de un
+                metro de la máquina expendedora.
+            </p>
+
+            <p>
+                La distancia medida se compara con un umbral
+                de 100 centímetros, actualizando una variable
+                que indica la presencia de una persona frente
+                a la máquina.
+            </p>
+
+            <pre><code>if (d &lt; 100){
+    distance = true;
+}
+else{
+    distance = false;
+    show_temp = true;
+}</code></pre>
+
+            <h3>Medición del tiempo de funcionamiento</h3>
+
+            <p>
+                Implementé una tarea encargada de obtener
+                el tiempo transcurrido desde el inicio del
+                programa mediante la función millis().
+            </p>
+
+            <p>
+                El valor obtenido se muestra en la pantalla
+                LCD y se actualiza mediante una tarea cuyo
+                intervalo configurado es de 200 milisegundos.
+            </p>
+
+            <h3>Medición de temperatura y humedad</h3>
+
+            <p>
+                Utilicé un sensor DHT11 para obtener las
+                mediciones de temperatura y humedad mediante
+                las funciones readTemperature() y
+                readHumidity().
+            </p>
+
+            <p>
+                Cada variable dispone de su propia tarea,
+                encargada de realizar la medición y mostrar
+                el resultado correspondiente en la pantalla LCD.
+            </p>
+
+            <pre><code>temperature = dht.readTemperature();
+humidity = dht.readHumidity();</code></pre>
+
+            <h3>Coordinación de tareas mediante ThreadController</h3>
+
+            <p>
+                Para coordinar la visualización de la temperatura
+                y la humedad utilicé un controlador de tareas
+                mediante la clase ThreadController.
+            </p>
+
+            <p>
+                Incorporé ambas tareas al controlador para
+                gestionar su ejecución de manera intercalada
+                durante la consulta de las mediciones.
+            </p>
+
+            <pre><code>ThreadController controller = ThreadController();
+
+controller.add(&amp;measure_tempThread);
+controller.add(&amp;measure_humThread);</code></pre>
+
+            <p>
+                La ejecución del controlador se mantiene
+                mediante un bucle condicionado por la lectura
+                del eje X del joystick.
+            </p>
+
+            <pre><code>void admin_temp(){
+    while (analogRead(pinX) &gt; 400){
+        controller.run();
+    }
+}</code></pre>
+
+            <h3>Gestión de interrupciones</h3>
+
+            <p>
+                Implementé un sistema de interrupciones
+                para gestionar el acceso al modo administrador
+                y permitir interrumpir el proceso de servicio
+                de un café.
+            </p>
+
+            <p>
+                Para ello utilicé dos mecanismos de interrupción:
+                uno asociado a los cambios de estado de un
+                pulsador y otro generado periódicamente
+                mediante un temporizador.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>Interrupción externa:</strong>
+                    asociada a los cambios de estado del pulsador.
+                </li>
+
+                <li>
+                    <strong>Interrupción temporizada:</strong>
+                    encargada de actualizar el contador del
+                    tiempo de pulsación.
+                </li>
+            </ul>
+
+            <h3>Interrupción asociada al pulsador</h3>
+
+            <p>
+                Configuré la interrupción externa mediante
+                attachInterrupt(), utilizando el modo CHANGE
+                para detectar tanto la pulsación como
+                la liberación del botón.
+            </p>
+
+            <pre><code>attachInterrupt(
+    digitalPinToInterrupt(BUTTON),
+    button_pressed,
+    CHANGE
+);</code></pre>
+
+            <p>
+                La función button_pressed() gestiona el inicio
+                y la parada del temporizador, así como la
+                selección de la acción correspondiente en
+                función del tiempo durante el que permanece
+                pulsado el botón.
+            </p>
+
+            <h3>Medición del tiempo de pulsación mediante TimerOne</h3>
+
+            <p>
+                Utilicé la biblioteca TimerOne para configurar
+                una interrupción periódica asociada al
+                temporizador Timer1 de Arduino Uno.
+            </p>
+
+            <p>
+                Establecí un intervalo de un millón de
+                microsegundos, correspondiente a un segundo,
+                para actualizar el contador del tiempo
+                de pulsación.
+            </p>
+
+            <pre><code>Timer1.initialize(1000000);
+Timer1.attachInterrupt(callback_count);</code></pre>
+
+            <p>
+                Cuando se pulsa el botón se inicia el
+                temporizador. Al liberarlo, se detiene
+                y se comprueba el valor acumulado para
+                determinar la acción correspondiente.
+            </p>
+
+            <p>
+                La función callback_count() incrementa
+                la variable pressed_time cada vez que
+                se ejecuta la interrupción del temporizador.
+            </p>
+
+            <h3>Acciones asociadas al tiempo de pulsación</h3>
+
+            <p>
+                Definí diferentes comportamientos en función
+                del tiempo de pulsación del botón y del
+                estado en el que se encuentra la máquina.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Tiempo de pulsacion</span>
+                    <strong>Entre 2 y 3 segundos</strong>
+                    <p>
+                        Interrupción del proceso de servicio
+                        de un café y regreso al menú,
+                        cuando existe un servicio activo.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tiempo de pulsacion</span>
+                    <strong>5 segundos o más</strong>
+                    <p>
+                        Entrada o salida del modo administrador,
+                        dependiendo del estado actual.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Variables compartidas con las interrupciones</h3>
+
+            <p>
+                Declaré mediante el modificador volatile
+                las variables utilizadas para almacenar
+                el estado del modo administrador, el
+                tiempo de pulsación y el estado del
+                proceso de servicio.
+            </p>
+
+            <pre><code>volatile bool check_admin = false;
+volatile int pressed_time;
+volatile bool check_serve = false;</code></pre>
+
+            <p>
+                Estas variables se utilizan para gestionar
+                las acciones asociadas a las interrupciones
+                y los cambios de modo de funcionamiento.
+            </p>
+
+            <h3>Mecanismo de recuperación mediante watchdog</h3>
+
+            <p>
+                Incorporé un mecanismo watchdog para reiniciar
+                el microcontrolador en caso de que se produzca
+                un bloqueo durante la ejecución de las
+                interrupciones.
+            </p>
+
+            <p>
+                Configuré el watchdog con un tiempo de
+                espera de ocho segundos mediante la
+                constante WDTO_8S.
+            </p>
+
+            <pre><code>wdt_enable(WDTO_8S);</code></pre>
+
+            <p>
+                El watchdog permanece desactivado durante
+                la inicialización del programa y se habilita
+                durante el tratamiento de la interrupción
+                asociada al pulsador.
+            </p>
+
+            <p>
+                La implementación contempla su desactivación
+                mediante wdt_disable() al liberar el botón.
+            </p>
+
+            <h3>Modos de funcionamiento</h3>
+
+            <p>
+                Organicé el funcionamiento del controlador
+                en dos modos principales, correspondientes
+                al cliente y al administrador de la máquina
+                expendedora.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Modo de funcionamiento</span>
+                    <strong>Cliente</strong>
+                    <p>
+                        Interacción con la máquina expendedora
+                        y gestión del proceso de servicio.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Modo de funcionamiento</span>
+                    <strong>Administrador</strong>
+                    <p>
+                        Acceso a las funciones de consulta
+                        y administración del sistema.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                El cambio entre ambos modos se gestiona
+                mediante las interrupciones del pulsador
+                y las condiciones asociadas al tiempo
+                de pulsación.
+            </p>
+        </section>
+
+        <!-- Demostracion en video -->
+        <section class="project-section">
+            <h2>Demostración en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/vending/Client_Mode.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>
+                        Demostración del funcionamiento de la máquina
+                        expendedora en modo cliente
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/vending/Admin_Mode.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>
+                        Demostración del funcionamiento de la máquina
+                        expendedora en modo administrador
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé un controlador de una máquina
+                expendedora mediante Arduino Uno, integrando
+                diferentes sensores, componentes electrónicos
+                y mecanismos de gestión temporal.
+            </p>
+
+            <p>
+                La implementación me permitió trabajar con
+                tareas periódicas y su coordinación mediante
+                ArduinoThread y ThreadController, junto con
+                la utilización de interrupciones externas
+                y temporizadas.
+            </p>
+
+            <p>
+                Incorporé un mecanismo watchdog destinado
+                a recuperar el funcionamiento del sistema
+                ante posibles bloqueos durante la ejecución
+                de las interrupciones.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos de
+                programación de sistemas embebidos, gestión
+                de tareas, interrupciones, temporizadores,
+                adquisición de información sensorial e
+                interacción con componentes electrónicos.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

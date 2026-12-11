@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localización Monte Carlo | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Localización probabilística mediante Monte Carlo</h1>
+
+            <p class="page-description">
+                Desarrollo de un algoritmo de localización robótica
+                basado en filtros de partículas y mediciones láser
+                para estimar la posición y orientación de un robot
+                dentro de un entorno conocido.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>Monte Carlo</span>
+                <span>Filtros de partículas</span>
+                <span>Ray Tracing</span>
+                <span>Localización</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/monte-carlo-laser-localization-4ni7"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/monte_carlo/monte_carlo_cover.png"
+             alt="Localización de un robot mediante filtros de partículas">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Robótica Móvil</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2024</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                Implementación de un sistema de localización
+                mediante el algoritmo Monte Carlo Laser Localization
+                (MCLL), utilizando un mapa conocido del entorno
+                y las mediciones de un sensor láser.
+            </p>
+
+            <p>
+                El algoritmo representa las posibles posiciones
+                y orientaciones del robot mediante un conjunto
+                de partículas, cuya distribución se actualiza
+                conforme el robot se desplaza y obtiene nuevas
+                mediciones del entorno.
+            </p>
+
+            <p>
+                El objetivo es reducir progresivamente la
+                incertidumbre sobre la pose del robot y obtener
+                una estimación de su posición y orientación.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Implementar un algoritmo de localización probabilística.</li>
+                <li>Representar posibles poses mediante filtros de partículas.</li>
+                <li>Simular mediciones láser mediante Ray Tracing.</li>
+                <li>Comparar mediciones reales y simuladas.</li>
+                <li>Implementar la asignación de pesos y el remuestreo de partículas.</li>
+                <li>Desarrollar un modelo de propagación basado en el movimiento del robot.</li>
+                <li>Gestionar la incertidumbre mediante ruido en el modelo de movimiento.</li>
+                <li>Evaluar la influencia del número de partículas sobre la precisión y el rendimiento.</li>
+            </ul>
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/monte_carlo/monte_carlo_works.png"
+                         alt="Distribución inicial de partículas"
+                         loading="lazy">
+                    <figcaption>Funcionamiento</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Representación del entorno</h3>
+
+            <p>
+                Utilicé un mapa bidimensional para
+                distinguir las regiones libres de las ocupadas
+                por obstáculos y determinar las posiciones
+                válidas de las partículas.
+            </p>
+
+            <h3>Inicialización de partículas</h3>
+
+            <p>
+                Generé aleatoriamente partículas distribuidas
+                por las regiones libres del mapa. Cada partícula
+                representa una hipótesis sobre la posición y
+                orientación del robot.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/monte_carlo/monte_carlo_inicializacion.png"
+                         alt="Distribución inicial de partículas"
+                         loading="lazy">
+                    <figcaption>Inicialización de partículas</figcaption>
+                </figure>
+            </div>
+
+            <h3>Estimación de pose</h3>
+
+            <p>
+                Calculé una estimación de la posición y
+                orientación del robot mediante la media de
+                las coordenadas x, y y del ángulo yaw
+                de las partículas.
+            </p>
+
+            <h3>Simulación de mediciones mediante Ray Tracing</h3>
+
+            <p>
+                Implementé un algoritmo de trazado
+                de rayos sobre el mapa para obtener las
+                distancias a los obstáculos desde la pose
+                representada por cada partícula.
+            </p>
+
+            <p>
+                Las distancias calculadas se comparan con
+                las mediciones obtenidas por el sensor láser
+                del robot para evaluar la validez de cada
+                hipótesis de localización.
+            </p>
+
+            <h3>Asignación y normalización de pesos</h3>
+
+            <p>
+                Asigné un peso a cada partícula en
+                función del error entre las mediciones
+                simuladas y las obtenidas por el robot.
+            </p>
+
+            <p>
+                Las hipótesis que presentan un menor error
+                reciben un peso mayor, mientras que las
+                partículas situadas dentro de obstáculos
+                o fuera del mapa reciben un peso nulo.
+            </p>
+
+            <h3>Remuestreo de partículas</h3>
+
+            <p>
+                Generé una nueva población de partículas
+                mediante un proceso de selección probabilística
+                basado en los pesos normalizados.
+            </p>
+
+            <p>
+                Este proceso favorece las hipótesis más
+                compatibles con las observaciones del sensor,
+                concentrando progresivamente las partículas
+                alrededor de las regiones más probables.
+            </p>
+
+            <h3>Modelo de movimiento y propagación</h3>
+
+            <p>
+                Actualicé las partículas a partir de
+                las velocidades lineal y angular del robot
+                y del tiempo transcurrido entre iteraciones.
+            </p>
+
+            <p>
+                Incorporé ruido en la propagación
+                de la posición y orientación para representar
+                la incertidumbre asociada al movimiento.
+            </p>
+
+            <h3>Ajuste experimental del algoritmo</h3>
+
+            <p>
+                Realicé diferentes pruebas modificando
+                el número de partículas, los parámetros del
+                sensor láser y el ruido del modelo de movimiento
+                para estudiar su influencia sobre el comportamiento
+                del algoritmo.
+            </p>
+        </section>
+
+        <!-- Demostraciones en video -->
+        <section class="project-section">
+            <h2>Demostraciones en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/monte_carlo/monte_carlo_mini_50.jpg">
+                        <source src="../assets/videos/monte_carlo/monte_carlo_50.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Monte Carlo con 50 particulas</figcaption>
+                </figure>
+                
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/monte_carlo/monte_carlo_mini_300.jpg">
+                        <source src="../assets/videos/monte_carlo/monte_carlo_300.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Monte Carlo con 300 particulas</figcaption>
+                </figure>
+
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/monte_carlo/monte_carlo_mini_1500.jpg">
+                        <source src="../assets/videos/monte_carlo/monte_carlo_1500.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Monte Carlo con 1500 particulas</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Implementé un algoritmo de localización
+                probabilística basado en filtros de partículas,
+                capaz de actualizar la estimación de pose
+                del robot mediante información del mapa,
+                mediciones láser y datos de movimiento.
+            </p>
+
+            <p>
+                Las pruebas que realicé me permitieron estudiar
+                el compromiso entre el número de partículas,
+                la precisión de la estimación y el coste
+                computacional del algoritmo.
+            </p>
+
+            <p>
+                Aunque el algoritmo permite obtener una estimación
+                de la pose del robot, durante las pruebas observé
+                que el filtro no convergía de manera exacta.
+                Como posible mejora, planteo revisar el método
+                de asignación de pesos y ajustar los parámetros
+                del algoritmo.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos | Jorge Martín</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container">
+        <span class="eyebrow">TRABAJOS SELECCIONADOS</span>
+        <h1 class="page-title">Proyectos</h1>
+
+        <p class="page-description">
+            Selección de proyectos académicos y personales.
+        </p>
+
+        <!-- Filtros de proyectos -->
+        <div class="project-filters">
+            <button class="filter-button active" data-filter="all">Todos</button>
+            <button class="filter-button" data-filter="mobile">Robótica Móvil</button>
+            <button class="filter-button" data-filter="industrial">Robótica Industrial</button>
+            <button class="filter-button" data-filter="uav">Robótica Aérea</button>
+            <button class="filter-button" data-filter="control">Control Automático</button>
+            <button class="filter-button" data-filter="automation">Automatización</button>
+            <button class="filter-button" data-filter="vision">Visión Artificial</button>
+            <button class="filter-button" data-filter="ai">Inteligencia Artificial</button>
+            <button class="filter-button" data-filter="cognitive">Planificación Cognitiva</button>
+            <button class="filter-button" data-filter="planning">Planificación de Trayectorias</button>
+            <button class="filter-button" data-filter="localization">Localización y Mapeado</button>
+            <button class="filter-button" data-filter="embedded">Sistemas Embebidos</button>
+            <button class="filter-button" data-filter="systems">Programación de Sistemas</button>
+            <button class="filter-button" data-filter="modeling">Modelado 3D</button>
+            <button class="filter-button" data-filter="simulation">Simulación</button>
+        </div>
+
+        <section class="projects-grid">
+
+            <!-- Ball and Beam -->
+            <article class="project-card" data-category="simulation control modeling embedded">
+                <div class="project-image">
+                    <img src="assets/images/projects/ball_beam/ballbeam_IRL.png"
+                        alt="Sistema Ball and Beam">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Trabajo de Fin de Grado</span>
+                    <h2>Ball &amp; Beam con gemelo digital</h2>
+
+                    <p>
+                        Diseño e implementación de un sistema de control
+                        con gemelo digital, integrando una planta física
+                        y un entorno de simulación.
+                    </p>
+
+                    <div class="tags">
+                        <span>ROS 2</span>
+                        <span>Gazebo</span>
+                        <span>STM32</span>
+                        <span>MATLAB</span>
+                        <span>Modelado 3D</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/ball_beam.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Robot Mantequilla -->
+            <article class="project-card" data-category="mobile modeling embedded">
+                <div class="project-image">
+                    <img src="assets/images/projects/robot_mantequilla/robot_mantequilla_cover.jpg"
+                        alt="Robot Mantequilla">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Proyecto académico · Mecatrónica</span>
+                    <h2>Robot Mantequilla</h2>
+
+                    <p>
+                        Diseño y desarrollo de un robot inspirado en el
+                        Robot Mantequilla de Rick and Morty, integrando
+                        componentes mecánicos, electrónicos y de programación.
+                    </p>
+
+                    <div class="tags">
+                        <span>Modelado 3D</span>
+                        <span>Mecatrónica</span>
+                        <span>Robótica</span>
+                        <span>FreeCAD</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/robot_mantequilla.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Rover -->
+            <article class="project-card" data-category="simulation mobile modeling planning">
+                <div class="project-image">
+                    <img src="assets/images/projects/rover/rover_render.jpeg"
+                        alt="Rover">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Proyecto académico · Modelado y simulación de robots</span>
+                    <h2>Diseño y simulación de un rover manipulador</h2>
+
+                    <p>
+                        Diseño, modelado e integración de un robot móvil
+                        equipado con un brazo manipulador, capaz de desplazarse
+                        e interactuar con objetos en un entorno simulado.
+                    </p>
+
+                    <div class="tags">
+                        <span>ROS 2</span>
+                        <span>URDF</span>
+                        <span>Blender</span>
+                        <span>PyBullet</span>
+                        <span>Gazebo</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/rover.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Library Planning -->
+            <article class="project-card" data-category="cognitive simulation mobile">
+                <div class="project-image">
+                    <img src="assets/images/projects/library/library_escenario.png"
+                        alt="Sistema de planificación cognitiva en una biblioteca">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Proyecto académico · Planificación y Sistemas Cognitivos</span>
+
+                    <h2>Sistema de planificación cognitiva para un robot de asistencia en bibliotecas</h2>
+
+                    <p>
+                        Desarrollo de un sistema de planificación automática
+                        de tareas mediante PDDL, PlanSys2 y OPTIC,
+                        integrando árboles de comportamiento y navegación
+                        autónoma con ROS 2 y Nav2.
+                    </p>
+
+                    <div class="tags">
+                        <span>ROS 2</span>
+                        <span>C++</span>
+                        <span>PlanSys2</span>
+                        <span>PDDL</span>
+                        <span>Nav2</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/library_planning.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Rescue People -->
+            <article class="project-card" data-category="simulation uav vision planning">
+                <div class="project-image">
+                    <img src="assets/images/projects/rescue/rescue_cover.png"
+                        alt="Dron autónomo de búsqueda y rescate">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Robótica de Servicios</span>
+
+                    <h2>Dron autónomo para operaciones de búsqueda y rescate</h2>
+
+                    <p>
+                        Desarrollo de un sistema de búsqueda aérea autónoma
+                        mediante planificación de cobertura, posicionamiento
+                        GPS y detección de personas utilizando visión artificial.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>OpenCV</span>
+                        <span>GPS</span>
+                        <span>Haar Cascade</span>
+                        <span>UAV</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/rescue_people.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- RR Control -->
+            <article class="project-card" data-category="control simulation">
+                <div class="project-image">
+                    <img src="assets/images/projects/rr/rr_cover.png"
+                        alt="Control no lineal de un manipulador robótico RR">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Ingeniería de control</span>
+
+                    <h2>Control no lineal de un manipulador robótico de dos grados de libertad</h2>
+
+                    <p>
+                        Desarrollo de un sistema de seguimiento de trayectorias
+                        cartesianas mediante linealización por realimentación,
+                        modelado dinámico, control PD y compensación
+                        gravitatoria en MATLAB.
+                    </p>
+
+                    <div class="tags">
+                        <span>MATLAB</span>
+                        <span>Control PD</span>
+                        <span>Feedback Linearization</span>
+                        <span>Dinámica de robots</span>
+                        <span>Compensación gravitatoria</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/rr_control.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Industrial -->
+            <article class="project-card" data-category="simulation industrial automation">
+                <div class="project-image">
+                    <img src="assets/images/projects/industrial_tia_portal/industrial_cover.jpg"
+                        alt="Estación automatizada de separación de piezas">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Robótica Industrial</span>
+                    <h2>Automatización de una línea de transporte industrial</h2>
+
+                    <p>
+                        Programación y simulación de una línea automatizada
+                        de transporte y clasificación de piezas mediante PLC,
+                        utilizando Siemens TIA Portal y Factory I/O.
+                    </p>
+
+                    <div class="tags">
+                        <span>TIA Portal</span>
+                        <span>PLC</span>
+                        <span>KOP/LAD</span>
+                        <span>Factory I/O</span>
+                        <span>S7-PLCSIM</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/industrial_tia_portal.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3D Vision -->
+            <article class="project-card" data-category="vision">
+                <div class="project-image">
+                    <img src="assets/images/projects/3d_vision/3d_vision_cover.jpg"
+                        alt="Calibración de cámaras y reconstrucción tridimensional">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Visión Artificial</span>
+
+                    <h2>Calibración de cámaras, visión estereoscópica y reconstrucción 3D</h2>
+
+                    <p>
+                        Desarrollo de un sistema de visión artificial
+                        mediante ROS 2, OpenCV y PCL, incorporando
+                        calibración de cámaras, estimación de pose,
+                        reconstrucción de nubes de puntos y
+                        segmentación tridimensional.
+                    </p>
+
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>ROS 2</span>
+                        <span>OpenCV</span>
+                        <span>PCL</span>
+                        <span>RANSAC</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/3d_vision.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Amazon Warehouse -->
+            <article class="project-card" data-category="simulation mobile automation planning">
+                <div class="project-image">
+                    <img src="assets/images/projects/amazon/amazon_cover.png"
+                        alt="Robot autónomo de transporte de estanterías">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Robótica de Servicios</span>
+
+                    <h2>Automatización logística de un almacén mediante robots autónomos</h2>
+
+                    <p>
+                        Desarrollo de un sistema de transporte autónomo de
+                        estanterías mediante planificación de trayectorias
+                        con OMPL, considerando diferentes configuraciones
+                        cinemáticas y restricciones geométricas.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>OMPL</span>
+                        <span>RRTConnect</span>
+                        <span>RRT*</span>
+                        <span>Ackermann</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/amazon_warehouse.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Chase and Runaway -->
+            <article class="project-card" data-category="mobile systems vision control">
+                <div class="project-image">
+                    <img src="assets/images/projects/chase_runaway/policearquitecture.png"
+                        alt="Arquitectura jerárquica de comportamientos robóticos">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Arquitectura Software para Robots</span>
+
+                    <h2>Arquitectura de comportamientos jerárquicos mediante ROS 2</h2>
+
+                    <p>
+                        Diseño de una arquitectura robótica basada en
+                        subsumption, activación en cascada de nodos y
+                        máquinas de estados finitos para gestionar
+                        comportamientos de búsqueda, persecución y evasión.
+                    </p>
+
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>ROS 2</span>
+                        <span>Subsumption</span>
+                        <span>Cascade Lifecycle Nodes</span>
+                        <span>FSM</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/chase_runaway.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SmartRobot FollowLine & IoT -->
+            <article class="project-card" data-category="mobile embedded systems">
+                <div class="project-image">
+                    <img src="assets/images/projects/followline/followline_cover.jpg"
+                        alt="Robot seguidor de línea Elegoo Smart Robot Car V4.0">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Sistemas Distribuidos y Concurrentes</span>
+
+                    <h2>Robot seguidor de línea con FreeRTOS y comunicaciones IoT</h2>
+
+                    <p>
+                        Desarrollo de un robot móvil mediante Arduino y ESP32-CAM,
+                        integrando programación concurrente con FreeRTOS,
+                        seguimiento de línea, detección de obstáculos
+                        y comunicaciones MQTT.
+                    </p>
+
+                    <div class="tags">
+                        <span>Arduino</span>
+                        <span>ESP32-CAM</span>
+                        <span>FreeRTOS</span>
+                        <span>MQTT</span>
+                        <span>C++</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/smartrobot_iot.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Drone Search - Planificacion y Sistemas Cognitivos -->
+            <article class="project-card" data-category="cognitive uav">
+                <div class="project-image">
+                    <img src="assets/images/projects/drone_search/drone_search_escenario.png"
+                        alt="Planificación automática de misiones mediante PlanSys2">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Planificación y Sistemas Cognitivos</span>
+
+                    <h2>Planificación automática de misiones mediante PDDL y ROS 2</h2>
+
+                    <p>
+                        Desarrollo de un sistema de planificación automática
+                        de tareas mediante PlanSys2, incorporando gestión
+                        dinámica de objetivos, ejecución de acciones y
+                        replanificación ante fallos.
+                    </p>
+
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>ROS 2</span>
+                        <span>PlanSys2</span>
+                        <span>PDDL</span>
+                        <span>Replanificación</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/drone_search.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Robot Studio -->
+            <article class="project-card" data-category="simulation industrial automation">
+                <div class="project-image">
+                    <img src="assets/images/projects/robot_studio/robot_studio_cover.jpg"
+                        alt="ABB IRB 120">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Robótica Industrial</span>
+                    <h2>Programación de un robot industrial para apilado de piezas</h2>
+
+                    <p>
+                        Diseño y programación de una estación robótica industrial
+                        para la manipulación, apilado y recolocación de piezas
+                        mediante un robot ABB con diferentes modos de funcionamiento.
+                    </p>
+
+                    <div class="tags">
+                        <span>RobotStudio</span>
+                        <span>RAPID</span>
+                        <span>ABB IRB 120</span>
+                        <span>Pick &amp; Place</span>
+                        <span>Señales E/S</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/robot_studio.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Monte Carlo Laser Localization -->
+            <article class="project-card" data-category="simulation mobile localization">
+                <div class="project-image">
+                    <img src="assets/images/projects/monte_carlo/monte_carlo_cover.png"
+                        alt="Localización probabilística mediante Monte Carlo">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Robótica Móvil</span>
+
+                    <h2>Localización probabilística mediante Monte Carlo</h2>
+
+                    <p>
+                        Implementación de un algoritmo de estimación de pose
+                        mediante filtros de partículas, trazado de rayos
+                        y mediciones láser para localizar un robot móvil
+                        dentro de un entorno conocido.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>Monte Carlo</span>
+                        <span>Filtros de partículas</span>
+                        <span>Ray Tracing</span>
+                        <span>Localización</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/monte_carlo.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Laser Mapping -->
+            <article class="project-card" data-category="simulation mobile localization">
+                <div class="project-image">
+                    <img src="assets/images/projects/mapping/mapping_cover.jpg"
+                        alt="Mapeado probabilístico mediante LiDAR">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Robótica de Servicios</span>
+
+                    <h2>Mapeado probabilístico de entornos mediante LiDAR</h2>
+
+                    <p>
+                        Desarrollo de un sistema de exploración autónoma
+                        y generación de mapas de ocupación mediante
+                        mediciones LiDAR y actualización probabilística
+                        basada en el teorema de Bayes.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>LiDAR</span>
+                        <span>Bayes</span>
+                        <span>Odometría</span>
+                        <span>Occupancy Grid</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/laser_mapping.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- People Tracking -->
+            <article class="project-card" data-category="vision">
+                <div class="project-image">
+                    <img src="assets/images/projects/people_tracking/tracking_cover.png"
+                        alt="Sistema de seguimiento y conteo de personas mediante visión artificial">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Visión Artificial</span>
+
+                    <h2>Sistema de seguimiento y conteo de personas mediante visión artificial</h2>
+
+                    <p>
+                        Desarrollo de un sistema de procesamiento de vídeo
+                        para el seguimiento y conteo de personas mediante
+                        flujo óptico, detección facial y comparación
+                        de descriptores visuales utilizando OpenCV.
+                    </p>
+
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>OpenCV</span>
+                        <span>Lucas-Kanade</span>
+                        <span>Haar Cascade</span>
+                        <span>ORB</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/people_tracking.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Shell UNIX -->
+            <article class="project-card" data-category="systems">
+                <div class="project-image">
+                    <img src="assets/images/projects/shell/shell_cover.jpeg"
+                        alt="Intérprete de comandos UNIX en C">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Proyecto académico · Sistemas Operativos</span>
+
+                    <h2>Desarrollo de un intérprete de comandos UNIX en C</h2>
+
+                    <p>
+                        Implementación de una shell en C mediante llamadas
+                        al sistema, gestión de procesos, redirección de
+                        entrada y salida y comunicación entre procesos.
+                    </p>
+
+                    <div class="tags">
+                        <span>C</span>
+                        <span>Linux</span>
+                        <span>POSIX</span>
+                        <span>IPC</span>
+                        <span>System Calls</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/shell.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Readers and Writers -->
+            <article class="project-card" data-category="systems">
+                <div class="project-image">
+                    <img src="assets/images/projects/clientserver/client_server_cover.jpg"
+                        alt="Sistema cliente-servidor concurrente mediante sockets TCP">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Sistemas Distribuidos</span>
+
+                    <h2>Sistema cliente-servidor concurrente con gestión de lectores y escritores</h2>
+
+                    <p>
+                        Desarrollo de una arquitectura cliente-servidor
+                        en C mediante sockets TCP y programación multihilo,
+                        incorporando mecanismos de sincronización,
+                        políticas de prioridad y gestión de recursos
+                        compartidos.
+                    </p>
+
+                    <div class="tags">
+                        <span>C</span>
+                        <span>Sockets TCP</span>
+                        <span>POSIX Threads</span>
+                        <span>Mutex</span>
+                        <span>Semáforos</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/readers_writers.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Follow Ball -->
+            <article class="project-card" data-category="mobile vision control">
+                <div class="project-image">
+                    <img src="assets/images/projects/follow_ball/follow_ball_cover.jpg"
+                        alt="Seguimiento autónomo de una pelota mediante un robot Kobuki">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Arquitectura Software para Robots</span>
+
+                    <h2>Seguimiento autónomo de una pelota mediante campos de fuerzas virtuales</h2>
+
+                    <p>
+                        Desarrollo de un sistema de navegación reactiva
+                        para un robot Kobuki mediante segmentación
+                        cromática, campos de fuerzas virtuales y una
+                        máquina de estados finitos.
+                    </p>
+
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>ROS 2</span>
+                        <span>OpenCV</span>
+                        <span>VFF</span>
+                        <span>FSM</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/follow_ball.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Marker Visual Localization -->
+            <article class="project-card" data-category="simulation mobile vision localization">
+                <div class="project-image">
+                    <img src="assets/images/projects/visual_loc/visual_loc_map.png"
+                        alt="Localización visual mediante AprilTags">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Robótica de Servicios</span>
+
+                    <h2>Localización visual mediante AprilTags y odometría</h2>
+
+                    <p>
+                        Desarrollo de un sistema de autolocalización
+                        mediante marcadores AprilTags, estimación de pose
+                        con PnP y odometría en ausencia de referencias
+                        visuales.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>AprilTags</span>
+                        <span>PnP</span>
+                        <span>Odometría</span>
+                        <span>Visión artificial</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/marker_visual_loc.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Global Navigation -->
+            <article class="project-card" data-category="simulation mobile planning">
+                <div class="project-image">
+                    <img src="assets/images/projects/global_navigation/taxi_cover.png"
+                        alt="Taxi autónomo en un entorno urbano">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Robótica Móvil</span>
+
+                    <h2>Navegación global y planificación de rutas mediante gradientes</h2>
+
+                    <p>
+                        Desarrollo de un algoritmo de navegación autónoma
+                        mediante mapas de costes, expansión de obstáculos
+                        y planificación de rutas por descenso de gradiente.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>NumPy</span>
+                        <span>Path Planning</span>
+                        <span>Cost Map</span>
+                        <span>Gradient Descent</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/global_navigation.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Clustering and Neural Networks -->
+            <article class="project-card" data-category="ai">
+                <div class="project-image">
+                    <img src="assets/images/projects/ml/ml_cover.jpg"
+                        alt="Aprendizaje automático mediante K-Means y redes neuronales">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Aprendizaje automático</span>
+
+                    <h2>Agrupamiento de datos mediante K-Means y clasificación mediante redes neuronales</h2>
+
+                    <p>
+                        Implementación de técnicas de aprendizaje automático
+                        supervisado y no supervisado mediante algoritmos
+                        de agrupamiento K-Means y redes neuronales
+                        desarrolladas con PyTorch.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>PyTorch</span>
+                        <span>Scikit-learn</span>
+                        <span>K-Means</span>
+                        <span>Neural Networks</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/clustering_neural_networks.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Supervised Learning -->
+            <article class="project-card" data-category="ai">
+                <div class="project-image">
+                    <img src="assets/images/projects/supervised_learning/supervised_cover.jpg"
+                        alt="Clasificación supervisada mediante Machine Learning">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Aprendizaje automático</span>
+
+                    <h2>Clasificación supervisada y reducción de dimensionalidad mediante Machine Learning</h2>
+
+                    <p>
+                        Implementación y evaluación de algoritmos de clasificación
+                        supervisada mediante regresión logística, árboles de decisión
+                        y KNN, incorporando técnicas de reducción de dimensionalidad
+                        y selección de características.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>Scikit-learn</span>
+                        <span>PCA</span>
+                        <span>KNN</span>
+                        <span>Decision Tree</span>        
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/supervised_learning.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- F1 Autonomous Navigation -->
+            <article class="project-card" data-category="simulation mobile vision control">
+                <div class="project-image">
+                    <img src="assets/images/projects/f1/f1_cover.jpg"
+                        alt="Vehículo F1 autónomo">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Prácticas universitarias · Robótica Móvil</span>
+
+                    <h2>Conducción autónoma de un vehículo F1</h2>
+
+                    <p>
+                        Desarrollo de algoritmos de conducción autónoma mediante
+                        seguimiento de línea con visión artificial y control PID,
+                        y navegación reactiva basada en campos de fuerzas virtuales.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>OpenCV</span>
+                        <span>HSV</span>
+                        <span>PID</span>
+                        <span>VFF</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/f1_navigation.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Software Design -->
+            <article class="project-card" data-category="systems">
+                <div class="project-image">
+                    <img src="assets/images/projects/software_design/design_cover.png"
+                        alt="Sistema software de gestión de un invernadero">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Proyecto académico · Diseño Software</span>
+
+                    <h2>Sistema software de gestión y monitorización de un invernadero</h2>
+
+                    <p>
+                        Desarrollo de una aplicación modular en C++
+                        para la gestión de usuarios, monitorización
+                        ambiental y supervisión de seguridad, aplicando
+                        programación orientada a objetos y patrones
+                        de diseño software.
+                    </p>
+
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>POO</span>
+                        <span>Singleton</span>
+                        <span>STL</span>
+                        <span>UML</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/software_design.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Image Processing -->
+            <article class="project-card" data-category="vision">
+                <div class="project-image">
+                    <img src="assets/images/projects/img_proc/image_processing_cover.jpg"
+                        alt="Procesamiento de imágenes y detección de figuras geométricas">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Prácticas universitarias · Visión Artificial</span>
+
+                    <h2>Procesamiento de imágenes y detección de figuras geométricas mediante OpenCV</h2>
+
+                    <p>
+                        Implementación de técnicas de segmentación cromática,
+                        filtrado frecuencial, transformaciones geométricas,
+                        ecualización de histogramas y detección de líneas,
+                        círculos y rectángulos mediante OpenCV.
+                    </p>
+
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>OpenCV</span>
+                        <span>HSV</span>
+                        <span>DFT</span>
+                        <span>Hough Transform</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/image_processing.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Autoparking -->
+            <article class="project-card" data-category="simulation mobile">
+                <div class="project-image">
+                    <img src="assets/images/projects/autoparking/autoparking_cover.png"
+                        alt="Sistema de aparcamiento autónomo">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Robótica de Servicios</span>
+
+                    <h2>Sistema de aparcamiento autónomo de un vehículo</h2>
+
+                    <p>
+                        Desarrollo de un algoritmo de aparcamiento autónomo
+                        mediante sensores láser, estimación de orientación
+                        con SVD y gestión de maniobras mediante una máquina
+                        de estados finitos.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>NumPy</span>
+                        <span>SVD</span>
+                        <span>FSM</span>
+                        <span>LiDAR</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/autoparking.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Service Forward -->
+            <article class="project-card" data-category="mobile systems">
+                <div class="project-image">
+                    <img src="assets/images/projects/service_forward/forward_cover.jpg"
+                        alt="Robot móvil Kobuki">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Arquitectura Software para Robots</span>
+
+                    <h2>Control de desplazamiento de un robot móvil mediante servicios ROS 2 y TF2</h2>
+
+                    <p>
+                        Desarrollo de una arquitectura cliente-servidor
+                        mediante servicios personalizados de ROS 2,
+                        transformaciones TF2 y una máquina de estados
+                        finitos para gestionar el desplazamiento de un robot.
+                    </p>
+
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>ROS 2</span>
+                        <span>TF2</span>
+                        <span>ROS 2 Services</span>
+                        <span>FSM</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/service_forward.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Vending Machine Controller -->
+            <article class="project-card" data-category="embedded systems">
+                <div class="project-image">
+                    <img src="assets/images/projects/vending/vending_cover.png"
+                        alt="Controlador de una máquina expendedora mediante Arduino">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Práctica universitaria · Sistemas Distribuidos y Concurrentes</span>
+
+                    <h2>Controlador de una máquina expendedora mediante Arduino</h2>
+
+                    <p>
+                        Desarrollo de un sistema embebido mediante Arduino,
+                        integrando tareas periódicas, interrupciones,
+                        temporizadores, sensores y mecanismos de
+                        recuperación mediante watchdog.
+                    </p>
+
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>Arduino</span>
+                        <span>ArduinoThread</span>
+                        <span>Interrupciones</span>
+                        <span>Watchdog</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/vending_machine.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Vacuum Cleaner -->
+            <article class="project-card" data-category="simulation mobile planning localization">
+                <div class="project-image">
+                    <img src="assets/images/projects/vacuum/vacuum_cover.jpg"
+                        alt="Robot aspirador autónomo">
+                </div>
+
+                <div class="project-content">
+                    <span class="project-type">Prácticas universitarias · Robótica Móvil y de Servicios</span>
+
+                    <h2>Navegación y cobertura autónoma de un robot aspirador</h2>
+
+                    <p>
+                        Desarrollo de dos estrategias de cobertura autónoma
+                        mediante navegación reactiva pseudoaleatoria y
+                        planificación de trayectorias basada en mapas.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>Gazebo</span>
+                        <span>FSM</span>
+                        <span>BSA</span>
+                        <span>BFS</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <a href="projects/aspirador_autonomo.html">Ver proyecto →</a>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/projects.js"></script>
+</body>
+</html>

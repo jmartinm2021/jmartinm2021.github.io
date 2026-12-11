@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calibración y reconstrucción 3D | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Calibración de cámaras, visión estereoscópica y reconstrucción 3D</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema de visión artificial
+                mediante ROS 2, OpenCV y PCL, incorporando
+                calibración de cámaras, estimación de pose,
+                cálculo de disparidad, reconstrucción de nubes
+                de puntos y segmentación tridimensional.
+            </p>
+
+            <div class="tags">
+                <span>C++</span>
+                <span>ROS 2</span>
+                <span>OpenCV</span>
+                <span>PCL</span>
+                <span>RANSAC</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                   href="https://github.com/jmartinm2021/3d_vision.git"
+                   target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                         fill="currentColor">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55C20.72 21.38 24 17.08 24 12 24 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/3d_vision/3d_vision_cover.jpg"
+             alt="Imagen representativa de la reconstrucción tridimensional mediante visión artificial">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Visión Artificial</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en la implementación de
+                diferentes técnicas de visión artificial
+                relacionadas con la calibración de cámaras,
+                la geometría proyectiva, la visión estereoscópica
+                y el procesamiento de información tridimensional.
+            </p>
+
+            <p>
+                El sistema utiliza imágenes en color, imágenes
+                de profundidad, imágenes estereoscópicas
+                rectificadas y nubes de puntos recibidas
+                mediante tópicos de ROS 2.
+            </p>
+
+            <p>
+                A partir de esta información desarrollamos
+                diferentes funcionalidades orientadas a la
+                obtención de los parámetros intrínsecos de
+                una cámara, la estimación de su pose respecto
+                a un patrón conocido y la reconstrucción
+                tridimensional de una escena.
+            </p>
+
+            <p>
+                También incorporamos técnicas de segmentación
+                cromática y eliminación de planos mediante
+                RANSAC para seleccionar determinadas regiones
+                de interés dentro de las nubes de puntos.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Trabajar con imágenes y nubes de puntos mediante ROS 2.</li>
+                <li>Realizar la calibración intrínseca de una cámara mediante un patrón de ajedrez.</li>
+                <li>Obtener la matriz intrínseca y los coeficientes de distorsión.</li>
+                <li>Aplicar técnicas de corrección de distorsión.</li>
+                <li>Estimar la pose de la cámara respecto a un patrón conocido.</li>
+                <li>Proyectar figuras tridimensionales sobre imágenes bidimensionales.</li>
+                <li>Obtener mapas de disparidad mediante visión estereoscópica.</li>
+                <li>Reconstruir nubes de puntos utilizando imágenes RGB y de profundidad.</li>
+                <li>Publicar información tridimensional mediante mensajes de ROS 2.</li>
+                <li>Aplicar técnicas de segmentación cromática en el espacio HSV.</li>
+                <li>Detectar y eliminar planos mediante PCL y RANSAC.</li>
+                <li>Reproyectar información tridimensional sobre imágenes bidimensionales.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Integración con ROS 2</h3>
+
+            <p>
+                Desarrollamos las funcionalidades de procesamiento
+                sobre el paquete de visión artificial proporcionado
+                como base para la asignatura, que utiliza C++,
+                OpenCV y Point Cloud Library (PCL).
+            </p>
+
+            <p>
+                La infraestructura del paquete permite recibir
+                información sensorial mediante suscripciones
+                de ROS 2 y convertir los mensajes de imagen
+                en matrices de OpenCV mediante cv_bridge.
+            </p>
+
+            <p>
+                Nuestra implementación se concentra en la
+                función processing() de la clase CVSubscriber,
+                donde se seleccionan y ejecutan los diferentes
+                algoritmos de procesamiento.
+            </p>
+
+            <h3>Interfaz de selección de funcionalidades</h3>
+
+            <p>
+                Implementamos una interfaz gráfica mediante
+                OpenCV que permite seleccionar los diferentes
+                modos de procesamiento utilizando barras
+                deslizantes.
+            </p>
+
+            <p>
+                La ventana Practice 3 incorpora tres controles
+                destinados a seleccionar el algoritmo, modificar
+                el ángulo de rotación y elegir la figura
+                tridimensional que se proyecta sobre la imagen.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Option</span>
+                    <strong>0 - 6</strong>
+                    <p>Selección del modo de procesamiento.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Rotation</span>
+                    <strong>0 - 360°</strong>
+                    <p>Rotación de la figura tridimensional.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Shape</span>
+                    <strong>Cubo / Esfera</strong>
+                    <p>Selección de la geometría proyectada.</p>
+                </div>
+            </div>
+
+            <h3>Modo 0: visualización de la imagen original</h3>
+
+            <p>
+                En el primer modo mostramos la imagen en
+                color recibida por el sistema, reduciendo
+                sus dimensiones al 50 % para realizar
+                su visualización.
+            </p>
+
+            <h3>Modo 1: calibración intrínseca de la cámara</h3>
+
+            <p>
+                Implementamos un procedimiento de calibración
+                intrínseca utilizando un patrón de ajedrez
+                formado por nueve columnas y seis filas
+                de esquinas interiores.
+            </p>
+
+            <p>
+                Para detectar las esquinas del patrón
+                utilizamos la función findChessboardCorners()
+                de OpenCV.
+            </p>
+
+            <p>
+                Una vez detectado el patrón, convertimos
+                la imagen a escala de grises y refinamos
+                las posiciones de las esquinas mediante
+                cornerSubPix(), obteniendo coordenadas
+                con precisión subpíxel.
+            </p>
+
+            <p>
+                Representamos las esquinas detectadas
+                sobre la imagen mediante drawChessboardCorners(),
+                permitiendo comprobar visualmente la
+                detección del patrón antes de almacenar
+                los datos de calibración.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/3d_vision/3d_vision_calibration.jpg"
+                         alt="Ejemplo de detección de esquinas de un patrón de calibración"
+                         loading="lazy">
+                    <figcaption>
+                        Imagen de referencia del procedimiento
+                        de detección de esquinas de un patrón
+                        de calibración
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Obtención de los puntos de calibración</h3>
+
+            <p>
+                Implementamos un mecanismo de captura
+                interactiva que permite almacenar las
+                coordenadas de las esquinas detectadas
+                en diferentes imágenes.
+            </p>
+
+            <p>
+                Asociamos cada punto bidimensional de la
+                imagen con su correspondiente coordenada
+                tridimensional dentro del sistema de
+                referencia del tablero.
+            </p>
+
+            <p>
+                El patrón se representa sobre el plano
+                Z = 0, utilizando una separación unitaria
+                entre las esquinas consecutivas.
+            </p>
+
+            <h3>Cálculo de los parámetros intrínsecos</h3>
+
+            <p>
+                A partir de los conjuntos de puntos
+                bidimensionales y tridimensionales
+                almacenados, utilizamos calibrateCamera()
+                para obtener la matriz intrínseca de
+                la cámara y sus coeficientes de distorsión.
+            </p>
+
+            <p>
+                La calibración también proporciona los
+                vectores de rotación y traslación asociados
+                a las diferentes imágenes utilizadas,
+                así como el error de reproyección.
+            </p>
+
+            <p>
+                Mostramos el error de reproyección en
+                la terminal y almacenamos los parámetros
+                intrínsecos y los coeficientes de distorsión
+                en un archivo denominado calibration_data.yml.
+            </p>
+
+            <h3>Corrección de la distorsión</h3>
+
+            <p>
+                Incorporamos una opción para cargar los
+                parámetros de calibración almacenados
+                y aplicar la corrección de distorsión
+                mediante la función undistort().
+            </p>
+
+            <p>
+                Mediante la interacción con el teclado
+                se puede seleccionar la visualización
+                de la imagen corregida o de la imagen
+                original.
+            </p>
+
+            <h3>Modo 2: estimación de pose mediante solvePnP</h3>
+
+            <p>
+                Una vez realizada la calibración, utilizamos
+                las coordenadas del patrón de ajedrez
+                y las esquinas detectadas en la imagen
+                para estimar la transformación entre
+                el sistema de referencia del tablero
+                y el de la cámara.
+            </p>
+
+            <p>
+                Para resolver este problema utilizamos
+                la función solvePnP() de OpenCV, que
+                permite obtener los vectores de rotación
+                y traslación a partir de las correspondencias
+                entre puntos tridimensionales y bidimensionales.
+            </p>
+
+            <h3>Proyección de figuras tridimensionales</h3>
+
+            <p>
+                Implementamos dos figuras geométricas,
+                un cubo y una esfera, que pueden
+                seleccionarse mediante la interfaz
+                gráfica del programa.
+            </p>
+
+            <p>
+                Definimos el cubo mediante las coordenadas
+                tridimensionales de sus ocho vértices.
+                Posteriormente aplicamos operaciones de
+                escalado, rotación y traslación para
+                situarlo respecto al patrón de calibración.
+            </p>
+
+            <p>
+                Para representar la esfera generamos un
+                conjunto de puntos utilizando coordenadas
+                esféricas, dividiendo su superficie
+                en doce divisiones polares y veinticuatro
+                divisiones azimutales.
+            </p>
+
+            <p>
+                Proyectamos los puntos tridimensionales
+                de ambas figuras mediante projectPoints(),
+                utilizando los parámetros intrínsecos,
+                los coeficientes de distorsión y la
+                transformación obtenida mediante solvePnP().
+            </p>
+
+            <p>
+                Una vez obtenidas las coordenadas
+                bidimensionales, utilizamos líneas
+                de color rojo para dibujar las aristas
+                del cubo o la malla de la esfera
+                sobre la imagen.
+            </p>
+
+            <h3>Rotación interactiva de las figuras</h3>
+
+            <p>
+                Incorporamos una barra deslizante para
+                modificar el ángulo de rotación de
+                las figuras entre 0 y 360 grados.
+            </p>
+
+            <p>
+                A partir del ángulo seleccionado
+                construimos una matriz de rotación
+                alrededor del eje Z y la aplicamos
+                a los puntos tridimensionales antes
+                de realizar su proyección.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/3d_vision/3d_vision_cube.jpg"
+                         alt="Ejemplo de proyección de un cubo sobre un patrón de calibración"
+                         loading="lazy">
+                    <figcaption>
+                        Imagen de referencia de la proyección
+                        de figuras tridimensionales mediante
+                        estimación de pose
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Modo 3: cálculo de disparidad mediante visión estereoscópica</h3>
+
+            <p>
+                Utilizamos las imágenes rectificadas
+                de las cámaras izquierda y derecha
+                para calcular un mapa de disparidad
+                mediante el algoritmo Stereo Block
+                Matching de OpenCV.
+            </p>
+
+            <p>
+                Antes de aplicar el algoritmo comprobamos
+                el número de canales de las imágenes
+                y realizamos su conversión a escala
+                de grises cuando resulta necesario.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Algoritmo</span>
+                    <strong>StereoBM</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Número de disparidades</span>
+                    <strong>80</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tamaño del bloque</span>
+                    <strong>15 × 15 píxeles</strong>
+                </div>
+            </div>
+
+            <p>
+                Normalizamos el mapa de disparidad
+                obtenido al intervalo de intensidades
+                comprendido entre 0 y 255, utilizando
+                una representación de ocho bits para
+                facilitar su visualización.
+            </p>
+
+            <p>
+                El mapa de disparidad representa
+                las diferencias de posición horizontal
+                entre los puntos correspondientes
+                de ambas imágenes estereoscópicas.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/3d_vision/3d_vision_disparity.jpg"
+                         alt="Ejemplo de mapa de disparidad estereoscópico"
+                         loading="lazy">
+                    <figcaption>
+                        Imagen de referencia de un mapa de
+                        disparidad obtenido mediante técnicas
+                        de visión estereoscópica
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Modo 4: reconstrucción tridimensional mediante RGB-D</h3>
+
+            <p>
+                Implementamos un procedimiento de
+                reconstrucción tridimensional utilizando
+                las imágenes en color y de profundidad
+                recibidas mediante ROS 2.
+            </p>
+
+            <p>
+                Para calcular las coordenadas tridimensionales
+                utilizamos el modelo de cámara pinhole,
+                obteniendo los parámetros fx, fy, cx y cy
+                de la matriz intrínseca calculada durante
+                la calibración.
+            </p>
+
+            <p>
+                La imagen de profundidad utiliza una
+                representación de dieciséis bits sin signo.
+                Convertimos cada medición válida de
+                milímetros a metros mediante un factor
+                de escala de 0,001.
+            </p>
+
+            <p>
+                A partir de las coordenadas del píxel,
+                la profundidad y los parámetros
+                intrínsecos calculamos las coordenadas
+                espaciales X, Y y Z.
+            </p>
+
+            <pre><code>Z = profundidad * 0.001
+
+X = (u - cx) * Z / fx
+
+Y = (v - cy) * Z / fy</code></pre>
+
+            <p>
+                Descartamos los píxeles cuya profundidad
+                es igual a cero e incorporamos el color
+                de cada píxel a su correspondiente punto
+                tridimensional.
+            </p>
+
+            <h3>Submuestreo de la nube de puntos</h3>
+
+            <p>
+                Para reducir el número de puntos
+                procesados establecimos un factor
+                de muestreo igual a dos.
+            </p>
+
+            <p>
+                De esta forma recorremos las filas y
+                columnas de la imagen de profundidad
+                con un incremento de dos píxeles,
+                reduciendo el número de muestras
+                utilizadas durante la reconstrucción.
+            </p>
+
+            <h3>Publicación de nubes de puntos mediante ROS 2</h3>
+
+            <p>
+                Utilizamos Point Cloud Library para
+                almacenar los puntos reconstruidos
+                mediante una estructura PointCloud
+                de tipo PointXYZRGB.
+            </p>
+
+            <p>
+                Convertimos posteriormente la nube de
+                puntos al formato de mensaje PointCloud2
+                mediante pcl::toROSMsg().
+            </p>
+
+            <p>
+                Creamos un publicador de ROS 2 asociado
+                al tópico point_cloud para transmitir
+                la nube reconstruida y permitir
+                su visualización mediante RViz.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Tipo de punto</span>
+                    <strong>pcl::PointXYZRGB</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tipo de mensaje ROS 2</span>
+                    <strong>PointCloud2</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tópico</span>
+                    <strong>/point_cloud</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Sistema de referencia asignado</span>
+                    <strong>map</strong>
+                </div>
+            </div>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/3d_vision/3d_vision_pointcloud.jpg"
+                         alt="Ejemplo de una nube de puntos RGB"
+                         loading="lazy">
+                    <figcaption>
+                        Imagen de referencia de la reconstrucción
+                        tridimensional de una escena mediante
+                        una nube de puntos RGB
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Reproyección de la nube de puntos sobre una imagen</h3>
+
+            <p>
+                Implementamos también el proceso inverso
+                para proyectar los puntos tridimensionales
+                reconstruidos sobre una imagen bidimensional.
+            </p>
+
+            <p>
+                Para obtener las coordenadas de cada
+                píxel utilizamos los parámetros
+                intrínsecos y las coordenadas espaciales
+                de cada punto de la nube.
+            </p>
+
+            <pre><code>u = fx * X / Z + cx
+
+v = fy * Y / Z + cy</code></pre>
+
+            <p>
+                Comprobamos que los puntos presentan
+                una profundidad positiva y que las
+                coordenadas proyectadas se encuentran
+                dentro de los límites de la imagen.
+            </p>
+
+            <p>
+                Finalmente asignamos a cada píxel
+                el color correspondiente al punto
+                tridimensional y mostramos la imagen
+                obtenida mediante OpenCV.
+            </p>
+
+            <h3>Modo 5: reconstrucción 3D con segmentación cromática</h3>
+
+            <p>
+                Ampliamos el procedimiento de reconstrucción
+                tridimensional incorporando una etapa
+                de segmentación cromática destinada a
+                seleccionar las regiones de color rosa
+                presentes en la imagen.
+            </p>
+
+            <p>
+                Convertimos la imagen en color desde
+                el espacio BGR al espacio HSV,
+                estableciendo unos límites inferiores
+                y superiores para generar una máscara
+                binaria mediante la función inRange().
+            </p>
+
+            <p>
+                Durante la reconstrucción comprobamos
+                tanto la validez de la profundidad
+                como el valor de la máscara cromática
+                correspondiente a cada píxel.
+            </p>
+
+            <p>
+                De esta forma, únicamente incorporamos
+                a la nube de puntos las muestras con
+                profundidad válida que pertenecen
+                a las regiones seleccionadas mediante
+                la segmentación cromática.
+            </p>
+
+            <p>
+                Al igual que en el modo anterior,
+                publicamos la nube de puntos resultante
+                mediante ROS 2 y realizamos su reproyección
+                sobre una imagen bidimensional.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/3d_vision/3d_vision_color_segmentation.jpg"
+                         alt="Ejemplo de segmentación cromática de una nube de puntos"
+                         loading="lazy">
+                    <figcaption>
+                        Imagen de referencia de la segmentación
+                        cromática aplicada a información
+                        tridimensional
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Modo 6: segmentación de planos mediante RANSAC</h3>
+
+            <p>
+                Implementamos un procedimiento de
+                segmentación tridimensional para
+                identificar superficies planas dentro
+                de la nube de puntos recibida
+                por el sistema.
+            </p>
+
+            <p>
+                Para ello utilizamos la biblioteca
+                PCL y el algoritmo RANSAC
+                (Random Sample Consensus), configurando
+                un modelo geométrico de tipo plano.
+            </p>
+
+            <p>
+                Establecimos un umbral de distancia
+                de 0,01 metros para determinar los
+                puntos compatibles con el modelo
+                de plano estimado.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Algoritmo</span>
+                    <strong>RANSAC</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Modelo geométrico</span>
+                    <strong>Plano</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Umbral de distancia</span>
+                    <strong>0,01 m</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Biblioteca</span>
+                    <strong>PCL</strong>
+                </div>
+            </div>
+
+            <h3>Extracción y eliminación del plano detectado</h3>
+
+            <p>
+                A partir de los índices obtenidos
+                mediante la segmentación utilizamos
+                la clase ExtractIndices de PCL para
+                separar los puntos pertenecientes
+                al plano de los puntos restantes.
+            </p>
+
+            <p>
+                Obtuvimos dos nubes de puntos independientes:
+                una formada por los puntos compatibles
+                con el plano detectado y otra formada
+                por los puntos restantes de la escena.
+            </p>
+
+            <p>
+                Utilizamos la segunda como nube de
+                puntos de salida, eliminando así la
+                superficie plana identificada mediante
+                RANSAC.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/3d_vision/3d_vision_ransac_filtered.jpg"
+                         alt="Ejemplo de segmentación y eliminación de planos mediante RANSAC"
+                         loading="lazy">
+                    <figcaption>
+                        Imagen de referencia del procedimiento
+                        de segmentación de planos mediante RANSAC
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Reproyección de la nube de puntos filtrada</h3>
+
+            <p>
+                Para visualizar el resultado de la
+                segmentación realizamos una reproyección
+                de los puntos restantes sobre una
+                imagen bidimensional.
+            </p>
+
+            <p>
+                En este modo utilizamos valores fijos
+                de distancia focal iguales a 525 y
+                situamos el punto principal en el
+                centro de la imagen.
+            </p>
+
+            <p>
+                Calculamos las coordenadas bidimensionales
+                de cada punto y asignamos su información
+                de color a los píxeles correspondientes
+                de la imagen de salida.
+            </p>
+
+            <h3>Organización del proyecto</h3>
+
+            <p>
+                Las funcionalidades desarrolladas se
+                encuentran integradas dentro de un
+                paquete ROS 2 que contiene los archivos
+                de implementación, las interfaces,
+                la configuración de compilación y
+                el archivo de lanzamiento.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Implementación principal</span>
+                    <strong>CVSubscriber.cpp</strong>
+                    <p>
+                        Calibración, estimación de pose,
+                        disparidad, reconstrucción y
+                        segmentación tridimensional.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Infraestructura ROS 2</span>
+                    <strong>CVSubscriber.hpp</strong>
+                    <p>
+                        Gestión de suscripciones, publicaciones
+                        y procesamiento periódico de la
+                        información sensorial.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Compilación</span>
+                    <strong>CMake / ament_cmake</strong>
+                    <p>
+                        Configuración del paquete y
+                        gestión de sus dependencias.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollamos diferentes funcionalidades
+                de visión artificial que permiten trabajar
+                con información bidimensional y
+                tridimensional mediante ROS 2,
+                OpenCV y PCL.
+            </p>
+
+            <p>
+                Implementamos un procedimiento de
+                calibración intrínseca y estimación
+                de pose que permite utilizar un patrón
+                de referencia para realizar la
+                proyección de figuras tridimensionales
+                sobre las imágenes de la cámara.
+            </p>
+
+            <p>
+                También trabajamos con imágenes
+                estereoscópicas para obtener mapas
+                de disparidad mediante StereoBM,
+                así como con imágenes RGB y de
+                profundidad para reconstruir
+                nubes de puntos tridimensionales.
+            </p>
+
+            <p>
+                Incorporamos técnicas de segmentación
+                cromática y segmentación de planos
+                mediante RANSAC para seleccionar y
+                filtrar determinadas regiones
+                de las escenas procesadas.
+            </p>
+
+            <p>
+                Durante el proyecto trabajamos conceptos
+                de calibración de cámaras, geometría
+                proyectiva, estimación de pose, visión
+                estereoscópica, reconstrucción RGB-D,
+                procesamiento de nubes de puntos
+                e integración de sistemas de percepción
+                mediante ROS 2.
+            </p>
+
+            <p>
+                Las imágenes incluidas en esta página
+                son referencias visuales de las técnicas
+                descritas y no corresponden a capturas
+                originales de la ejecución del proyecto.
+            </p>
+        </section>
+
+        <!-- Colaboradores -->
+        <section class="project-section">
+            <h2>Colaboración</h2>
+
+            <p>
+                Práctica desarrollada conjuntamente con
+                <a href="https://www.linkedin.com/in/toni-lázaro-mari-mari-8392a3382/"
+                   target="_blank" rel="noopener noreferrer">
+                    Toni Lázaro Mari
+                </a>.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

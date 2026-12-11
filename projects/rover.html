@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rover manipulador | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PROYECTO ACADÉMICO</span>
+
+            <h1 class="page-title">Diseño y simulación de un rover manipulador</h1>
+
+            <p class="page-description">
+                Diseño, modelado e integración de un robot móvil
+                equipado con un brazo manipulador, capaz de desplazarse
+                e interactuar con objetos en un entorno simulado.
+            </p>
+
+            <div class="tags">
+                <span>ROS 2</span>
+                <span>URDF</span>
+                <span>Blender</span>
+                <span>PyBullet</span>
+                <span>Gazebo</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://github.com/jmartinm2021/Practica3_MSR"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/rover/rover_render.jpeg"
+             alt="Modelo del rover manipulador">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Proyecto académico</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Modelado y Simulación de Robots</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2026</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el diseño y desarrollo de
+                un robot móvil tipo rover equipado con un brazo
+                robótico y una pinza para la manipulación de objetos.
+            </p>
+
+            <p>
+                El desarrollo abarca desde el modelado tridimensional
+                del robot hasta su integración en ROS 2, incluyendo
+                la definición de su estructura cinemática, la
+                validación del modelo físico y la planificación
+                de movimientos.
+            </p>
+
+            <p>
+                El objetivo final es combinar las capacidades de
+                desplazamiento y manipulación del robot para recoger
+                y trasladar cubos dentro de un entorno simulado.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Diseñar y modelar el robot en Blender.</li>
+                <li>Definir los enlaces y articulaciones mediante Phobos.</li>
+                <li>Generar la descripción del robot en formato URDF.</li>
+                <li>Configurar las geometrías de colisión y propiedades físicas.</li>
+                <li>Validar el comportamiento del robot en PyBullet.</li>
+                <li>Integrar el modelo robótico en ROS 2.</li>
+                <li>Configurar la planificación de movimientos mediante MoveIt 2.</li>
+                <li>Simular el robot en Gazebo y visualizar su estado en RViz.</li>
+                <li>Combinar el desplazamiento del rover con la manipulación de objetos.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Diseño y modelado 3D</h3>
+
+            <p>
+                Realicé el modelado tridimensional del rover mediante Blender,
+                incluyendo la base móvil, las ruedas, el brazo
+                manipulador y la pinza encargada de interactuar
+                con los objetos del entorno.
+            </p>
+
+            <h3>Descripción cinemática y configuración física</h3>
+
+            <p>
+                Utilicé el complemento Phobos para definir
+                los enlaces (links) y articulaciones (joints) del
+                robot, estableciendo su jerarquía, sistemas de
+                referencia, ejes de movimiento y límites articulares.
+            </p>
+
+            <p>
+                También definí las geometrías visuales y de colisión,
+                así como las propiedades físicas necesarias para
+                generar el modelo robótico en formato URDF.
+            </p>
+
+            <h3>Validación del modelo en PyBullet</h3>
+
+            <p>
+                Importé el modelo URDF en PyBullet para realizar
+                pruebas de movimiento y comprobar el comportamiento
+                de las articulaciones, las colisiones y la estructura
+                cinemática del robot antes de su integración en ROS 2.
+            </p>
+
+            <h3>Integración en ROS 2 y MoveIt 2</h3>
+
+            <p>
+                Integré el modelo en ROS 2 y configuré
+                MoveIt 2 mediante su asistente de configuración,
+                definiendo los grupos de planificación y los
+                elementos que intervienen en la manipulación.
+            </p>
+
+            <p>
+                Utilicé RViz para visualizar el modelo,
+                comprobar los sistemas de coordenadas, modificar
+                las configuraciones articulares y planificar
+                trayectorias del brazo robótico.
+            </p>
+
+            <h3>Simulación en Gazebo</h3>
+
+            <p>
+                Integré el rover en un entorno de simulación
+                física mediante Gazebo, lo que me permitió evaluar su
+                desplazamiento y la interacción del brazo
+                manipulador con los objetos del escenario.
+            </p>
+
+            <p>
+                Visualicé el estado del robot y las
+                trayectorias planificadas mediante RViz,
+                utilizando ROS 2 como infraestructura de comunicación.
+            </p>
+
+            <h3>Manipulación de objetos</h3>
+
+            <p>
+                Planteé una tarea de manipulación en la
+                que el rover debe desplazarse por el entorno,
+                posicionar su brazo robótico y utilizar la pinza
+                para recoger y trasladar cubos.
+            </p>
+        </section>
+
+        <!-- Galeria de imagenes -->
+        <section class="project-section">
+            <h2>Galería</h2>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/rover/rover_render.jpeg"
+                         alt="Modelo completo del rover en RViz" loading="lazy">
+                    <figcaption>Modelo renderizado</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/rover/rover_rviz_completo.jpeg"
+                         alt="Modelo completo del rover en RViz" loading="lazy">
+                    <figcaption>Modelo completo del rover</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/rover/rover_bounding_box.jpeg"
+                         alt="Geometrías de colisión en Blender" loading="lazy">
+                    <figcaption>Geometrías de colisión (Bounding Boxes)</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/rover/rover_rviz_cords.jpeg"
+                         alt="Sistemas de referencia del rover en RViz" loading="lazy">
+                    <figcaption>Sistemas de coordenadas</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Demostraciones en video -->
+        <section class="project-section">
+            <h2>Demostraciones en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/rover/rover_mini_render.webp">
+                        <source src="../assets/videos/rover/rover_render.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Renderizado en Blender</figcaption>
+                </figure>
+
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/rover/rover_rviz.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Rviz</figcaption>
+                </figure>
+
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/rover/rover_pybullet.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Simulación en PyBullet</figcaption>
+                </figure>
+
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/rover/rover_gazebo.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Simulación en Gazebo</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                A través de este proyecto pude desarrollar e integrar un
+                modelo robótico completo, desde su diseño
+                tridimensional hasta su incorporación en un
+                entorno de simulación basado en ROS 2.
+            </p>
+
+            <p>
+                Durante el desarrollo adquirí conocimientos
+                de modelado robótico, descripción cinemática,
+                simulación física y planificación de movimientos,
+                utilizando diferentes herramientas habituales
+                en el desarrollo de sistemas robóticos.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

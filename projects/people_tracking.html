@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento y conteo de personas | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Sistema de seguimiento y conteo de personas mediante visión artificial</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema de procesamiento de vídeo
+                para el seguimiento y conteo de personas mediante
+                técnicas de flujo óptico, detección facial y
+                comparación de descriptores visuales utilizando
+                C++ y OpenCV.
+            </p>
+
+            <div class="tags">
+                <span>C++</span>
+                <span>OpenCV</span>
+                <span>Lucas-Kanade</span>
+                <span>Haar Cascade</span>
+                <span>ORB</span>
+            </div>
+
+            <!-- Enlace al repositorio pendiente -->
+            <div class="project-links">
+                <a class="repository-link"
+                   href="https://github.com/jmartinm2021/people_tracking.git"
+                   target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                         fill="currentColor">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55C20.72 21.38 24 17.08 24 12 24 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/people_tracking/tracking_cover.png"
+             alt="Sistema de seguimiento y conteo de personas mediante visión artificial">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Visión Artificial</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en el desarrollo de un
+                sistema de visión artificial orientado al
+                seguimiento y conteo de personas mediante
+                el procesamiento de secuencias de vídeo.
+            </p>
+
+            <p>
+                Para abordar este problema desarrollamos dos
+                implementaciones independientes, utilizando
+                diferentes técnicas de procesamiento de imágenes
+                y extracción de características visuales.
+            </p>
+
+            <p>
+                La primera implementación se centra en el
+                seguimiento del movimiento mediante flujo óptico,
+                con el objetivo de contabilizar las entradas
+                y salidas de personas de una estancia.
+            </p>
+
+            <p>
+                La segunda implementación utiliza la detección
+                de rostros y la comparación de descriptores
+                visuales para estimar el número de personas
+                diferentes que aparecen en la secuencia de vídeo.
+            </p>
+
+            <p>
+                Ambas soluciones se desarrollaron mediante C++
+                y la biblioteca OpenCV, utilizando diferentes
+                técnicas de visión artificial para obtener
+                información a partir de los fotogramas.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar un sistema de procesamiento de vídeo mediante C++ y OpenCV.</li>
+                <li>Definir regiones de interés para limitar el área de procesamiento.</li>
+                <li>Detectar puntos de interés en las imágenes.</li>
+                <li>Realizar el seguimiento de puntos mediante flujo óptico.</li>
+                <li>Agrupar puntos próximos y calcular sus centroides.</li>
+                <li>Analizar la dirección del movimiento de las personas.</li>
+                <li>Contabilizar las entradas y salidas de una estancia.</li>
+                <li>Detectar rostros mediante clasificadores Haar Cascade.</li>
+                <li>Extraer características visuales mediante ORB.</li>
+                <li>Comparar descriptores para diferenciar rostros previamente observados.</li>
+                <li>Evaluar ambas implementaciones mediante secuencias de vídeo.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Procesamiento de secuencias de vídeo</h3>
+
+            <p>
+                Desarrollamos una aplicación encargada de
+                procesar los fotogramas de una secuencia
+                de vídeo mediante OpenCV.
+            </p>
+
+            <p>
+                Organizamos el programa en dos modos de
+                funcionamiento, correspondientes a las
+                diferentes estrategias de seguimiento
+                y conteo de personas.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Primera implementación</span>
+                    <strong>Conteo mediante flujo óptico</strong>
+                    <p>
+                        Seguimiento del movimiento y
+                        contabilización de entradas,
+                        salidas y ocupación.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Segunda implementación</span>
+                    <strong>Conteo mediante características faciales</strong>
+                    <p>
+                        Detección de rostros y comparación
+                        de descriptores para diferenciar
+                        personas observadas.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Primera implementación: seguimiento mediante flujo óptico</h3>
+
+            <p>
+                En la primera implementación utilizamos
+                técnicas de flujo óptico para analizar
+                el desplazamiento de puntos de interés
+                entre fotogramas consecutivos.
+            </p>
+
+            <p>
+                El objetivo consiste en determinar la
+                dirección del movimiento de las personas
+                dentro de una zona de paso y utilizar
+                dicha información para actualizar los
+                contadores de entradas y salidas.
+            </p>
+
+            <h3>Definición de una región de interés</h3>
+
+            <p>
+                Definimos una región de interés
+                (Region of Interest, ROI) sobre la imagen
+                para centrar el procesamiento en la
+                zona utilizada para realizar el conteo.
+            </p>
+
+            <p>
+                Esta región permite limitar el análisis
+                del movimiento a la zona de paso de
+                las personas, evitando considerar puntos
+                situados fuera del área de interés.
+            </p>
+
+            <h3>Detección de puntos de interés</h3>
+
+            <p>
+                Utilizamos la función goodFeaturesToTrack()
+                de OpenCV para detectar puntos de interés
+                que puedan utilizarse como referencia
+                durante el seguimiento.
+            </p>
+
+            <p>
+                Estos puntos representan características
+                visuales de la imagen cuya posición
+                puede seguirse entre fotogramas consecutivos.
+            </p>
+
+            <h3>Seguimiento mediante Lucas-Kanade</h3>
+
+            <p>
+                Implementamos el seguimiento de los puntos
+                detectados mediante el método piramidal
+                de flujo óptico Lucas-Kanade.
+            </p>
+
+            <p>
+                Utilizamos la función calcOpticalFlowPyrLK()
+                para estimar las nuevas posiciones de los
+                puntos de interés a partir del fotograma
+                anterior y del fotograma actual.
+            </p>
+
+            <p>
+                La comparación de las posiciones obtenidas
+                permite analizar el desplazamiento de los
+                puntos durante la reproducción del vídeo.
+            </p>
+
+            <h3>Agrupación de puntos y cálculo de centroides</h3>
+
+            <p>
+                Agrupamos los puntos de interés próximos
+                entre sí para obtener conjuntos de puntos
+                relacionados espacialmente.
+            </p>
+
+            <p>
+                A partir de cada agrupación calculamos
+                su centroide, obteniendo una posición
+                representativa del conjunto de puntos
+                utilizados durante el seguimiento.
+            </p>
+
+            <p>
+                También aplicamos criterios de filtrado
+                relacionados con el tamaño y la posición
+                de las agrupaciones para seleccionar
+                aquellas utilizadas durante el conteo.
+            </p>
+
+            <h3>Análisis de movimiento y conteo de personas</h3>
+
+            <p>
+                Utilizamos el desplazamiento de las
+                agrupaciones respecto a una línea de
+                conteo para determinar la dirección
+                del movimiento.
+            </p>
+
+            <p>
+                En función de la dirección detectada,
+                actualizamos los contadores correspondientes
+                a las entradas y salidas de personas.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Contador</span>
+                    <strong>Entradas</strong>
+                    <p>
+                        Registro de personas que acceden
+                        a la estancia.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Contador</span>
+                    <strong>Salidas</strong>
+                    <p>
+                        Registro de personas que abandonan
+                        la estancia.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Contador</span>
+                    <strong>Ocupación</strong>
+                    <p>
+                        Estimación del número de personas
+                        presentes en la estancia.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                Durante el procesamiento representamos
+                gráficamente la información utilizada
+                por el sistema de seguimiento y conteo.
+            </p>
+
+            <!-- Demostracion de la primera implementacion -->
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/people_tracking/opcion_0.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>
+                        Demostración del sistema de seguimiento
+                        y conteo de personas mediante flujo óptico
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Segunda implementación: conteo mediante características faciales</h3>
+
+            <p>
+                En la segunda implementación abordamos
+                el conteo de personas desde una perspectiva
+                diferente, utilizando las características
+                visuales de los rostros detectados
+                durante el procesamiento del vídeo.
+            </p>
+
+            <p>
+                El objetivo consiste en comparar las
+                características de los rostros observados
+                para determinar si una detección presenta
+                similitud con otras registradas anteriormente.
+            </p>
+
+            <h3>Detección facial mediante Haar Cascade</h3>
+
+            <p>
+                Utilizamos un clasificador Haar Cascade
+                para detectar rostros en los fotogramas
+                de la secuencia de vídeo.
+            </p>
+
+            <p>
+                Para realizar la detección empleamos
+                el clasificador frontal proporcionado
+                mediante el archivo
+                haarcascade_frontalface_default.xml.
+            </p>
+
+            <p>
+                Las regiones correspondientes a los rostros
+                detectados se utilizan posteriormente
+                durante el proceso de extracción y
+                comparación de características.
+            </p>
+
+            <h3>Preprocesamiento de los rostros</h3>
+
+            <p>
+                Aplicamos técnicas de preprocesamiento
+                sobre las imágenes utilizadas durante
+                el análisis facial, incluyendo la
+                ecualización del histograma.
+            </p>
+
+            <p>
+                La ecualización permite modificar la
+                distribución de intensidades de la
+                imagen antes de realizar la extracción
+                de características visuales.
+            </p>
+
+            <h3>Extracción de características mediante ORB</h3>
+
+            <p>
+                Utilizamos el algoritmo ORB
+                (Oriented FAST and Rotated BRIEF)
+                para detectar puntos clave y calcular
+                sus correspondientes descriptores.
+            </p>
+
+            <p>
+                Los descriptores obtenidos proporcionan
+                una representación de las características
+                locales de las regiones faciales,
+                permitiendo realizar comparaciones
+                entre diferentes detecciones.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Algoritmo</span>
+                    <strong>ORB</strong>
+                    <p>
+                        Detección de puntos clave y
+                        extracción de descriptores binarios.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Informacion obtenida</span>
+                    <strong>Keypoints y descriptores</strong>
+                    <p>
+                        Características locales utilizadas
+                        durante la comparación de rostros.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Comparación de descriptores visuales</h3>
+
+            <p>
+                Implementamos la comparación de los
+                descriptores mediante BFMatcher de OpenCV,
+                utilizando la distancia de Hamming como
+                medida de similitud entre descriptores
+                binarios.
+            </p>
+
+            <p>
+                Para obtener posibles correspondencias
+                utilizamos una búsqueda de vecinos
+                próximos mediante KNN Matching.
+            </p>
+
+            <p>
+                Posteriormente aplicamos un criterio
+                de filtrado basado en la relación entre
+                las distancias de las correspondencias
+                obtenidas, conocido como ratio test.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Comparacion</span>
+                    <strong>BFMatcher</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Metrica</span>
+                    <strong>Distancia de Hamming</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Busqueda de correspondencias</span>
+                    <strong>KNN Matching</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Filtrado</span>
+                    <strong>Ratio test</strong>
+                </div>
+            </div>
+
+            <h3>Registro de personas diferentes</h3>
+
+            <p>
+                Comparamos los descriptores de los
+                nuevos rostros detectados con los
+                correspondientes a detecciones registradas
+                anteriormente.
+            </p>
+
+            <p>
+                Cuando las características obtenidas
+                no presentan suficiente similitud con
+                las almacenadas, el sistema considera
+                la detección como una nueva persona
+                y actualiza el contador.
+            </p>
+
+            <p>
+                Esta implementación constituye una
+                aproximación experimental al problema
+                de diferenciación de personas mediante
+                características visuales locales.
+            </p>
+
+            <!-- Demostracion de la segunda implementacion -->
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="metadata">
+                        <source src="../assets/videos/people_tracking/OPCION1.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>
+                        Demostración del sistema de conteo
+                        mediante detección facial y comparación
+                        de descriptores visuales
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Comparación de las implementaciones</h3>
+
+            <p>
+                Las dos implementaciones abordan el
+                conteo de personas utilizando información
+                visual de distinta naturaleza.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Primera implementacion</span>
+                    <strong>Información de movimiento</strong>
+                    <p>
+                        Seguimiento temporal de puntos,
+                        agrupación de características y
+                        análisis de desplazamientos.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Segunda implementacion</span>
+                    <strong>Información de apariencia</strong>
+                    <p>
+                        Detección de rostros, extracción
+                        de características locales y
+                        comparación de descriptores.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Resultado de la primera implementacion</span>
+                    <strong>Entradas, salidas y ocupación</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Resultado de la segunda implementacion</span>
+                    <strong>Conteo de personas diferentes</strong>
+                </div>
+            </div>
+
+            <h3>Organización del proyecto</h3>
+
+            <p>
+                El proyecto incluye el código fuente de
+                la aplicación de procesamiento de vídeo,
+                el clasificador utilizado para la detección
+                facial y diferentes secuencias de entrada
+                y resultados.
+            </p>
+
+            <p>
+                También elaboramos una memoria y una
+                presentación correspondientes al desarrollo
+                de la práctica final.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Implementacion principal</span>
+                    <strong>video_processor.cpp</strong>
+                    <p>
+                        Procesamiento de vídeo y desarrollo
+                        de los dos métodos de conteo.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Clasificador facial</span>
+                    <strong>Haar Cascade</strong>
+                    <p>
+                        Archivo XML utilizado para
+                        la detección de rostros.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Recursos multimedia</span>
+                    <strong>resources / resultado_final</strong>
+                    <p>
+                        Secuencias de vídeo utilizadas
+                        durante el desarrollo y resultados
+                        de las implementaciones.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Documentacion</span>
+                    <strong>Memoria y presentación</strong>
+                    <p>
+                        Documentación correspondiente
+                        a la práctica final.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollamos dos implementaciones
+                orientadas al seguimiento y conteo
+                de personas mediante técnicas de
+                visión artificial y procesamiento
+                de secuencias de vídeo.
+            </p>
+
+            <p>
+                En la primera implementación trabajamos
+                con la detección y seguimiento de puntos
+                de interés mediante flujo óptico,
+                utilizando el movimiento de las
+                agrupaciones para realizar el conteo
+                de entradas y salidas.
+            </p>
+
+            <p>
+                En la segunda implementación utilizamos
+                técnicas de detección facial y extracción
+                de descriptores para abordar el problema
+                de diferenciación de personas observadas
+                durante una secuencia de vídeo.
+            </p>
+
+            <p>
+                Las dos soluciones nos permitieron trabajar
+                con diferentes enfoques de visión artificial,
+                utilizando tanto información temporal
+                de movimiento como características
+                relacionadas con la apariencia de
+                los elementos detectados.
+            </p>
+
+            <p>
+                Durante el proyecto trabajamos conceptos
+                de procesamiento de vídeo, regiones de
+                interés, flujo óptico, seguimiento de
+                características, detección facial,
+                extracción de descriptores y búsqueda
+                de correspondencias mediante OpenCV.
+            </p>
+        </section>
+
+        <!-- Colaboradores -->
+        <section class="project-section">
+            <h2>Colaboración</h2>
+
+            <p>
+                Práctica desarrollada conjuntamente con
+                <a href="https://www.linkedin.com/in/toni-lázaro-mari-mari-8392a3382/"
+                   target="_blank" rel="noopener noreferrer">
+                    Toni Lázaro Mari
+                </a>.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

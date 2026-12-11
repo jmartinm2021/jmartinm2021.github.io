@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapeado probabilístico mediante LiDAR | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Mapeado probabilístico de entornos mediante LiDAR</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema de exploración autónoma
+                y generación de mapas de ocupación mediante
+                sensores LiDAR y técnicas de estimación probabilística.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>LiDAR</span>
+                <span>Bayes</span>
+                <span>Odometría</span>
+                <span>Occupancy Grid</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/blog-robotica-de-servicios-104a#p5-laser-mapping"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/mapping/mapping_cover.jpg"
+             alt="Mapa probabilístico generado mediante un sensor LiDAR">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Robótica de Servicios</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en la programación de un
+                robot móvil capaz de explorar un almacén y
+                construir progresivamente un mapa del entorno
+                utilizando las mediciones de un sensor LiDAR.
+            </p>
+
+            <p>
+                El sistema representa el espacio mediante una
+                cuadrícula de ocupación, en la que cada celda
+                almacena una probabilidad de contener un obstáculo.
+                Estas probabilidades se actualizan conforme el
+                robot obtiene nuevas mediciones.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar un comportamiento de exploración autónoma.</li>
+                <li>Implementar una máquina de estados finitos para controlar el movimiento.</li>
+                <li>Procesar mediciones procedentes de un sensor LiDAR.</li>
+                <li>Generar un mapa de ocupación probabilístico.</li>
+                <li>Actualizar las probabilidades mediante el teorema de Bayes.</li>
+                <li>Representar gráficamente el mapa generado.</li>
+                <li>Evaluar la influencia de diferentes fuentes de información de pose.</li>
+                <li>Validar el algoritmo en almacenes de diferentes dimensiones.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Exploración autónoma del entorno</h3>
+
+            <p>
+                Organicé el comportamiento del robot mediante
+                una máquina de estados finitos (FSM), encargada
+                de gestionar los desplazamientos y cambios de
+                dirección durante la exploración.
+            </p>
+
+            <p>
+                El movimiento sigue un patrón serpenteante,
+                alternando desplazamientos y giros para recorrer
+                diferentes regiones del almacén.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/mapping/mapping_small_warehouse.png"
+                         alt="Entorno de simulación del almacén pequeño"
+                         loading="lazy">
+                    <figcaption>Almacén pequeño</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/mapping/mapping_big_warehouse.png"
+                         alt="Entorno de simulación del almacén grande"
+                         loading="lazy">
+                    <figcaption>Almacén grande</figcaption>
+                </figure>
+            </div>
+
+            <h3>Procesamiento de mediciones LiDAR</h3>
+
+            <p>
+                Utilicé las mediciones del sensor láser
+                para obtener información sobre la distribución
+                de los obstáculos y las regiones libres del entorno.
+            </p>
+
+            <p>
+                Las observaciones del sensor permiten actualizar
+                el mapa durante el desplazamiento del robot
+                y obtener información para evitar obstáculos.
+            </p>
+
+            <h3>Mapeado probabilístico mediante el teorema de Bayes</h3>
+
+            <p>
+                Cada celda del mapa almacena una probabilidad
+                de ocupación que se actualiza al recibir nuevas
+                observaciones del sensor.
+            </p>
+
+            <p>
+                Realicé la actualización probabilística
+                mediante el teorema de Bayes, combinando la
+                información acumulada previamente con las
+                nuevas mediciones del LiDAR.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>Probabilidad a priori:</strong>
+                    probabilidad de ocupación de una celda
+                    antes de incorporar una nueva medición.
+                </li>
+
+                <li>
+                    <strong>Probabilidad de medida:</strong>
+                    información de ocupación proporcionada
+                    por el sensor LiDAR.
+                </li>
+
+                <li>
+                    <strong>Probabilidad a posteriori:</strong>
+                    probabilidad actualizada tras incorporar
+                    la nueva observación.
+                </li>
+            </ul>
+
+            <h3>Generación del mapa de ocupación</h3>
+
+            <p>
+                Para visualizar el mapa probabilístico, establecí
+                dos umbrales de ocupación que permiten
+                clasificar las celdas en tres categorías.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Espacio libre</span>
+                    <strong>P &lt; 0,3</strong>
+                    <p>Blanco · Valor 255</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Espacio desconocido</span>
+                    <strong>0,3 ≤ P ≤ 0,7</strong>
+                    <p>Gris · Valor 127</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Espacio ocupado</span>
+                    <strong>P &gt; 0,7</strong>
+                    <p>Negro · Valor 0</p>
+                </div>
+            </div>
+
+            <p>
+                Mediante operaciones sobre matrices con NumPy
+                generé máscaras para cada categoría,
+                permitiendo actualizar la representación
+                gráfica del mapa.
+            </p>
+
+            <h3>Evaluación de diferentes fuentes de pose y odometría</h3>
+
+            <p>
+                Realicé pruebas utilizando diferentes
+                fuentes de información sobre la posición y
+                orientación del robot, con el objetivo de
+                observar su influencia sobre el mapa generado.
+            </p>
+
+            <h3>Resolución de situaciones de bloqueo</h3>
+
+            <p>
+                Durante las pruebas identifiqué situaciones
+                en las que el robot repetía continuamente
+                una misma trayectoria, quedando atrapado
+                en un ciclo cerrado de movimiento.
+            </p>
+
+            <p>
+                Para resolver este problema, introduje
+                desplazamientos de longitud pseudoaleatoria
+                comprendida entre 0,4 y 2 metros, reduciendo
+                la repetición de trayectorias y favoreciendo
+                la exploración de nuevas regiones.
+            </p>
+        </section>
+
+        <!-- Resultados experimentales -->
+        <section class="project-section">
+            <h2>Resultados experimentales</h2>
+
+            <h3>Mapeado del almacén pequeño</h3>
+
+            <p>
+                Comparé visualmente los mapas obtenidos
+                utilizando diferentes fuentes de información
+                de pose y odometría.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/mapping/mapping_Pose3D.png"
+                         alt="Mapa generado utilizando getPose3d"
+                         loading="lazy">
+                    <figcaption>Resultado mediante getPose3d()</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/mapping/mapping_Odom.png"
+                         alt="Mapa generado utilizando getOdom"
+                         loading="lazy">
+                    <figcaption>Resultado mediante getOdom()</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/mapping/mapping_odom2.png"
+                         alt="Mapa generado utilizando getOdom2"
+                         loading="lazy">
+                    <figcaption>Resultado mediante getOdom2()</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/mapping/mapping_Odom3.png"
+                         alt="Mapa generado utilizando getOdom3"
+                         loading="lazy">
+                    <figcaption>Resultado mediante getOdom3()</figcaption>
+                </figure>
+            </div>
+
+            <h3>Mapeado del almacén grande</h3>
+
+            <p>
+                Realicé una prueba de larga duración para evaluar el
+                comportamiento del algoritmo en un entorno
+                de mayores dimensiones.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/mapping/mapping_big.png"
+                         alt="Mapa del almacén grande tras 100 minutos de exploración"
+                         loading="lazy">
+                    <figcaption>Mapa generado tras 100 minutos de exploración</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Demostraciones en video -->
+        <section class="project-section">
+            <h2>Demostraciones en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/mapping/mapping_mini_small.webp">
+                        <source src="../assets/videos/mapping/mapping_small.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Exploración del almacén pequeño</figcaption>
+                </figure>
+
+                <figure>
+                    <video class="project-video" controls preload="none" poster="../assets/images/projects/mapping/mapping_mini_big.jpg">
+                        <source src="../assets/videos/mapping/mapping_big.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>Exploración del almacén grande.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé un sistema de exploración
+                autónoma capaz de generar progresivamente
+                una representación probabilística del entorno
+                mediante mediciones LiDAR.
+            </p>
+
+            <p>
+                Las pruebas que realicé en diferentes almacenes
+                me permitieron estudiar el comportamiento del
+                algoritmo y observar la influencia de las
+                fuentes de información de pose sobre los
+                mapas obtenidos.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos
+                de robótica probabilística, procesamiento
+                de sensores, mapas de ocupación, odometría
+                y programación de comportamientos autónomos.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

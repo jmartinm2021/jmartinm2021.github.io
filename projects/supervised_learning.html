@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificación supervisada y reducción de dimensionalidad | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Clasificación supervisada y reducción de dimensionalidad mediante Machine Learning</h1>
+
+            <p class="page-description">
+                Implementación y evaluación de algoritmos de aprendizaje
+                supervisado mediante Python, aplicando regresión logística,
+                árboles de decisión, K-Nearest Neighbors, análisis de
+                componentes principales y técnicas de selección
+                de características.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>Scikit-learn</span>
+                <span>PCA</span>
+                <span>KNN</span>
+                <span>Decision Tree</span>   
+            </div>
+
+            <!-- Enlace al repositorio pendiente de publicacion -->
+            <div class="project-links">
+                <a class="repository-link"
+                   href="https://github.com/jmartinm2021/supervised_learning.git"
+                   target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                         fill="currentColor">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55C20.72 21.38 24 17.08 24 12 24 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/supervised_learning/supervised_cover.jpg"
+             alt="Clasificación supervisada y análisis de características mediante aprendizaje automático">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Aprendizaje automático</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en la aplicación de
+                diferentes algoritmos de aprendizaje supervisado
+                sobre un conjunto de datos formado por
+                5000 muestras, nueve características
+                numéricas y cinco clases.
+            </p>
+
+            <p>
+                El desarrollo se organiza en cuatro ejercicios
+                independientes que abordan el análisis inicial
+                de los datos, la clasificación mediante
+                regresión logística, los árboles de decisión
+                y el algoritmo K-Nearest Neighbors.
+            </p>
+
+            <p>
+                También se estudian diferentes técnicas
+                relacionadas con la reducción de dimensionalidad
+                y la selección de características, utilizando
+                regularización L1, análisis de componentes
+                principales y selección secuencial de variables.
+            </p>
+
+            <p>
+                Los modelos se evalúan mediante la exactitud
+                de clasificación obtenida sobre los conjuntos
+                de entrenamiento y prueba.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Realizar un análisis descriptivo de un conjunto de datos.</li>
+                <li>Estudiar la correlación entre las características de entrada.</li>
+                <li>Separar los datos en conjuntos de entrenamiento y prueba.</li>
+                <li>Aplicar técnicas de estandarización de características.</li>
+                <li>Implementar un clasificador mediante regresión logística.</li>
+                <li>Analizar los coeficientes obtenidos mediante regularización L1.</li>
+                <li>Aplicar el análisis de componentes principales (PCA).</li>
+                <li>Implementar y representar gráficamente un árbol de decisión.</li>
+                <li>Realizar clasificaciones mediante K-Nearest Neighbors.</li>
+                <li>Aplicar técnicas de selección secuencial de características.</li>
+                <li>Evaluar la exactitud de clasificación de los modelos.</li>
+                <li>Estudiar el comportamiento de KNN al reducir el número de características.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Bibliotecas utilizadas</h3>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Tratamiento de datos</span>
+                    <strong>Pandas</strong>
+                    <p>
+                        Carga de datos, selección de columnas,
+                        análisis descriptivo y correlaciones.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Operaciones numéricas</span>
+                    <strong>NumPy</strong>
+                    <p>
+                        Procesamiento matricial y cálculo
+                        de valores y vectores propios.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Aprendizaje automático</span>
+                    <strong>Scikit-learn</strong>
+                    <p>
+                        Preprocesamiento, clasificación,
+                        reducción de dimensionalidad y
+                        evaluación de modelos.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Visualización</span>
+                    <strong>Matplotlib</strong>
+                    <p>
+                        Representación de la varianza explicada
+                        y de la estructura del árbol de decisión.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Ejercicio 1: análisis del conjunto de datos</h3>
+
+            <p>
+                Cargué el archivo dataset.csv mediante Pandas
+                y separé las características de entrada
+                de la variable objetivo, identificada
+                mediante la columna target.
+            </p>
+
+            <pre><code>df = pd.read_csv("dataset.csv")
+
+X = df.drop(columns=["target"])
+y = df["target"]</code></pre>
+
+            <p>
+                Utilicé NumPy para identificar las diferentes
+                clases presentes en el conjunto de datos
+                y obtuve el número de características
+                disponibles para realizar la clasificación.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Conjunto de datos</span>
+                    <strong>dataset.csv</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Número de muestras</span>
+                    <strong>5000</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Características de entrada</span>
+                    <strong>9</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Número de clases</span>
+                    <strong>5</strong>
+                    <p>Clases 1, 2, 3, 4 y 5.</p>
+                </div>
+            </div>
+
+            <h3>Análisis estadístico descriptivo</h3>
+
+            <p>
+                Realicé un análisis descriptivo de las
+                nueve características mediante el método
+                describe() de Pandas.
+            </p>
+
+            <pre><code>X.describe()</code></pre>
+
+            <p>
+                Este análisis permite obtener información
+                sobre la distribución de las variables
+                antes de realizar el entrenamiento
+                de los modelos.
+            </p>
+
+            <ul class="responsibilities">
+                <li>Número de muestras.</li>
+                <li>Media aritmética.</li>
+                <li>Desviación estándar.</li>
+                <li>Valor mínimo y máximo.</li>
+                <li>Primer y tercer cuartil.</li>
+                <li>Mediana.</li>
+            </ul>
+
+            <h3>Análisis de correlación entre características</h3>
+
+            <p>
+                Calculé la matriz de correlación entre
+                las características del conjunto de datos,
+                utilizando los valores absolutos de
+                los coeficientes obtenidos.
+            </p>
+
+            <pre><code>X.corr().abs()</code></pre>
+
+            <p>
+                La matriz permite identificar variables
+                que presentan una mayor relación lineal
+                entre sí y analizar posibles redundancias
+                dentro del conjunto de características.
+            </p>
+
+            <p>
+                Entre los resultados obtenidos destaca
+                la correlación entre feature_3 y feature_8,
+                cuyo coeficiente absoluto presenta
+                un valor aproximado de 0,7864.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>feature_3 / feature_8</span>
+                    <strong>0,7864</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>feature_6 / feature_7</span>
+                    <strong>0,6266</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>feature_3 / feature_6</span>
+                    <strong>0,6135</strong>
+                </div>
+            </div>
+
+            <h3>Ejercicio 2: clasificación mediante regresión logística</h3>
+
+            <p>
+                Implementé un modelo de regresión logística
+                para abordar el problema de clasificación
+                multiclase utilizando las nueve
+                características del conjunto de datos.
+            </p>
+
+            <p>
+                Dividí las muestras en conjuntos de
+                entrenamiento y prueba mediante
+                train_test_split(), reservando el 20 %
+                de los datos para evaluar el modelo.
+            </p>
+
+            <pre><code>X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=1,
+    stratify=y
+)</code></pre>
+
+            <p>
+                Utilicé una partición estratificada
+                respecto a la variable objetivo para
+                conservar la proporción de las clases
+                en ambos conjuntos.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Entrenamiento</span>
+                    <strong>80 %</strong>
+                    <p>4000 muestras.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Prueba</span>
+                    <strong>20 %</strong>
+                    <p>1000 muestras.</p>
+                </div>
+            </div>
+
+            <h3>Estandarización de características</h3>
+
+            <p>
+                Apliqué una transformación mediante
+                StandardScaler para estandarizar
+                las características de entrada.
+            </p>
+
+            <p>
+                Ajusté el escalador utilizando exclusivamente
+                las muestras del conjunto de entrenamiento
+                y posteriormente apliqué la transformación
+                sobre ambos conjuntos.
+            </p>
+
+            <pre><code>sc = StandardScaler()
+
+sc.fit(X_train)
+
+X_train_std = sc.transform(X_train)
+X_test_std = sc.transform(X_test)</code></pre>
+
+            <h3>Configuración y entrenamiento del clasificador</h3>
+
+            <p>
+                Configuré el modelo mediante la clase
+                LogisticRegression de Scikit-learn,
+                utilizando el optimizador L-BFGS
+                y una estrategia de clasificación
+                multiclase One-vs-Rest.
+            </p>
+
+            <pre><code>lr = LogisticRegression(
+    C=10,
+    solver='lbfgs',
+    multi_class='ovr'
+)
+
+lr.fit(X_train_std, y_train)</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Modelo</span>
+                    <strong>Regresión logística</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Parámetro de regularización C</span>
+                    <strong>10</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Optimizador</span>
+                    <strong>L-BFGS</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Estrategia multiclase</span>
+                    <strong>One-vs-Rest</strong>
+                </div>
+            </div>
+
+            <p>
+                Una vez entrenado el modelo, obtuve las
+                predicciones correspondientes a los conjuntos
+                de entrenamiento y prueba y calculé
+                la exactitud de clasificación mediante
+                accuracy_score().
+            </p>
+
+            <pre><code>y_pred = lr.predict(X_test_std)
+
+print('Accuracy: %.3f' %
+      accuracy_score(y_test, y_pred))</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Exactitud de entrenamiento</span>
+                    <strong>90,1 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Exactitud de prueba</span>
+                    <strong>90,5 %</strong>
+                </div>
+            </div>
+
+            <h3>Regularización L1</h3>
+
+            <p>
+                Implementé una segunda configuración
+                del modelo de regresión logística
+                utilizando regularización L1.
+            </p>
+
+            <p>
+                Esta técnica permite obtener modelos
+                con determinados coeficientes iguales
+                a cero, facilitando el análisis de
+                las características utilizadas durante
+                la clasificación.
+            </p>
+
+            <pre><code>lr = LogisticRegression(
+    penalty='l1',
+    C=1,
+    solver='liblinear',
+    multi_class='ovr'
+)
+
+lr.fit(X_train_std, y_train)
+
+lr.coef_</code></pre>
+
+            <p>
+                Analicé los coeficientes obtenidos tras
+                el entrenamiento para las cinco clases
+                del problema.
+            </p>
+
+            <p>
+                En los resultados almacenados, la
+                característica feature_3 presenta
+                un coeficiente igual a cero para
+                los cinco clasificadores.
+            </p>
+
+            <h3>Análisis de componentes principales (PCA)</h3>
+
+            <p>
+                Apliqué el análisis de componentes
+                principales sobre el conjunto de
+                entrenamiento previamente estandarizado
+                para estudiar la distribución de
+                la información entre las diferentes
+                componentes.
+            </p>
+
+            <pre><code>pca = PCA(n_components=None)
+
+X_train_pca = pca.fit_transform(X_train_std)</code></pre>
+
+            <p>
+                Calculé la matriz de covarianza de los
+                datos transformados y obtuve sus valores
+                y vectores propios mediante NumPy.
+            </p>
+
+            <pre><code>cov_mat = np.cov(X_train_pca.T)
+
+eigen_vals, eigen_vecs = np.linalg.eig(cov_mat)</code></pre>
+
+            <p>
+                A partir de los valores propios calculé
+                la proporción de varianza explicada
+                individualmente por cada componente
+                y la varianza acumulada.
+            </p>
+
+            <pre><code>tot = sum(eigen_vals)
+
+var_exp = [
+    i / tot
+    for i in sorted(eigen_vals, reverse=True)
+]
+
+cum_var_exp = np.cumsum(var_exp)</code></pre>
+
+            <p>
+                Representé los resultados mediante
+                una gráfica de barras para la varianza
+                individual y una línea escalonada
+                para la varianza acumulada.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/supervised_learning/supervised_pca.png"
+                         alt="Varianza individual y acumulada explicada mediante PCA"
+                         loading="lazy">
+                    <figcaption>
+                        Varianza explicada individual y acumulada
+                        de las componentes principales
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Primera componente</span>
+                    <strong>36,61 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Segunda componente</span>
+                    <strong>16,68 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Tercera componente</span>
+                    <strong>13,98 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Cuarta componente</span>
+                    <strong>11,09 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Quinta componente</span>
+                    <strong>9,66 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Varianza acumulada de las cinco primeras</span>
+                    <strong>88,03 %</strong>
+                </div>
+            </div>
+
+            <p>
+                Los resultados muestran que las cinco
+                primeras componentes principales concentran
+                aproximadamente el 88 % de la varianza
+                del conjunto de entrenamiento.
+            </p>
+
+            <h3>Ejercicio 3: clasificación mediante árboles de decisión</h3>
+
+            <p>
+                Implementé un segundo algoritmo de
+                clasificación supervisada mediante
+                árboles de decisión, utilizando la clase
+                DecisionTreeClassifier de Scikit-learn.
+            </p>
+
+            <p>
+                Para este ejercicio utilicé una división
+                estratificada del conjunto de datos,
+                reservando el 30 % de las muestras
+                para la evaluación del modelo.
+            </p>
+
+            <pre><code>X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.3,
+    random_state=1,
+    stratify=y
+)</code></pre>
+
+            <p>
+                Configuré el árbol utilizando la entropía
+                como criterio de división de los nodos
+                y establecí una profundidad máxima de ocho.
+            </p>
+
+            <pre><code>tree_model = DecisionTreeClassifier(
+    criterion='entropy',
+    max_depth=8,
+    random_state=1
+)
+
+tree_model.fit(X_train, y_train)</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Criterio de división</span>
+                    <strong>Entropía</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Profundidad máxima</span>
+                    <strong>8</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Entrenamiento</span>
+                    <strong>70 %</strong>
+                    <p>3500 muestras.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Prueba</span>
+                    <strong>30 %</strong>
+                    <p>1500 muestras.</p>
+                </div>
+            </div>
+
+            <h3>Evaluación del árbol de decisión</h3>
+
+            <p>
+                Realicé predicciones sobre los conjuntos
+                de entrenamiento y prueba para obtener
+                la exactitud de clasificación del modelo.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Exactitud de entrenamiento</span>
+                    <strong>92,7 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Exactitud de prueba</span>
+                    <strong>87,7 %</strong>
+                </div>
+            </div>
+
+            <h3>Representación gráfica del árbol</h3>
+
+            <p>
+                Utilicé la función plot_tree() para
+                representar gráficamente la estructura
+                del árbol de decisión obtenido durante
+                el entrenamiento.
+            </p>
+
+            <p>
+                La representación permite visualizar
+                las condiciones de división de los nodos,
+                las características utilizadas y la
+                distribución de las muestras entre
+                las diferentes clases.
+            </p>
+
+            <pre><code>plt.figure(figsize=(20,10))
+
+tree.plot_tree(
+    tree_model,
+    feature_names=feature_names,
+    filled=True,
+    fontsize=10
+)
+
+plt.show()</code></pre>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/supervised_learning/supervised_tree.png"
+                         alt="Árbol de decisión obtenido durante el entrenamiento"
+                         loading="lazy">
+                    <figcaption>
+                        Representación gráfica del árbol de decisión
+                        entrenado mediante el criterio de entropía
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Clasificación de una nueva muestra</h3>
+
+            <p>
+                Utilicé el modelo entrenado para realizar
+                la clasificación de una muestra formada
+                por nueve valores correspondientes a las
+                características del conjunto de datos.
+            </p>
+
+            <pre><code>sample = [
+    1.49, 1.16, -3.79,
+    2.09, -2.11, 0.77,
+    2.28, 2.43, -2.32
+]
+
+sample = np.array(sample).reshape(1, -1)
+
+y_pred = tree_model.predict(sample)
+
+print(y_pred)</code></pre>
+
+            <p>
+                El resultado obtenido mediante el árbol
+                de decisión corresponde a la clase 4.
+            </p>
+
+            <h3>Ejercicio 4: clasificación mediante K-Nearest Neighbors</h3>
+
+            <p>
+                Implementé el algoritmo K-Nearest Neighbors
+                para realizar la clasificación de las
+                muestras a partir de sus vecinos
+                más próximos.
+            </p>
+
+            <p>
+                Utilicé una división estratificada
+                del conjunto de datos, reservando
+                el 20 % de las muestras para prueba
+                y aplicando StandardScaler sobre
+                las características de entrada.
+            </p>
+
+            <p>
+                Configuré el modelo utilizando siete
+                vecinos y la distancia de Minkowski
+                con el parámetro p igual a dos,
+                correspondiente a la distancia euclídea.
+            </p>
+
+            <pre><code>knn = KNeighborsClassifier(
+    n_neighbors=7,
+    p=2,
+    metric='minkowski'
+)
+
+knn.fit(X_train_std, y_train)</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Número de vecinos</span>
+                    <strong>7</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Métrica de distancia</span>
+                    <strong>Euclídea</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Características utilizadas</span>
+                    <strong>9</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Datos destinados a prueba</span>
+                    <strong>20 %</strong>
+                </div>
+            </div>
+
+            <h3>Evaluación del modelo KNN</h3>
+
+            <p>
+                Evalué el modelo utilizando las nueve
+                características originales del conjunto
+                de datos y calculé la exactitud de
+                clasificación sobre los conjuntos
+                de entrenamiento y prueba.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Exactitud de entrenamiento</span>
+                    <strong>91,3 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Exactitud de prueba</span>
+                    <strong>91,7 %</strong>
+                </div>
+            </div>
+
+            <h3>Selección secuencial de características</h3>
+
+            <p>
+                Utilicé SequentialFeatureSelector de
+                Scikit-learn para seleccionar un
+                subconjunto de cinco características
+                a partir de las nueve variables
+                originales.
+            </p>
+
+            <p>
+                El proceso de selección se realiza
+                utilizando el clasificador KNN como
+                estimador para evaluar los diferentes
+                subconjuntos de características.
+            </p>
+
+            <pre><code>sfs = SequentialFeatureSelector(
+    knn,
+    n_features_to_select=5
+)
+
+sfs.fit(X, y)
+
+sfs.get_support()</code></pre>
+
+            <p>
+                El resultado obtenido identifica las
+                características seleccionadas mediante
+                un vector de valores booleanos.
+            </p>
+
+            <pre><code>[False, False, False, True, True,
+ False, True, True, True]</code></pre>
+
+            <p>
+                Las cinco características seleccionadas
+                en el ejercicio son:
+            </p>
+
+            <ul class="responsibilities">
+                <li>feature_4</li>
+                <li>feature_5</li>
+                <li>feature_7</li>
+                <li>feature_8</li>
+                <li>feature_9</li>
+            </ul>
+
+            <h3>Entrenamiento con un conjunto reducido de características</h3>
+
+            <p>
+                A partir de los resultados de la selección
+                secuencial, construí un nuevo conjunto
+                de datos utilizando únicamente las
+                cinco características seleccionadas.
+            </p>
+
+            <pre><code>selected_columns = [3, 4, 6, 7, 8]
+
+X = df.iloc[:, selected_columns]</code></pre>
+
+            <p>
+                Repetí el proceso de división de los datos,
+                estandarización y entrenamiento del
+                clasificador, manteniendo la configuración
+                de siete vecinos y la distancia euclídea.
+            </p>
+
+            <p>
+                El objetivo de esta segunda implementación
+                consiste en estudiar el comportamiento
+                del modelo al reducir el número de
+                características disponibles para realizar
+                la clasificación.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Características originales</span>
+                    <strong>9</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Características seleccionadas</span>
+                    <strong>5</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Reducción de características</span>
+                    <strong>44,44 %</strong>
+                </div>
+            </div>
+
+            <h3>Resultados de KNN con selección de características</h3>
+
+            <p>
+                Tras entrenar el clasificador con el
+                conjunto reducido de características,
+                obtuve los siguientes resultados
+                de exactitud de clasificación.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Exactitud de entrenamiento</span>
+                    <strong>91,1 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Exactitud de prueba</span>
+                    <strong>91,5 %</strong>
+                </div>
+            </div>
+
+            <p>
+                En los resultados registrados, la reducción
+                de nueve a cinco características supone
+                una disminución de 0,2 puntos porcentuales
+                en la exactitud de clasificación sobre
+                el conjunto de prueba.
+            </p>
+
+            <p>
+                La selección de características se realizó
+                sobre el conjunto completo de datos antes
+                de efectuar la partición de entrenamiento
+                y prueba, por lo que estos resultados
+                deben interpretarse teniendo en cuenta
+                dicha limitación metodológica.
+            </p>
+
+            <h3>Organización del código</h3>
+
+            <p>
+                Organicé el desarrollo mediante cuatro
+                notebooks independientes, separando
+                el análisis de los datos y las
+                diferentes técnicas de clasificación.
+            </p>
+
+            <pre><code>supervised_learning/
+├── answer1.ipynb
+├── answer2.ipynb
+├── answer3.ipynb
+├── answer4.ipynb
+└── dataset.csv</code></pre>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Análisis de datos</span>
+                    <strong>answer1.ipynb</strong>
+                    <p>
+                        Análisis descriptivo y matriz
+                        de correlación.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Regresión logística y PCA</span>
+                    <strong>answer2.ipynb</strong>
+                    <p>
+                        Clasificación, regularización L1
+                        y análisis de componentes principales.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Árboles de decisión</span>
+                    <strong>answer3.ipynb</strong>
+                    <p>
+                        Entrenamiento, evaluación y
+                        representación gráfica del árbol.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>KNN y selección de características</span>
+                    <strong>answer4.ipynb</strong>
+                    <p>
+                        Clasificación mediante vecinos
+                        próximos y reducción del número
+                        de características.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Implementé diferentes algoritmos de
+                clasificación supervisada sobre un
+                conjunto de datos formado por
+                5000 muestras y cinco clases.
+            </p>
+
+            <p>
+                Los resultados registrados en los
+                notebooks durante la evaluación de
+                los clasificadores fueron los siguientes:
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Regresión logística</span>
+                    <strong>90,5 %</strong>
+                    <p>Exactitud de prueba.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Árbol de decisión</span>
+                    <strong>87,7 %</strong>
+                    <p>Exactitud de prueba.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>KNN</span>
+                    <strong>91,7 %</strong>
+                    <p>Exactitud de prueba.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>KNN con selección de características</span>
+                    <strong>91,5 %</strong>
+                    <p>Exactitud de prueba.</p>
+                </div>
+            </div>
+
+            <p>
+                Los resultados corresponden a las
+                configuraciones utilizadas en cada
+                ejercicio. El árbol de decisión
+                utiliza una proporción diferente
+                de muestras de entrenamiento
+                y prueba respecto a los otros modelos.
+            </p>
+
+            <p>
+                Mediante el análisis de componentes
+                principales estudié la distribución
+                de la varianza entre las diferentes
+                componentes, observando que las cinco
+                primeras concentran aproximadamente
+                el 88 % de la varianza.
+            </p>
+
+            <p>
+                También analicé el comportamiento del
+                clasificador KNN utilizando un conjunto
+                reducido de características, obteniendo
+                resultados de exactitud próximos a
+                los registrados con las nueve variables
+                originales.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos
+                de análisis de datos, aprendizaje
+                supervisado, clasificación multiclase,
+                regularización, reducción de dimensionalidad,
+                selección de características y evaluación
+                de modelos de aprendizaje automático.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

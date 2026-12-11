@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dron de búsqueda y rescate | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Dron autónomo para operaciones de búsqueda y rescate</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema de búsqueda aérea autónoma
+                para la detección y localización de personas en
+                el mar mediante planificación de cobertura,
+                posicionamiento GPS y visión artificial.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>OpenCV</span>
+                <span>GPS</span>
+                <span>Haar Cascade</span>
+                <span>UAV</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://dev.to/notlongas/blog-robotica-de-servicios-104a#p2-rescue-people"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+                    </svg>
+                    Leer documentación técnica en inglés
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/rescue/rescue_cover.png"
+             alt="Dron autónomo para operaciones de búsqueda y rescate">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Robótica de Servicios</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto consiste en la programación de un vehículo
+                aéreo no tripulado (UAV) para realizar una misión
+                autónoma de búsqueda de personas en el mar.
+            </p>
+
+            <p>
+                El dron debe desplazarse desde su base hasta una
+                zona de rescate, explorar sistemáticamente el área,
+                detectar personas mediante su cámara y registrar
+                sus coordenadas para facilitar una posterior
+                operación de rescate.
+            </p>
+
+            <p>
+                Una vez completada la exploración, el dron regresa
+                automáticamente a su base y realiza el aterrizaje.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar un comportamiento autónomo para un vehículo aéreo no tripulado.</li>
+                <li>Realizar conversiones entre coordenadas GPS, UTM y coordenadas locales.</li>
+                <li>Determinar experimentalmente el campo de visión de la cámara.</li>
+                <li>Planificar una trayectoria de cobertura de la zona de búsqueda.</li>
+                <li>Implementar una máquina de estados finitos para gestionar la misión.</li>
+                <li>Detectar rostros mediante técnicas de visión artificial.</li>
+                <li>Estimar y registrar las coordenadas de las personas detectadas.</li>
+                <li>Implementar un sistema de filtrado de detecciones duplicadas.</li>
+                <li>Automatizar el regreso a la base y el aterrizaje.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Transformación de coordenadas GPS y UTM</h3>
+
+            <p>
+                Convertí las coordenadas geográficas GPS
+                de la base y de la zona de rescate al sistema
+                Universal Transverse Mercator (UTM).
+            </p>
+
+            <p>
+                A partir de estas coordenadas establecí un
+                sistema de referencia local, situando la base
+                del dron en el origen (0, 0) y expresando
+                la posición de la zona de rescate respecto
+                a dicho punto.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/rescue/recue_map.png"
+                         alt="Transformación de coordenadas globales a locales"
+                         loading="lazy">
+                    <figcaption>
+                        Representación de las coordenadas globales
+                        y locales de la base y la zona de rescate
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Determinación del campo de visión de la cámara</h3>
+
+            <p>
+                Estimé experimentalmente el campo de visión
+                (Field of View, FOV) de la cámara del dron
+                mediante desplazamientos a una altura constante
+                de 5 metros, utilizando la base como referencia
+                visual.
+            </p>
+
+            <p>
+                A esta altura, la superficie observada por la
+                cámara presenta unas dimensiones aproximadas
+                de 5,5 × 4,3 metros.
+            </p>
+
+            <p>
+                Estas dimensiones permiten determinar la separación
+                entre los puntos de exploración y establecer
+                un margen de solapamiento entre las regiones
+                observadas.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/rescue/recue_camera_fov.jpeg"
+                         alt="Campo de visión de la cámara a una altura de 5 metros"
+                         loading="lazy">
+                    <figcaption>
+                        Determinación experimental de la superficie
+                        observada por la cámara
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Planificación de cobertura aérea</h3>
+
+            <p>
+                Definí una zona de búsqueda alrededor
+                de las coordenadas de rescate y generé
+                un conjunto de puntos de paso que permiten
+                explorar sistemáticamente dicha superficie.
+            </p>
+
+            <p>
+                Establecí la separación entre puntos en
+                el 80 % de las dimensiones de la superficie
+                observada por la cámara, introduciendo un
+                margen de solapamiento para reducir el riesgo
+                de dejar zonas sin inspeccionar.
+            </p>
+
+            <p>
+                Organicé el recorrido mediante una sucesión
+                de desplazamientos longitudinales y transiciones
+                entre columnas de puntos, permitiendo cubrir
+                la región de búsqueda de manera sistemática.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/rescue/rescue_route.png"
+                         alt="Trayectoria planificada sobre la zona de rescate"
+                         loading="lazy">
+                    <figcaption>
+                        Planificación de los puntos de paso
+                        para la cobertura de la zona de búsqueda
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Máquina de estados finitos</h3>
+
+            <p>
+                Organicé el comportamiento autónomo del dron
+                mediante una máquina de estados finitos (FSM),
+                encargada de gestionar las diferentes etapas
+                de la misión.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>Despegue y aproximación:</strong>
+                    despegue automático y desplazamiento hasta
+                    la zona de rescate mediante control de posición.
+                </li>
+
+                <li>
+                    <strong>Detección:</strong> procesamiento
+                    de las imágenes capturadas por la cámara
+                    para identificar los rostros de las personas.
+                </li>
+
+                <li>
+                    <strong>Selección del siguiente objetivo:</strong>
+                    desplazamiento hasta el siguiente punto
+                    de la trayectoria planificada.
+                </li>
+
+                <li>
+                    <strong>Regreso a la base:</strong> retorno
+                    automático al punto de partida y aterrizaje
+                    tras completar la exploración.
+                </li>
+            </ul>
+
+            <h3>Detección de personas mediante visión artificial</h3>
+
+            <p>
+                Utilicé OpenCV y un clasificador
+                Haar Cascade para detectar rostros en las
+                imágenes obtenidas por la cámara del dron.
+            </p>
+
+            <p>
+                Ajusté los parámetros del detector para
+                identificar rostros de pequeñas dimensiones,
+                teniendo en cuenta la distancia entre
+                el dron y las personas observadas.
+            </p>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/rescue/rescue_face_detection.gif"
+                         alt="Proceso de detección facial mediante Haar Cascade"
+                         loading="lazy">
+                    <figcaption>
+                        Demostración del algoritmo de detección facial
+                        mediante visión artificial
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>Localización de las personas detectadas</h3>
+
+            <p>
+                Estimé las coordenadas locales de las
+                personas detectadas utilizando la posición
+                del dron, la ubicación del rostro en la imagen
+                y las características del campo de visión
+                de la cámara.
+            </p>
+
+            <p>
+                Las coordenadas obtenidas se almacenan para
+                registrar la ubicación de las personas
+                identificadas durante la misión.
+            </p>
+
+            <h3>Filtrado de detecciones duplicadas</h3>
+
+            <p>
+                Implementé un filtro basado en la
+                distancia euclídea entre las coordenadas
+                de una nueva detección y las correspondientes
+                a personas previamente identificadas.
+            </p>
+
+            <p>
+                Cuando la distancia es inferior a un umbral
+                establecido, la detección se considera
+                duplicada y se descarta, evitando registrar
+                varias veces a una misma persona.
+            </p>
+
+            <h3>Control de posición y regreso automático</h3>
+
+            <p>
+                Utilicé comandos de posición para que el dron
+                alcanzara los puntos de paso de la trayectoria,
+                manteniendo una altura de vuelo de 5 metros
+                durante la búsqueda.
+            </p>
+
+            <p>
+                Una vez completado el recorrido, el dron
+                se desplaza hasta las coordenadas de su base
+                y ejecuta la maniobra de aterrizaje.
+            </p>
+        </section>
+
+        <!-- Demostracion en video -->
+        <section class="project-section">
+            <h2>Demostración en vídeo</h2>
+
+            <div class="project-videos">
+                <figure>
+                    <video class="project-video" controls preload="none"
+                           poster="../assets/images/projects/rescue/rescue_mini.webp">
+                        <source src="../assets/videos/rescue/rescue_video.mp4"
+                                type="video/mp4">
+                        Tu navegador no permite reproducir este vídeo.
+                    </video>
+                    <figcaption>
+                        Misión autónoma de búsqueda y rescate marítimo
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé un sistema autónomo de búsqueda
+                aérea que integra la planificación de cobertura,
+                el control de posición, la detección facial
+                y el registro de las coordenadas de las
+                personas identificadas.
+            </p>
+
+            <p>
+                La implementación me permitió abordar las diferentes
+                etapas de una misión de búsqueda, desde el
+                despegue y la aproximación a la zona de interés
+                hasta la exploración y el retorno automático
+                a la base.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos
+                de robótica aérea, navegación autónoma,
+                sistemas de coordenadas geográficas,
+                planificación de trayectorias, visión artificial
+                y programación de comportamientos autónomos.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

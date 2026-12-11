@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema cliente-servidor concurrente | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catálogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentación del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Sistema cliente-servidor concurrente con gestión de lectores y escritores</h1>
+
+            <p class="page-description">
+                Sistema cliente-servidor en C mediante sockets TCP y programación multihilo para abordar el
+                problema de los lectores y escritores.
+            </p>
+
+            <div class="tags">
+                <span>C</span>
+                <span>Sockets TCP</span>
+                <span>POSIX Threads</span>
+                <span>Mutex</span>
+                <span>Semáforos</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://github.com/jmartinm2021/Sistema-cliente-servido.git"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/clientserver/client_server_cover.jpg"
+             alt="Imagen representativa de un sistema de comunicaciones cliente-servidor">
+
+        <!-- Información general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Sistemas Distribuidos</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripción -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto aborda el problema clásico de los lectores y escritores mediante una arquitectura
+                cliente-servidor basada en TCP.
+            </p>
+
+            <p>
+                El servidor gestiona un contador persistente compartido: los lectores consultan su valor y los
+                escritores lo incrementan.
+            </p>
+
+            <p>
+                El desafío consiste en coordinar el acceso concurrente mediante mecanismos de sincronización y
+                políticas de prioridad, midiendo los tiempos de espera de las operaciones.
+            </p>
+
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Desarrollar un sistema cliente-servidor en C mediante sockets TCP y POSIX Threads.</li>
+                <li>Resolver el acceso concurrente de lectores y escritores mediante mutex, semáforos y variables de condición.</li>
+                <li>Implementar y estudiar políticas de prioridad y ratios de acceso.</li>
+                <li>Gestionar la persistencia del recurso compartido mediante ficheros.</li>
+                <li>Medir los tiempos de espera de las operaciones concurrentes.</li>
+                <li>Configurar ambos procesos mediante argumentos de línea de comandos.</li>
+            </ul>
+        </section>
+
+        <!-- Arquitectura -->
+        <section class="project-section">
+            <h2>Arquitectura del sistema</h2>
+
+            <p>
+                Dividí el sistema en dos aplicaciones independientes, un cliente y un servidor, que pueden
+                ejecutarse en una misma máquina o en equipos conectados en red.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Aplicación cliente</span>
+                    <strong>client</strong>
+                    <p>
+                        Generación de solicitudes de lectura o escritura mediante múltiples hilos y conexiones TCP
+                        independientes.
+                    </p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Aplicación servidor</span>
+                    <strong>server</strong>
+                    <p>Recepción de conexiones, procesamiento de solicitudes y gestión concurrente del recurso compartido.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Implementación común</span>
+                    <strong>stub.c</strong>
+                    <p>Funciones de comunicación, sincronización, tratamiento de solicitudes y acceso al fichero.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Interfaz común</span>
+                    <strong>stub.h</strong>
+                    <p>Definición de estructuras, constantes, tipos de operaciones y prototipos de las funciones.</p>
+                </div>
+            </div>
+
+            <h3>Organización funcional</h3>
+
+            <pre><code>Clientes lectores       Clientes escritores
+        │                        │
+        └───────────┬────────────┘
+                    │
+                Sockets TCP
+                    │
+                    ▼
+              Servidor TCP
+                    │
+           Gestión de conexiones
+                    │
+          Hilos de procesamiento
+                    │
+         Mecanismos de sincronización
+                    │
+           Políticas de prioridad
+                    │
+                    ▼
+            Recurso compartido
+                    │
+           server_output.txt</code></pre>
+
+        </section>
+
+        <!-- Comunicaciones TCP -->
+        <section class="project-section">
+            <h2>Comunicaciones mediante sockets TCP</h2>
+
+            <p>
+                Implementé la comunicación mediante sockets TCP sobre IPv4 utilizando las interfaces de Linux.
+            </p>
+
+            <h3>Implementación del servidor</h3>
+
+            <p>
+                El servidor escucha en el puerto indicado y crea un hilo por conexión para procesar la solicitud y
+                enviar la respuesta.
+            </p>
+
+            <p>
+                Utilicé socket(), bind(), listen() y accept() para gestionar las conexiones,
+                recv() y send() para intercambiar datos y close() para cerrarlas.
+            </p>
+
+            <h3>Implementación del cliente</h3>
+
+            <p>
+                El cliente recibe la IP, el puerto, el tipo de operación y el número de hilos como argumentos.
+            </p>
+
+            <p>
+                Cada hilo establece una conexión independiente, envía su solicitud, recibe la respuesta y cierra la
+                conexión.
+            </p>
+
+        </section>
+
+        <!-- Protocolo -->
+        <section class="project-section">
+            <h2>Protocolo de comunicación</h2>
+
+            <p>
+                Definí un protocolo de aplicación basado en estructuras de C que se transmiten directamente
+                mediante TCP.
+            </p>
+
+            <h3>Tipos de operaciones</h3>
+
+            <pre><code>enum operations {
+    WRITE = 0,
+    READ
+};</code></pre>
+
+            <p>
+                El enumerado distingue las operaciones de lectura y escritura.
+            </p>
+
+            <h3>Estructura de solicitud</h3>
+
+            <pre><code>struct request {
+    enum operations action;
+    unsigned int id;
+};</code></pre>
+
+            <p>
+                La solicitud identifica la operación y el hilo cliente.
+            </p>
+
+            <h3>Estructura de respuesta</h3>
+
+            <pre><code>struct response {
+    enum operations action;
+    unsigned int counter;
+    long latency_time;
+};</code></pre>
+
+            <p>
+                La respuesta contiene la operación realizada, el valor del contador y el tiempo de espera.
+            </p>
+
+        </section>
+
+        <!-- Programación multihilo -->
+        <section class="project-section">
+            <h2>Programación concurrente mediante POSIX Threads</h2>
+
+            <p>
+                Utilicé POSIX Threads tanto en el cliente como en el servidor.
+            </p>
+
+            <h3>Concurrencia en el cliente</h3>
+
+            <p>
+                El cliente reserva dinámicamente los identificadores pthread_t y proporciona a cada hilo la IP, el
+                puerto, el identificador y el modo de operación.
+            </p>
+
+            <p>
+                Los hilos se crean con pthread_create() y el proceso principal espera su finalización mediante
+                pthread_join().
+            </p>
+
+            <h3>Concurrencia en el servidor</h3>
+
+            <p>
+                En el servidor utilicé un hilo por conexión, que ejecuta client_handler() y se desacopla mediante
+                pthread_detach() para liberar sus recursos al finalizar.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Modelo de ejecución</span>
+                    <strong>Multihilo</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Biblioteca</span>
+                    <strong>POSIX Threads</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Límite nominal de conexiones concurrentes</span>
+                    <strong>600</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Transporte</span>
+                    <strong>TCP / IPv4</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lectores y escritores -->
+        <section class="project-section">
+            <h2>Problema de los lectores y escritores</h2>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Operación READ</span>
+                    <strong>Lectores</strong>
+                    <p>Consultan el valor del recurso compartido sin modificar su contenido.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Operación WRITE</span>
+                    <strong>Escritores</strong>
+                    <p>Modifican el valor del recurso compartido, incrementando el contador almacenado.</p>
+                </div>
+            </div>
+
+            <p>
+                Diseñé los mecanismos de sincronización teniendo en cuenta tres restricciones fundamentales:
+            </p>
+
+            <ul class="responsibilities">
+                <li>Permitir el acceso simultáneo de múltiples lectores.</li>
+                <li>Evitar el acceso simultáneo de varios escritores.</li>
+                <li>Evitar que se produzcan lecturas mientras se modifica el recurso compartido.</li>
+            </ul>
+
+        </section>
+
+        <!-- Sincronización -->
+        <section class="project-section">
+            <h2>Mecanismos de sincronización</h2>
+
+            <h3>Mutex</h3>
+
+            <p>
+                Utilicé mutex para proteger las regiones críticas y los contadores de lectores y escritores,
+                mediante pthread_mutex_lock() y pthread_mutex_unlock().
+            </p>
+
+            <h3>Semáforos</h3>
+
+            <p>
+                Incorporé un semáforo para limitar las conexiones concurrentes a 600 mediante MAX_THREADS.
+            </p>
+
+            <p>
+                Antes de aceptar una conexión se adquiere un permiso con sem_wait(), que se devuelve con sem_post()
+                al finalizar la solicitud.
+            </p>
+
+            <h3>Variables de condición</h3>
+
+            <p>
+                Utilicé variables de condición para gestionar la espera y notificación de los hilos mediante
+                pthread_cond_wait() y pthread_cond_broadcast(), según la política de acceso.
+            </p>
+
+        </section>
+
+        <!-- Políticas de prioridad -->
+        <section class="project-section">
+            <h2>Políticas de prioridad</h2>
+
+            <p>
+                Implementé dos políticas de prioridad seleccionables mediante argumentos de línea de comandos.
+            </p>
+
+            <h3>Prioridad de escritores</h3>
+
+            <p>
+                Favorece las solicitudes de escritura pendientes. Los lectores esperan cuando no se cumplen las
+                condiciones de acceso.
+            </p>
+
+            <pre><code>./server --port 8080 --priority writer</code></pre>
+
+            <h3>Prioridad de lectores</h3>
+
+            <p>
+                Las solicitudes de lectura tienen preferencia frente a las de escritura.
+            </p>
+
+            <pre><code>./server --port 8080 --priority reader</code></pre>
+
+            <h3>Inanición de procesos</h3>
+
+            <p>
+                Una prioridad estricta puede provocar inanición (starvation) cuando la llegada continua de
+                operaciones prioritarias prolonga la espera de las restantes.
+            </p>
+
+        </section>
+
+        <!-- Ratio -->
+        <section class="project-section">
+            <h2>Ampliación mediante ratios de prioridad</h2>
+
+            <p>
+                Desarrollé una variante del servidor con un ratio configurable para conceder oportunidades de
+                acceso a las operaciones no prioritarias tras un determinado número de operaciones prioritarias.
+            </p>
+
+            <pre><code>./server --port 8080 --priority writer --ratio 3</code></pre>
+
+            <p>
+                Este ejemplo plantea permitir el acceso de un lector pendiente tras tres operaciones de escritura.
+            </p>
+
+            <p>
+                Introduje contadores y condiciones de acceso adicionales para gestionar la alternancia entre
+                lectores y escritores.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Contadores</span>
+                    <strong>writer_pass / reader_pass</strong>
+                    <p>Registro del número de operaciones para la aplicación del ratio.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Configuración</span>
+                    <strong>--ratio</strong>
+                    <p>Parámetro que permite establecer el número de operaciones prioritarias.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Persistencia -->
+        <section class="project-section">
+            <h2>Gestión del recurso compartido y persistencia</h2>
+
+            <p>
+                Representé el recurso compartido mediante un contador almacenado en server_output.txt, conservando
+                su valor entre ejecuciones del servidor.
+            </p>
+
+            <p>
+                Organicé las operaciones de persistencia en funciones independientes de stub.c, protegidas mediante
+                los mecanismos de sincronización.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Inicialización</span>
+                    <strong>init_file()</strong>
+                    <p>Preparación del fichero que contiene el recurso compartido.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Lectura</span>
+                    <strong>read_file()</strong>
+                    <p>Obtención del valor actual del contador almacenado.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Escritura</span>
+                    <strong>write_file()</strong>
+                    <p>Incremento y actualización del valor del contador.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Medición de latencia -->
+        <section class="project-section">
+            <h2>Medición del tiempo de espera</h2>
+
+            <p>
+                Medí el tiempo de espera de cada solicitud mediante clock_gettime() y el reloj monotónico
+                CLOCK_MONOTONIC.
+            </p>
+
+            <p>
+                El tiempo se expresa en nanosegundos y se incluye en la respuesta al cliente. Mide la espera y
+                adquisición del acceso, no la latencia completa de la comunicación TCP.
+            </p>
+
+            <p>
+                También incorporé retardos durante el procesamiento para generar situaciones de concurrencia y
+                estudiar la interacción entre lectores y escritores.
+            </p>
+        </section>
+
+        <!-- Configuración -->
+        <section class="project-section">
+            <h2>Configuración mediante línea de comandos</h2>
+
+            <p>
+                Utilicé getopt_long() para procesar los argumentos de configuración de ambos programas.
+            </p>
+
+            <h3>Parámetros del servidor</h3>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Puerto</span>
+                    <strong>--port</strong>
+                    <p>Puerto TCP en el que escucha el servidor.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Prioridad</span>
+                    <strong>--priority</strong>
+                    <p>Política de acceso de lectores o escritores.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Ampliación</span>
+                    <strong>--ratio</strong>
+                    <p>Configuración del ratio de prioridad.</p>
+                </div>
+            </div>
+
+            <h3>Parámetros del cliente</h3>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Dirección del servidor</span>
+                    <strong>--ip</strong>
+                    <p>Dirección IPv4 de destino.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Puerto</span>
+                    <strong>--port</strong>
+                    <p>Puerto TCP de destino.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Operación</span>
+                    <strong>--mode</strong>
+                    <p>Modo reader o writer.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Concurrencia</span>
+                    <strong>--threads</strong>
+                    <p>Número de hilos clientes que deben crearse.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejecución -->
+        <section class="project-section">
+            <h2>Ejecución del sistema</h2>
+
+            <p>
+                Para realizar una prueba de concurrencia, se inicia el servidor y después los clientes lectores y
+                escritores.
+            </p>
+
+            <h3>Terminal 1: servidor</h3>
+
+            <pre><code>./server --port 8080 --priority writer</code></pre>
+
+            <h3>Terminal 2: clientes escritores</h3>
+
+            <pre><code>./client --ip 127.0.0.1 --port 8080 --mode writer --threads 20</code></pre>
+
+            <h3>Terminal 3: clientes lectores</h3>
+
+            <pre><code>./client --ip 127.0.0.1 --port 8080 --mode reader --threads 20</code></pre>
+
+            <p>
+                Este escenario genera veinte solicitudes de escritura y veinte de lectura. Cada cliente recibe el
+                valor del contador y el tiempo de espera.
+            </p>
+
+            <p>
+                El valor final del contador puede consultarse mediante:
+            </p>
+
+            <pre><code>cat server_output.txt</code></pre>
+        </section>
+
+        <!-- Validación -->
+        <section class="project-section">
+            <h2>Validación y análisis de concurrencia</h2>
+
+            <p>
+                Las pruebas permiten variar el número de hilos, el tipo de operación y la política de prioridad.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Escenario 1</span>
+                    <strong>Lectores concurrentes</strong>
+                    <p>Análisis del acceso simultáneo de múltiples operaciones de lectura.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Escenario 2</span>
+                    <strong>Escritores concurrentes</strong>
+                    <p>Comprobación de las modificaciones realizadas sobre el contador.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Escenario 3</span>
+                    <strong>Carga mixta</strong>
+                    <p>Ejecución concurrente de lectores y escritores.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Escenario 4</span>
+                    <strong>Políticas de prioridad</strong>
+                    <p>Comparación del comportamiento bajo diferentes criterios de acceso.</p>
+                </div>
+            </div>
+
+            <p>
+                El análisis se basa en los valores del contador y los tiempos de espera. El proyecto incluye el
+                comprobador checkP3.py.
+            </p>
+
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé una arquitectura cliente-servidor en C que integra comunicaciones TCP, programación
+                multihilo y sincronización para gestionar un recurso compartido.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos de sistemas distribuidos, comunicaciones de red,
+                concurrencia, exclusión mutua, sincronización de hilos y persistencia de información.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

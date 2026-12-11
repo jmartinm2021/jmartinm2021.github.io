@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificación automática de misiones | Jorge Martín</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="page-container project-detail">
+
+        <!-- Volver al catalogo -->
+        <a class="back-link" href="../projects.html">
+            ← Volver a proyectos
+        </a>
+
+        <!-- Presentacion del proyecto -->
+        <section class="project-intro">
+            <span class="eyebrow">PRÁCTICA UNIVERSITARIA</span>
+
+            <h1 class="page-title">Planificación automática de misiones mediante PDDL y ROS 2</h1>
+
+            <p class="page-description">
+                Desarrollo de un sistema de planificación automática
+                de tareas mediante PlanSys2, incorporando representación
+                simbólica del conocimiento, gestión dinámica de objetivos,
+                ejecución de acciones y replanificación ante fallos,
+                aplicado a una misión de búsqueda y rescate.
+            </p>
+
+            <div class="tags">
+                <span>C++</span>
+                <span>ROS 2</span>
+                <span>PlanSys2</span>
+                <span>PDDL</span>
+                <span>Replanificación</span>
+            </div>
+
+            <div class="project-links">
+                <a class="repository-link"
+                href="https://github.com/Docencia-fmrico/p4-drone-search-jmartinm2021"
+                target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/>
+                    </svg>
+                    Ver código fuente en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- Imagen principal -->
+        <img class="project-cover"
+             src="../assets/images/projects/drone_search/drone_search_escenario.png"
+             alt="Escenario de planificación de una misión de búsqueda">
+
+        <!-- Informacion general -->
+        <section class="project-info-grid">
+            <div class="project-info-card">
+                <span>Tipo de proyecto</span>
+                <strong>Práctica universitaria</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Asignatura</span>
+                <strong>Planificación y Sistemas Cognitivos</strong>
+            </div>
+
+            <div class="project-info-card">
+                <span>Año</span>
+                <strong>2025</strong>
+            </div>
+        </section>
+
+        <!-- Descripcion -->
+        <section class="project-section">
+            <h2>Descripción del proyecto</h2>
+
+            <p>
+                El proyecto aborda el desarrollo de un sistema
+                de planificación automática de tareas mediante
+                ROS 2 y PlanSys2, utilizando como caso de aplicación
+                una misión de búsqueda de personas con un dron.
+            </p>
+
+            <p>
+                El entorno de operación está compuesto por una
+                base y diferentes zonas interconectadas en las
+                que se encuentran personas atrapadas. Inicialmente
+                se conoce la zona en la que se encuentra cada
+                persona, pero no su ubicación exacta.
+            </p>
+
+            <p>
+                En lugar de generar un único plan para completar
+                toda la misión, el sistema genera y ejecuta
+                un plan independiente para cada persona, permitiendo
+                gestionar los objetivos de manera individual.
+            </p>
+
+            <p>
+                El controlador supervisa la ejecución de los planes,
+                actualiza los objetivos pendientes y genera nuevos
+                planes cuando una acción de búsqueda no finaliza
+                correctamente.
+            </p>
+        </section>
+
+        <!-- Objetivos -->
+        <section class="project-section">
+            <h2>Objetivos</h2>
+
+            <ul class="responsibilities">
+                <li>Trabajar con modelos de planificación simbólica mediante PDDL.</li>
+                <li>Integrar un sistema de planificación automática mediante PlanSys2 y ROS 2.</li>
+                <li>Representar el conocimiento del entorno mediante instancias y predicados.</li>
+                <li>Implementar un ejecutor de acciones en C++.</li>
+                <li>Desarrollar un controlador mediante una máquina de estados finitos.</li>
+                <li>Gestionar dinámicamente los objetivos de la misión.</li>
+                <li>Generar y ejecutar planes independientes para cada objetivo.</li>
+                <li>Monitorizar el progreso y el resultado de las acciones.</li>
+                <li>Implementar mecanismos de gestión de fallos y replanificación.</li>
+                <li>Evaluar el comportamiento ante diferentes probabilidades de detección.</li>
+            </ul>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="project-section">
+            <h2>Desarrollo e implementación</h2>
+
+            <h3>Representación simbólica del conocimiento</h3>
+
+            <p>
+                El sistema utiliza PDDL (Planning Domain Definition
+                Language) para representar las entidades del escenario,
+                las relaciones entre ellas y las acciones disponibles.
+            </p>
+
+            <p>
+                A partir del dominio PDDL proporcionado en la práctica,
+                inicialicé dinámicamente el conocimiento del sistema
+                mediante el controlador que desarrollé en C++ y la
+                interfaz ProblemExpertClient de PlanSys2.
+            </p>
+
+            <p>
+                El escenario está compuesto por un dron, cuatro
+                personas, una base y cuatro zonas de búsqueda
+                conectadas entre sí mediante diferentes rutas.
+            </p>
+
+            <h3>Instancias y predicados</h3>
+
+            <p>
+                Representé el entorno mediante
+                instancias de los tipos drone, person y location,
+                junto con predicados que describen el estado
+                del problema de planificación.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>drone_at</strong>
+                    <p>Localización actual del dron.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>person_at</strong>
+                    <p>Zona en la que se encuentra una persona.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>person_found</strong>
+                    <p>Indica que una persona ha sido localizada.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Predicado</span>
+                    <strong>connected</strong>
+                    <p>Conexión entre dos localizaciones.</p>
+                </div>
+            </div>
+
+            <h3>Acciones del dominio PDDL</h3>
+
+            <p>
+                El dominio proporcionado define dos acciones
+                durativas, fly y search, mediante sus parámetros,
+                duración, condiciones y efectos sobre el estado
+                del problema.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>fly:</strong> desplazamiento del dron
+                    entre dos localizaciones conectadas, actualizando
+                    su posición dentro del conocimiento del sistema.
+                    Su duración declarada en PDDL es de 4 segundos.
+                </li>
+
+                <li>
+                    <strong>search:</strong> búsqueda de una persona
+                    en una determinada zona. Requiere que el dron
+                    y la persona se encuentren en la misma localización.
+                    Su efecto establece el predicado person_found.
+                    Su duración declarada en PDDL es de 10 segundos.
+                </li>
+            </ul>
+
+            <p>
+                Esta representación permite separar la descripción
+                simbólica de las acciones de su implementación
+                y ejecución mediante nodos de ROS 2.
+            </p>
+
+            <h3>Integración con PlanSys2</h3>
+
+            <p>
+                Integré en el controlador las diferentes
+                interfaces de PlanSys2 para consultar el dominio,
+                gestionar el conocimiento, generar planes y
+                supervisar su ejecución.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Representación del dominio</span>
+                    <strong>DomainExpertClient</strong>
+                    <p>Consulta del dominio PDDL.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Gestión del problema</span>
+                    <strong>ProblemExpertClient</strong>
+                    <p>Gestión de instancias, predicados y objetivos.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Generación de planes</span>
+                    <strong>PlannerClient</strong>
+                    <p>Obtención de un plan para el objetivo actual.</p>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Ejecución de planes</span>
+                    <strong>ExecutorClient</strong>
+                    <p>Ejecución, monitorización y consulta de resultados.</p>
+                </div>
+            </div>
+
+            <h3>Gestión dinámica de objetivos</h3>
+
+            <p>
+                El controlador mantiene dos estructuras de datos
+                que almacenan las personas encontradas y las
+                personas pendientes de localizar.
+            </p>
+
+            <p>
+                Para seleccionar el siguiente objetivo, se reorganiza
+                aleatoriamente la lista de personas pendientes
+                mediante std::shuffle() y se selecciona su primer
+                elemento.
+            </p>
+
+            <p>
+                A continuación, se actualiza el objetivo del
+                problema de planificación utilizando el predicado
+                person_found asociado a la persona seleccionada.
+            </p>
+
+            <p>
+                Esta estrategia permite generar un plan independiente
+                para cada objetivo, en lugar de planificar la
+                búsqueda de todas las personas simultáneamente.
+            </p>
+
+            <h3>Generación automática de planes</h3>
+
+            <p>
+                Una vez establecido el objetivo, el controlador
+                obtiene el dominio y el estado actual del problema
+                mediante DomainExpertClient y ProblemExpertClient.
+            </p>
+
+            <p>
+                Esta información se proporciona al planificador
+                mediante PlannerClient, que genera un plan compuesto
+                por las acciones necesarias para satisfacer
+                el objetivo establecido.
+            </p>
+
+            <p>
+                El plan obtenido puede incluir varios desplazamientos
+                entre zonas conectadas y una acción de búsqueda
+                en la localización correspondiente a la persona
+                seleccionada.
+            </p>
+
+            <h3>Controlador mediante máquina de estados finitos</h3>
+
+            <p>
+                Organicé el comportamiento del controlador mediante
+                una máquina de estados finitos compuesta por dos
+                estados principales.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>STARTING:</strong> selección de una
+                    persona pendiente, actualización del objetivo,
+                    generación del plan e inicio de su ejecución.
+                </li>
+
+                <li>
+                    <strong>SEARCHING_PERSON:</strong> monitorización
+                    del progreso de las acciones y comprobación
+                    del resultado final del plan.
+                </li>
+            </ul>
+
+            <p>
+                Cuando un plan finaliza satisfactoriamente, la persona
+                correspondiente se incorpora a la lista de personas
+                encontradas y se elimina de la lista de objetivos
+                pendientes.
+            </p>
+
+            <p>
+                El controlador regresa posteriormente al estado
+                STARTING para generar un nuevo plan, hasta que
+                no quedan personas pendientes de localizar.
+            </p>
+
+            <h3>Implementación del ejecutor de la acción search</h3>
+
+            <p>
+                Desarrollé un nodo en C++ basado en la clase
+                ActionExecutorClient de PlanSys2, encargado de
+                simular la búsqueda de personas en una determinada
+                zona del escenario.
+            </p>
+
+            <p>
+                El nodo ejecuta el método do_work() con una frecuencia
+                de 1 Hz. En cada iteración se simula la captura
+                de una imagen y se incrementa un contador que
+                registra el número de intentos de detección.
+            </p>
+
+            <p>
+                Mediante la biblioteca random de C++ se genera
+                un valor aleatorio con distribución uniforme
+                entre cero y uno, que se compara con una
+                probabilidad de detección establecida.
+            </p>
+
+            <p>
+                La acción comunica información sobre su progreso
+                mediante send_feedback() y finaliza utilizando
+                finish(), indicando si la búsqueda ha tenido
+                un resultado satisfactorio o fallido.
+            </p>
+
+            <h3>Ejecución y monitorización de planes</h3>
+
+            <p>
+                Los planes generados se ejecutan mediante
+                ExecutorClient, que permite consultar el progreso
+                de las acciones y comprobar el estado de
+                ejecución del plan.
+            </p>
+
+            <p>
+                El controlador utiliza getFeedBack(),
+                execute_and_check_plan() y getResult()
+                para supervisar la ejecución y decidir
+                cómo continuar con la misión.
+            </p>
+
+            <h3>Gestión de fallos y replanificación</h3>
+
+            <p>
+                Para evitar que una acción de búsqueda se prolongue
+                indefinidamente, establecí un límite de diez
+                intentos de detección por ejecución.
+            </p>
+
+            <p>
+                Si la persona no es localizada después de diez
+                imágenes, el ejecutor finaliza la acción con
+                un resultado fallido.
+            </p>
+
+            <p>
+                El controlador comprueba el resultado del plan
+                y, en caso de fallo, mantiene a la persona
+                correspondiente en la lista de objetivos pendientes.
+            </p>
+
+            <p>
+                Posteriormente, vuelve a seleccionar aleatoriamente
+                un objetivo y solicita un nuevo plan a partir
+                del estado actual del problema.
+            </p>
+
+            <p>
+                De esta manera, una búsqueda fallida no impide
+                continuar con otros objetivos de la misión y
+                permite realizar nuevos intentos posteriormente.
+            </p>
+        </section>
+
+        <!-- Arquitectura -->
+        <section class="project-section">
+            <h2>Arquitectura del sistema</h2>
+
+            <p>
+                El sistema se organiza mediante diferentes
+                componentes de ROS 2 y PlanSys2, separando
+                la representación del conocimiento, la toma
+                de decisiones y la ejecución de acciones.
+            </p>
+
+            <ul class="responsibilities">
+                <li>
+                    <strong>Dominio PDDL:</strong> representación
+                    de las entidades, predicados, condiciones
+                    y efectos de las acciones.
+                </li>
+
+                <li>
+                    <strong>PlanSys2:</strong> infraestructura
+                    de gestión del conocimiento, planificación
+                    y ejecución de tareas.
+                </li>
+
+                <li>
+                    <strong>drone_search_controller_node:</strong>
+                    controlador encargado de gestionar los objetivos,
+                    solicitar planes y supervisar su ejecución.
+                </li>
+
+                <li>
+                    <strong>fly_action_node:</strong> ejecutor
+                    proporcionado para simular los desplazamientos
+                    entre localizaciones.
+                </li>
+
+                <li>
+                    <strong>search_action_node:</strong> ejecutor
+                    desarrollado para simular la búsqueda
+                    probabilística de personas.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Validacion experimental -->
+        <section class="project-section">
+            <h2>Validación experimental</h2>
+
+            <p>
+                Realicé tres pruebas para evaluar el
+                comportamiento del controlador y de la acción
+                de búsqueda bajo diferentes condiciones.
+            </p>
+
+            <h3>1. Búsqueda con una probabilidad de detección del 40 %</h3>
+
+            <p>
+                En la primera prueba establecí una probabilidad
+                de detección del 40 % por imagen.
+            </p>
+
+            <p>
+                El controlador genera y ejecuta un plan independiente
+                para cada persona, completando la búsqueda de
+                las cuatro personas del escenario.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Persona 1</span>
+                    <strong>5 imágenes</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Persona 2</span>
+                    <strong>2 imágenes</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Persona 3</span>
+                    <strong>1 imagen</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Persona 4</span>
+                    <strong>5 imágenes</strong>
+                </div>
+            </div>
+
+            <h3>2. Búsqueda con una probabilidad de detección del 10 %</h3>
+
+            <p>
+                En la segunda prueba reduje la probabilidad
+                de detección al 10 %, sin establecer todavía
+                un límite máximo de imágenes por búsqueda.
+            </p>
+
+            <p>
+                Los resultados obtenidos muestran un aumento
+                del número de intentos necesarios para localizar
+                determinadas personas, prolongando la ejecución
+                de las acciones de búsqueda.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Persona 1</span>
+                    <strong>11 imágenes</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Persona 2</span>
+                    <strong>2 imágenes</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Persona 3</span>
+                    <strong>12 imágenes</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Persona 4</span>
+                    <strong>5 imágenes</strong>
+                </div>
+            </div>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/drone_search/drone_search_10.png"
+                         alt="Ejecución de la búsqueda con una probabilidad de detección del 10 por ciento"
+                         loading="lazy">
+                    <figcaption>
+                        Ejecución de las acciones fly y search
+                        sin límite máximo de imágenes por búsqueda.
+                    </figcaption>
+                </figure>
+            </div>
+
+            <h3>3. Gestión de fallos y generación de nuevos planes</h3>
+
+            <p>
+                En la última prueba mantuve una probabilidad
+                de detección del 10 % e introduje un límite
+                máximo de diez imágenes por acción de búsqueda.
+            </p>
+
+            <p>
+                Durante la ejecución se producen varios planes
+                fallidos asociados a las personas 2 y 4.
+                El controlador conserva estos objetivos en la
+                lista de personas pendientes y genera nuevos
+                planes para continuar la misión.
+            </p>
+
+            <p>
+                Tras realizar nuevos intentos de búsqueda,
+                el sistema consigue localizar a las cuatro
+                personas del escenario.
+            </p>
+
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <span>Probabilidad de detección</span>
+                    <strong>10 %</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Máximo de imágenes por búsqueda</span>
+                    <strong>10</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Planes fallidos</span>
+                    <strong>3</strong>
+                </div>
+
+                <div class="project-info-card">
+                    <span>Personas encontradas</span>
+                    <strong>4 de 4</strong>
+                </div>
+            </div>
+
+            <div class="project-gallery">
+                <figure>
+                    <img src="../assets/images/projects/drone_search/drone_search_limit.png"
+                         alt="Ejecución de acciones de búsqueda con límite de diez imágenes"
+                         loading="lazy">
+                    <figcaption>
+                        Ejecutor de acciones: búsquedas satisfactorias
+                        y fallidas al alcanzar el límite establecido.
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/projects/drone_search/drone search_fallo.png"
+                         alt="Controlador de planificación gestionando objetivos y replanificando tras fallos"
+                         loading="lazy">
+                    <figcaption>
+                        Controlador de planificación: selección de objetivos,
+                        gestión de fallos y finalización de la misión.
+                    </figcaption>
+                </figure>
+            </div>
+
+            <p>
+                Los valores presentados corresponden a las
+                ejecuciones documentadas en la práctica.
+                Debido al carácter probabilístico de la detección,
+                pueden variar entre diferentes ejecuciones.
+            </p>
+        </section>
+
+        <!-- Contribucion -->
+        <section class="project-section">
+            <h2>Contribución al proyecto</h2>
+
+            <p>
+                La práctica parte de una infraestructura proporcionada
+                por el profesorado, que incluye el dominio PDDL,
+                un problema de ejemplo, la estructura inicial
+                del paquete de ROS 2 y el ejecutor de la acción
+                de vuelo.
+            </p>
+
+            <p>
+                Sobre esta infraestructura desarrollé
+                los siguientes componentes:
+            </p>
+
+            <ul class="responsibilities">
+                <li>Implementación del nodo ejecutor de la acción search en C++.</li>
+                <li>Inicialización del conocimiento del escenario desde el controlador.</li>
+                <li>Desarrollo del nodo controlador de planificación.</li>
+                <li>Gestión dinámica de objetivos mediante una máquina de estados finitos.</li>
+                <li>Integración con las interfaces de PlanSys2.</li>
+                <li>Monitorización del progreso y resultado de los planes.</li>
+                <li>Implementación de un mecanismo de gestión de fallos.</li>
+                <li>Generación de nuevos planes ante búsquedas fallidas.</li>
+                <li>Validación del sistema bajo diferentes condiciones de detección.</li>
+            </ul>
+        </section>
+
+        <!-- Resultados -->
+        <section class="project-section">
+            <h2>Resultados y conclusiones</h2>
+
+            <p>
+                Desarrollé un controlador de planificación
+                automática capaz de gestionar objetivos individuales,
+                solicitar planes mediante PlanSys2 y supervisar
+                la ejecución de las acciones necesarias para
+                completar una misión de búsqueda.
+            </p>
+
+            <p>
+                Incorporé un mecanismo de gestión
+                de fallos que permite continuar la operación
+                ante acciones de búsqueda no satisfactorias,
+                manteniendo los objetivos pendientes y generando
+                nuevos planes.
+            </p>
+
+            <p>
+                En las pruebas documentadas, el sistema consiguió
+                completar la búsqueda de las cuatro personas
+                del escenario, incluyendo situaciones en las
+                que fue necesario realizar nuevos intentos.
+            </p>
+
+            <p>
+                Durante el proyecto trabajé conceptos
+                de representación simbólica del conocimiento,
+                planificación automática de tareas, sistemas
+                cognitivos, ejecución de acciones, gestión
+                dinámica de objetivos e integración de
+                arquitecturas de planificación mediante ROS 2.
+            </p>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
